@@ -1,14 +1,13 @@
+# ISIS-3510: Mobile Application Development
+### Group 23 - Main Documentation Hub
 
-# ISIS-3510: Construcción de Aplicaciones Móviles
-### Grupo 23 - Reporte General del Proyecto
-
-Bienvenido a la Wiki oficial de documentación para el desarrollo de nuestra aplicación móvil. En este espacio se consolidan los artefactos de investigación, diseño, arquitectura e implementación desarrollados a lo largo del semestre.
+Welcome to the official Wiki for our mobile application development course. This space centralizes all research artifacts, design models, architecture definitions, and implementation details created throughout the semester.
 
 ---
 
-## Integrantes del Equipo
+## Team Members
 
-| Nombre | Código Estudiante | 
+| Name | Primary Role | GitHub Profile |
 | :--- | :--- |
 | **Angie Gutiérrez** | 202223607 |
 | **Sabrina Nogueira** | 20231 |
@@ -19,9 +18,15 @@ Bienvenido a la Wiki oficial de documentación para el desarrollo de nuestra apl
 
 ---
 
-## Índice de Sprints & Micro Sprints
+## Sprint & Micro Sprint Index
 
-A continuación se encuentra el acceso a la documentación detallada de cada entrega semanal:
+Below is the structured roadmap for each weekly deliverable:
 
-## Enlaces de Interés del Proyecto
-*  **[Tablero del Proyecto (GitHub Projects)](.../projects)**
+###  Available Deliverables:
+* **[Micro Sprint 2 (MS2) - Problem Identification & Insights](./Micro-Sprint-2)** *(Published)*
+
+---
+
+## Project Useful Links
+* **[Organization Project Board (GitHub Projects)](https://github.com/orgs/Moviles-G23-20262/projects)**
+* **[Main Source Code Repository](../)**
