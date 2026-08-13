@@ -1,6 +1,6 @@
 
-# 📱 ISIS-3510: Construcción de Aplicaciones Móviles
-### 🚀 Grupo 23 - Reporte General del Proyecto
+# ISIS-3510: Construcción de Aplicaciones Móviles
+### Grupo 23 - Reporte General del Proyecto
 
 Bienvenido a la Wiki oficial de documentación para el desarrollo de nuestra aplicación móvil. En este espacio se consolidan los artefactos de investigación, diseño, arquitectura e implementación desarrollados a lo largo del semestre.
 
@@ -22,3 +22,6 @@ Bienvenido a la Wiki oficial de documentación para el desarrollo de nuestra apl
 ## Índice de Sprints & Micro Sprints
 
 A continuación se encuentra el acceso a la documentación detallada de cada entrega semanal:
+
+## Enlaces de Interés del Proyecto
+*  **[Tablero del Proyecto (GitHub Projects)](../projects)**
