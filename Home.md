@@ -24,4 +24,4 @@ Bienvenido a la Wiki oficial de documentación para el desarrollo de nuestra apl
 A continuación se encuentra el acceso a la documentación detallada de cada entrega semanal:
 
 ## Enlaces de Interés del Proyecto
-*  **[Tablero del Proyecto (GitHub Projects)](../projects)**
+*  **[Tablero del Proyecto (GitHub Projects)](.../projects)**
