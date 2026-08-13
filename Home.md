@@ -7,7 +7,7 @@ Welcome to the official Wiki for our mobile application development course. This
 
 ## Team Members
 
-| Name | Primary Role | GitHub Profile |
+| Name | Primary Role | 
 | :--- | :--- |
 | **Angie Gutiérrez** | 202223607 |
 | **Sabrina Nogueira** | 20231 |
