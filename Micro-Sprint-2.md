@@ -9,10 +9,10 @@
 ## 1. Selected Problems
 Following our collaborative brainstorming dynamic and team consensus, we selected four main problem statements to explore:
 
-1. **Marketplace:** (Assigned to: Andrés & Santiago) — *Commercialization and trade dynamics among students.*
+1. **Marketplace:** (Assigned to: Andrés) — *Commercialization and trade dynamics among students.*
 2. **Second Hand:** (Assigned to: Sabrina) — *Campus-focused second-hand buying and selling platform.*
 3. **Parking Spots:** (Assigned to: Daniel & Carla) — *Real-time parking spot availability and management.*
-4. **City Recycling Points:** (Assigned to: Angie) — *Real-time location, status, and capacity of specialized collection points.*
+4. **City Recycling Points:** (Assigned to: Angie & Santiago) — *Real-time location, status, and capacity of specialized collection points.*
 
 ---
 
