@@ -67,5 +67,16 @@ Two key problem domains were selected to map detailed user end-to-end experience
 
 ---
 
-## 4. Repository & Environment Setup
+##  4. Brainstorming & Proposed Solution Prototypes
+Based on the insights gathered during user interviews and our C2 session, we conducted a brainstorming process to sketch early-stage solution prototypes (Wireframes/UI Mockups):
+
+### A. City Recycling Points Solution Prototype
+* **Core Value Proposition:** Real-time updates on active recycling points, accurate location detail within venues (e.g., floor/aisle level), and material prep tips.
+* **UI Sketches / Wireframes:**
+  *(We must insert solution wireframes here)*
+
+
+---
+
+## 5. Repository & Environment Setup
 * The team's central repository for the semester has been successfully initialized and configured.
