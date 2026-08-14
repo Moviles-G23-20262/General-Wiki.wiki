@@ -76,7 +76,7 @@ Below are the key insights gathered from individual user interviews conducted to
 | **12** | "What would stop you from using something like this?" | Identify adoption barriers. Uncover the obstacles that would prevent real, sustained use of the proposed app. |
 | **13** | "Is there anything I didn't ask about that you think matters here?" | Capture additional insights. Give the interviewee an open opportunity to raise anything the questions did not cover. |
 
-* **Insights:**
+* **Insights:** https://drive.google.com/file/d/1QBjNmlJX7RTPNETA0ZLXGRMIzcmJ8DHf/view?usp=drive_link
 
 | Situation | What? | How? | Why? |
 | :--- | :--- | :--- | :--- |
