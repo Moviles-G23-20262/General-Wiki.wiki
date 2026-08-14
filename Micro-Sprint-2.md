@@ -31,11 +31,20 @@ Below are the key insights gathered from individual user interviews conducted to
 * **Interviewer:** Angie Gutiérrez
 * **Interviewee:** Samuel Villamizar (22 years old, Mechanical Engineering Student)
 * **Evidence link:** https://drive.google.com/file/d/1QtdaF51Kp-9YbDj1qnrzzlLiay110zLr/view?usp=sharing
-* **Question Bank:** 
-*#### Phase 1: Introduction & Warm-up* *“To start, could you tell me a little bit about your daily routine regarding household waste and recycling?”
-*#### Phase 2: Habits & Knowledge (What & How)* *“How do you currently find out where to drop off specific materials (e.g., plastics, glass, e-waste)?”** *“How often do you visit a physical recycling point, and what usually motivates that trip?”** *“Can you walk me through the last time you tried to dispose of recyclable items outside your home?”
-*#### Phase 3: Pain Points & Frustrations (Why)* *“What is the most frustrating part about using or finding recycling stations in your area?”** *“Have you ever given up on dropping off recyclable items? What caused that friction?”** *“How confident do you feel about the classification rules at current drop-off spots?”
-*#### Phase 4: Mobile Solutions & Expectations* *“If you had an app to help you manage this, what is the single most critical piece of information you’d need before leaving home?”** *“How would you expect information about point status, accepted materials, or schedules to be presented?”*
+* **Question Bank:**
+  * **Phase 1: Introduction & Warm-up**
+    * "To start, could you tell me a little bit about your daily routine regarding household waste and recycling?"
+  * **Phase 2: Habits & Knowledge (What & How)**
+    * "How do you currently find out where to drop off specific materials (e.g., plastics, glass, e-waste)?"
+    * "How often do you visit a physical recycling point, and what usually motivates that trip?"
+    * "Can you walk me through the last time you tried to dispose of recyclable items outside your home?"
+  * **Phase 3: Pain Points & Frustrations (Why)**
+    * "What is the most frustrating part about using or finding recycling stations in your area?"
+    * "Have you ever given up on dropping off recyclable items? What caused that friction?"
+    * "How confident do you feel about the classification rules at current drop-off spots?"
+  * **Phase 4: Mobile Solutions & Expectations**
+    * "If you had an app to help you manage this, what is the single most critical piece of information you’d need before leaving home?"
+    * "How would you expect information about point status, accepted materials, or schedules to be presented?" 
 
 
 
