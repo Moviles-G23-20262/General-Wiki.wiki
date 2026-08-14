@@ -187,6 +187,18 @@ Two key problem domains were selected to map detailed user end-to-end experience
 
 ### Brainstorming - Second Hand
 Based on the insights gathered during user interviews and our C2 session, we conducted a brainstorming process to sketch early-stage solution prototypes (Wireframes/ UI Mockups):
+
+* **Green:** Daniel Diab
+
+* **Yellow:** Sabrina Noguera
+
+* **Purple:** Angie Gutiérrez
+
+* **Light Blue:** Andrés Botero
+
+* **Pink:** Carla Gonzalez
+
+Violet: Santiago Bernal
 ![Brainstorm](https://github.com/Moviles-G23-20262/General-Wiki/blob/main/Brainstorm.png)
 
 
