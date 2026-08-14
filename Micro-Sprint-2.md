@@ -45,6 +45,7 @@ Below are the key insights gathered from individual user interviews conducted to
 | **8** | "We are exploring the concept of a mobile application that maps the exact locations of these drop-off points and guides you to the nearest one. Based on your experience, what key features or information would you expect from such a platform?" | **Explore requirements.** Validate the value proposition and identify key features expected in a digital solution. |
 | **9** | "Would you realistically adopt and use an app like this over your current methods? Why or why not?" | **Validate adoption intent.** Assess willingness to switch from current habits to a dedicated mobile app. |
 
+* **Insights:**
 
 | Situation | What? | How? | Why? | Who? |
 | :--- | :--- | :--- | :--- | :--- |
