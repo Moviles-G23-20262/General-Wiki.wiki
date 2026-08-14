@@ -61,7 +61,32 @@ Below are the key insights gathered from individual user interviews conducted to
 
 ### Interview: Marketplace
 * **Interviewers:** Andrés 
+* **Interviewee:** Isabella (A student of Audiovisual Communication in Universidad de La Sabana)
+
+These are the questions that were asked, along with the intention of each:
+
+| #     | Question                                                                                              | Purpose                                                                                                                                                     |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1** | **“Think about the courses you’ve taken recently. Have you ever bought a book, calculator, lab material, supplies, or any other academic resource that you barely used after the course ended?”** | **Understand the problem.** Establish whether the waste of academic resources actually happens to her.                                                      |
+| **2** | **“What did you do with those things after you finished the course?”**                                                                                                                            | **Clarify the current behavior.** Find out whether she keeps, throws away, sells, gives away, or stores them.                                               |
+| **3** | **“Have you ever needed a resource for a course and tried to get it second-hand from another student? How did you look for it?”**                                                                 | **Understand the alternative.** Discover whether there is already demand for second-hand academic materials and what channels students use.                 |
+| **4** | **“How did that experience go? What made it easy or difficult to find and get what you needed?”**                                                                                                 | **Identify pain points.** Look for problems such as difficulty finding specific materials, unreliable sellers, lack of information, coordination, or trust. |
+| **5** | **“Have you ever tried to sell or give away something from a course to another student? If so, how did you find someone interested?”**                                                            | **Validate the other side of the marketplace.** Your app needs both people looking for materials and people who have materials they no longer need.         |
+| **6** | **“If there were a marketplace exclusively for students at your university where you could buy, sell, or exchange course materials, what would you need from it for you to actually use it?”**    | **Explore requirements.** Identify features or characteristics that would make the proposed solution useful and trustworthy.  
+
 * **Insights:** 
+
+| Situation | What? | How? | Why? | Who? |
+| --- | --- | --- | --- | --- |
+| **1. The Unused Economics Calculator** | Isabella bought a calculator for an introduction to economics class, but she barely used it. It is currently just laying around in her bedroom. | She behaved practically by bringing it to class, but she ultimately defaulted to her smartphone. The situation negatively resulted in an abandoned purchase taking up space. | She was already very accustomed to using the calculator app on her phone, making it much more convenient and familiar than learning to use the physical one.| Isabella, a 22-year-old Communication student at the University of La Sabana who is reliant on her daily technology.|
+| **2. Relying on Siblings for Materials** | Isabella does not usually try to get second-hand academic resources from other students. Instead, she acquires materials like calculators and books directly from her siblings. | She acts resourcefully, experiencing a positive situation where she can easily obtain necessary items without the stress or effort of searching for strangers to buy from. | She has many siblings, which provides her with a convenient, built-in network for reusing academic materials that have already been purchased by her family. | Isabella, a 22-year-old student who benefits from being part of a family with multiple siblings.|
+| **3. Failing to Sell a French Book** | Isabella attempted to sell a second-hand French book but was unable to do so. The students she found who actually needed the book preferred to buy it brand new instead. | She likely experienced frustration, as she put effort into finding a buyer but was negatively impacted by a lack of demand for her specific used item. | Buyers may have lacked trust in the condition of a used language workbook, or they simply had the budget and preference for a brand-new, unmarked copy for their studies. | Isabella, a proactive university student attempting to recoup the costs of her past course materials.|
+| **4. Imagining an Ideal Marketplace** | Isabella suggests a university marketplace must clearly show item conditions—such as whether they are new, old, or stained with marker. She also states items should be classified by academic programs, like a dedicated section for Communication. | She thinks analytically and practically, positively engaging with the concept by visualizing a highly organized, user-friendly, and transparent digital platform. | She wants to avoid the inefficiency of scrolling through irrelevant items from other majors, and she needs visual proof to guarantee the quality of the items before committing to a purchase. | Isabella, a pragmatic Communication student who values efficiency, organization, and clear categorization.|
+
+
+> You can find the complete audio [here](https://uniandes-my.sharepoint.com/:u:/g/personal/a_boteror_uniandes_edu_co/IQBkJYJ3UvpYTqFDDfsknD2ZAQQXLy0a-ZGoGaVtqXIunis?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=3fJFka)
+
+> You can also find the complete transcribe [here](https://uniandes-my.sharepoint.com/:b:/g/personal/a_boteror_uniandes_edu_co/IQCf87_ebROfQIySFE0ijkQ8AQ9uNlnDFtKChTOCjq-kF7s?e=JQ6Nto)
 
 ### Interview: Parking Spots
 * **Interviewer:** Daniel Felipe Diab Gonzalez
