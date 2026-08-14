@@ -35,15 +35,15 @@ Below are the key insights gathered from individual user interviews conducted to
 
 | # | Question | Purpose |
 | :---: | :--- | :--- |
-| **1** | “¿Cuál es tu nombre, cuántos años tienes y a qué te dedicas?” | **Get to know the interviewee.** Break the ice and gather basic demographic and background data. |
-| **2** | “¿Alguna vez has intentado reciclar o desechar alguno de estos objetos de manera correcta? ¿Me podrías contar sobre la última vez que lo hiciste?” | **Understand real behavior.** Anchor the research in concrete, recent past actions rather than theoretical intentions. |
-| **3** | “¿Qué te motivó a buscar una forma correcta de desecharlo en lugar de simplemente tirarlo en la basura común?” | **Identify motivations.** Uncover intrinsic drivers, environmental values, and triggers behind sustainable habits. |
-| **4** | “¿Cómo fue el proceso para encontrar el punto de reciclaje o el lugar donde llevar estos residuos?” | **Map existing alternatives.** Identify the current channels, tools, and workarounds the user relies on to locate drop-off bins. |
-| **5** | “¿Hubo algo frustrante o algún inconveniente durante el proceso de buscar estos puntos de reciclaje o al intentar desechar los objetos?” | **Identify pain points.** Discover frictions, barriers, and negative experiences in the current journey. |
-| **6** | “Si te encuentras con que no sabes a dónde ir, ¿qué haces normalmente para resolver esa duda?” | **Understand fallback strategies.** Discover how the user solves lack of information or if they abandon the task. |
-| **7** | “Si pudieras cambiar una sola cosa sobre la forma en la que los ciudadanos encontramos puntos de reciclaje en Bogotá hoy en día, ¿qué cambiarías?” | **Prioritize unmet needs.** Pinpoint the user's primary friction and most critical area for improvement. |
-| **8** | “Estamos explorando la posibilidad de crear una aplicación que muestre la ubicación exacta de estos puntos y te indique el más cercano a donde estás. Basado en tu experiencia, ¿qué esperas tú de una plataforma así?” | **Explore requirements.** Validate the value proposition and identify key features expected in a digital solution. |
-| **9** | “¿Realmente la usarías en lugar de los métodos que usas ahora? ¿Por qué?” | **Validate adoption intent.** Assess willingness to switch from current habits to a dedicated mobile app. |
+| **1** | "What is your name, how old are you, and what is your current occupation?" | **Get to know the interviewee.** Break the ice and gather basic demographic and background data. |
+| **2** | "Have you ever tried to recycle or properly dispose of any of these special items? Could you walk me through the last time you did so?" | **Understand real behavior.** Anchor the research in concrete, recent past actions rather than theoretical intentions. |
+| **3** | "What motivated you to find a proper disposal method instead of simply throwing it in the regular trash?" | **Identify motivations.** Uncover intrinsic drivers, environmental values, and triggers behind sustainable habits. |
+| **4** | "How did you go about finding the recycling point or facility to drop off these materials?" | **Map existing alternatives.** Identify the current channels, tools, and workarounds the user relies on to locate drop-off bins. |
+| **5** | "Did you encounter any frustrations, friction, or obstacles during the process of locating a drop-off point or delivering the materials?" | **Identify pain points.** Discover frictions, barriers, and negative experiences in the current journey. |
+| **6** | "When you are unsure of where to go, what do you typically do to resolve that uncertainty?" | **Understand fallback strategies.** Discover how the user solves lack of information or if they abandon the task. |
+| **7** | "If you could change just one thing about how citizens find recycling drop-off points in Bogotá today, what would it be?" | **Prioritize unmet needs.** Pinpoint the user's primary friction and most critical area for improvement. |
+| **8** | "We are exploring the concept of a mobile application that maps the exact locations of these drop-off points and guides you to the nearest one. Based on your experience, what key features or information would you expect from such a platform?" | **Explore requirements.** Validate the value proposition and identify key features expected in a digital solution. |
+| **9** | "Would you realistically adopt and use an app like this over your current methods? Why or why not?" | **Validate adoption intent.** Assess willingness to switch from current habits to a dedicated mobile app. |
 
 
 | Situation | What? | How? | Why? | Who? |
