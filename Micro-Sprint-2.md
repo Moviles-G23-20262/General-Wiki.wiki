@@ -9,13 +9,13 @@
 ## 1. Selected Problems
 Following our collaborative brainstorming dynamic and team consensus, we selected four main problem statements from the course board to explore:
 
-1. **Marketplace:** (Assigned to: Andrés)
+1. **Marketplace:** (Assigned to: Andrés & Carla)
    > *"In the university communities there is usually a waste of resources, (i.e.) the academic materials required for the courses. Since frequently, these are bought for a class and once the course is over, they are never used again and instead they are kept and forgotten or thrown away. Additionally, it is sometimes hard to find these resources and buying them brand-new can be very expensive and many students are willing to use second-hand materials provided by their peers. The existing marketplaces do not provide the required alternatives to find the specific elements for the courses, at least not to the extent at which a university community itself can. Currently used alternatives, such as groups in social networks are not organized nor trustworthy enough."*
 
 2. **Second Hand:** (Assigned to: Sabrina)
    > *"The fashion industry is one of the most polluting industries in the world, most of the clothes people use end up in landfills which can be really contaminating. Many times, the disposed items are still in good conditions, and can be used more times. Giving them to the right people or institutions to be reused can help reduce the contamination problem. This issue could be solved by connecting people who want to get rid of clothes with charities who can reuse or repurpose them. By knowing the right places and information more people can participate in helping alleviate the problem."*
 
-3. **Parking Lots:** (Assigned to: Daniel & Carla)
+3. **Parking Lots:** (Assigned to: Daniel)
    > *"It's well known that Los Andes University's parking lots are limited, all potential users (specially students), have to make long lines and wait tens of minutes for being able to park inside the only parking lot that this institution has. One of the biggest problems is not knowing when a parking lot is free, if are they full or what's the approximate time in line for getting a place to park. Knowing the actual situation, if the potential users of the parking lot could get real time information about the parking lot state, statistics about it or even make a reservation, lots of problems related with it could be solved."*
 
 4. **City Recycling Points:** (Assigned to: Angie & Santiago)
