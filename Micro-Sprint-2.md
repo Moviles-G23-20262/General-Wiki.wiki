@@ -63,30 +63,34 @@ Below are the key insights gathered from individual user interviews conducted to
 * **Interviewee:** Anna (21 years old, Mechanical Engineering Student)
 
 * **Question Bank:**
-# | Question | Purpose
--- | -- | --
-1 | "What is your name, how old are you, and what do you study?" | Get to know the interviewee. Break the ice and gather basic demographic and academic background data.
-2 | "Have you ever bought or sold a second-hand item? Can you tell me about the last time you did it?" | Understand real behavior. Anchor the research in a concrete, recent second-hand buying or selling experience rather than hypothetical behavior.
-3 | "What made you decide to buy this second-hand item instead of buying new?" | Identify motivations. Uncover the main drivers behind second-hand purchases, including price, convenience, and environmental considerations.
-4 | "How did you find the item that you bought?" | Map existing alternatives. Identify the channels and platforms students currently use to discover second-hand items.
-5 | "How did you communicate with the seller?" | Understand the communication process. Identify how buyers and sellers establish contact and confirm whether an item is still available.
-6 | "How was the process of payment and delivery of the item that you bought?" | Map the transaction journey. Understand how students coordinate payment, delivery, and face-to-face exchanges.
-7 | "What do you like about using those WhatsApp groups?" | Identify strengths of the current solution. Discover which aspects of WhatsApp make the current buying experience convenient or useful for students.
-8 | "Is there anything frustrating or any inconvenience about the process of buying clothes?" | Identify pain points. Discover barriers and negative experiences within the current second-hand purchasing process, including scheduling difficulties, excessive notifications, and information getting lost.
-9 | "How is the security of the group? Is there only people from the university there?" | Assess trust and security. Understand whether students perceive the current groups as sufficiently controlled and restricted to the university community.
-10 | "If you could change one thing about the way students currently buy and sell second-hand items at the university, what would you change?" | Prioritize unmet needs. Identify the user's most important improvement to the current buying and selling experience.
-11 | "Based on your experience, what would you expect from a platform specifically for University of Los Andes students to buy and sell second-hand items?" | Explore requirements. Identify the features and characteristics users would expect from a dedicated second-hand marketplace.
-12 | "Would you actually use it instead of WhatsApp or another platform?" | Validate adoption intent. Assess whether users would realistically switch from existing channels to a dedicated university platform.
 
+| # | Question | Purpose |
+| :---: | :--- | :--- |
+| **1** | "Just to let you know this interview is being recorded. Is that okay for you?" | **Obtain consent.** Confirm that the interviewee agrees to the recording before starting the interview. |
+| **2** | "So if you want, we can start with a little presentation of who you are." | **Get to know the interviewee.** Create an initial introduction and gather basic information about the participant. |
+| **3** | "Have you ever bought or sold a secondhand item? And can you tell me about the last time you did it?" | **Understand real behavior.** Identify whether the participant has experience with second-hand transactions and anchor the interview in a specific, recent experience rather than hypothetical behavior. |
+| **4** | "So you have never sold any item?" | **Clarify the participant's experience.** Determine whether her experience is limited to buying or whether she has also participated as a seller. |
+| **5** | "What made you decide to buy this secondhand item instead of buying new?" | **Identify motivations.** Understand the factors that influenced the decision to purchase second-hand rather than new, such as price, convenience, and sustainability. |
+| **6** | "When, how did you find the item that you bought?" | **Map the discovery process.** Identify where and how the participant encountered the second-hand item she eventually purchased. |
+| **7** | "How did you communicate with her?" | **Understand buyer-seller communication.** Discover how the buyer initially contacts the seller and how availability is confirmed. |
+| **8** | "How was the process of the payment and delivery of the item that you bought?" | **Map the transaction process.** Understand how payment and physical delivery are handled between students. |
+| **9** | "What do you like about using those WhatsApp groups?" | **Identify strengths of the current solution.** Discover which aspects of WhatsApp make the existing second-hand buying experience useful, convenient, or easy. |
+| **10** | "Are they from the university?" | **Understand the current community.** Determine whether the WhatsApp groups are university-specific or include a broader community. |
+| **11** | "Is there anything frustrating or any inconvenience about the process that you made from buying the clothes?" | **Identify pain points.** Discover frustrations, barriers, and negative experiences in the current second-hand purchasing process. |
+| **12** | "And how is the security of the group? Is there only people from the university there?" | **Assess security and trust.** Understand how controlled the groups are and whether users feel that participation is restricted to university members. |
+| **13** | "If you could change one thing about the way students currently buy and sell secondhand items at the university, what would you change?" | **Prioritize unmet needs.** Identify the single change the participant considers most valuable for improving the current experience. |
+| **14** | "Based on your experience, what would you expect from a platform like that?" | **Explore product requirements.** Identify the characteristics and features the participant would expect from a dedicated University of Los Andes second-hand marketplace. |
+| **15** | "And would you actually use it instead of WhatsApp, another platform?" | **Validate adoption intent.** Determine whether the participant would realistically switch from WhatsApp or other existing channels to a dedicated platform. |
+| **16** | "Do you maybe want to add something else today?" | **Capture additional insights.** Give the participant an open opportunity to mention anything relevant that was not covered by the previous questions. |
 
-* **Insights:** 
+* **Insights:**
 
-Situation | What? | How? | Why?
--- | -- | -- | --
-1. Discovering Affordable and Sustainable Clothing | Ana decided to buy second-hand clothing after finding an item through a WhatsApp group instead of buying something new. | She browsed photos posted by another student, became interested in an item, and contacted the seller directly to check its availability. | She values the combination of lower prices, convenience, and sustainability, seeing second-hand purchases as a way to reuse clothes and reduce waste.
-2. Coordinating the Buyer-Seller Exchange | Ana had to arrange a face-to-face meeting with the seller to receive the clothing and complete the payment. | Because both students had different class schedules, they had to find a moment when they were available. Ana eventually went to the seller's class and waited outside while the seller brought her the item. | The exchange itself was simple, but coordinating two different university schedules created unnecessary friction in an otherwise easy purchasing process.
-3. Dealing with Information Overload in WhatsApp Groups | Ana finds it difficult to browse second-hand items because WhatsApp groups become saturated with notifications and repeated posts. | Sellers repeatedly repost the same items because messages disappear after 24–48 hours, causing products to get lost among large amounts of new messages. | WhatsApp is being used as a marketplace even though its message-based structure does not provide effective organization or categorization for products.
-4. Looking for a More Secure and Organized Platform | Ana wants a dedicated platform where students can search for second-hand items in a more organized and secure environment. | She would prefer to browse categorized items and specifically look for what she wants without dealing with daily message saturation. She would also feel more comfortable with controlled access to the university community. | She believes better organization would improve the buyer experience, while security would make her more willing to adopt a dedicated platform instead of WhatsApp.
+| Situation | What? | How? | Why? | 
+| :--- | :--- | :--- | :--- | 
+| **1. Disposing of Expired Medicines** | Samuel kept a set of expired medications at home and actively searched online to find a specialized disposal drop-off point rather than throwing them into the trash or toilet. | He acted conscientiously and carefully, investing personal time to browse the internet to locate the nearest official collection point. | He firmly believes hazardous residues do not belong in common trash and understands the hidden ecological damage caused by improper disposal. | 
+| **2. Finding Broken and Misused Collection Points** | When Samuel traveled to identified physical drop-off locations, he discovered several bins were non-existent, damaged, or being misused as ordinary trash cans. | He experienced frustration, annoyance, and skepticism upon seeing that the points found online were either unmaintained or neglected in practice. | Existing platforms lack verified, real-time maintenance and monitoring, causing citizens to lose trust in urban waste infrastructure. |
+| **3. Dealing with Unethical E-Waste Handlers** | When trying to recycle electronic devices, Samuel discovered that some collection services charged fees to pick up items only to dump them as standard garbage. | He felt disappointed and distrustful, rejecting services that disguise common disposal as specialized recycling practices. | He expects transparency and accountability in recycling pipelines so that collected materials are genuinely reused and recovered. | 
+| **4. Envisioning a Real-Time Drop-off Platform** | Samuel envisions an application providing updated drop-off locations, showing accepted item types, real-time capacity, and exact indoor placement (e.g., specific mall floor). | He engaged constructively and optimistically, clearly articulating functional requirements that would streamline the citizen recycling experience. | He wants to eliminate the friction of searching blind and ensure drop-off bins have available space before leaving home. | 
 
 > Interview's Link: https://drive.google.com/file/d/1pPxVTe-EaAQIeEs4MeLF9CrtZoql1yMy/view?usp=sharing
 
