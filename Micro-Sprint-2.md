@@ -183,6 +183,9 @@ These are the questions that were asked, along with the intention of each:
 | **3. Managing Security Risks and Valet Handovers** | José frequently has to park in unfamiliar, distant lots where he is required to leave his car keys with attendants. | He acts highly defensive by emptying his car of valuables, putting everything in his backpack, and worrying all day about potential vehicle damage. | Parking far away in insecure areas of Bogotá naturally triggers anxiety, and leaving keys removes his sense of control over his property. | 
 | **4. Dealing with Unpredictable Pricing** | José faces drastic price variations across different parking lots, sometimes paying up to 25k compared to a standard 15k. | He feels surprised, frustrated, and financially strained when forced into a more expensive lot just to make it to class on time. | The lack of transparent, standardized pricing in the area means students are at the mercy of whatever lot happens to have an open space. | 
 | **5. Searching for Pre-Trip Information** | José wishes he could know the exact real-time availability of parking spaces and traffic conditions *before* he even leaves his house. | He currently drives to the university relying purely on luck and routine, often resulting in wasted time and the frustration of arriving at a full lot. | Without predictive data or a live tracking platform, students cannot make informed decisions about when to leave or where to route their cars. |
+
+> Interview's Link: https://drive.google.com/drive/folders/12FiuQvRY6tK3IexeOHrA0kiI32Am-Ysx?usp=share_link
+
 * **Interviewers:** Carla
 * **Insights:** 
 
