@@ -148,7 +148,7 @@ Two key problem domains were selected to map detailed user end-to-end experience
 
 
 ### B. Journey Map: Parking Spots
-<img width="2500" height="1400" alt="1" src="https://github.com/user-attachments/assets/1a2ebff5-60de-4a4a-81e7-387fb4f06c0e" />
+<img width="1303" height="727" alt="journey map parking lots" src="https://github.com/user-attachments/assets/47d4be2f-e767-4f34-b9ab-523098d35635" />
 
 
 ---
