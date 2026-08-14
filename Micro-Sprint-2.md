@@ -61,14 +61,14 @@ Interview's Link: https://www.filemail.com/d/emnooektykxhiln (Available for 1 we
 ### Interview: Parking Spots
 * **Interviewer:** Daniel Felipe Diab Gonzalez
 * **Interviewee:** José (Software Engineering Student)
-* **Insights:** 
+* **Insights:**
+
 | Dimension | Insight Description |
 | :--- | :--- |
 | **What?** | The user faces traffic congestion, limited parking availability, security concerns, and unpredictable pricing when trying to park near campus. |
 | **How?** | He drives daily for 6:00 a.m. classes. While early city traffic is smooth, bottlenecks form near campus. He relies on primary lots (SD Building, Tequendama), turns to Waze for alternatives when they are full, and occasionally has to park far away, leave keys with attendants, or park on the street. |
 | **Why?** | High demand causes primary university lots to fill up rapidly. Unfamiliar parking locations cause continuous anxiety about vehicle safety and property theft, while extreme price differences (e.g., 15k vs 25k) create financial frustration. |
 | **Who?** | University students who commute by car daily and need reliable, affordable, and secure parking options near campus. |
-
 * **Interviewers:** Carla
 * **Insights:** 
 
