@@ -42,8 +42,16 @@ Below are the key insights gathered from individual user interviews conducted to
 
 ### Interview: Second Hand
 * **Interviewer:** Sabrina Nogueira
-* **Interviewee:** Ana (21 years old, Mechanical Engineering Student)
+* **Interviewee:** Anna (21 years old, Mechanical Engineering Student)
 * **Insights:** 
+
+| Dimension | Insight Description |
+| :--- | :--- |
+| **What?** | The user tries to buy a second-hand item on a whatsapp group. |
+| **How?** | She finds the process quick and easy, but it is not as secure as expected. In addition, it is annoying because there are a lot of notifications from that. |
+| **Why?** | People from outside the university get in the whatsapp group and there are tons of messages because the sellers must resend the items very often. |
+| **Who?** | Students from the University, usually late teenagers and young adults who want to save money and avoid the waste of clothes and other materials. |
+
 
 ### Interview: Marketplace
 * **Interviewers:** Andrés & Santiago
