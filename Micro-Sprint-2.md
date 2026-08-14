@@ -154,17 +154,35 @@ These are the questions that were asked, along with the intention of each:
 
 > You can also find the complete transcribe [here](https://uniandes-my.sharepoint.com/:b:/g/personal/a_boteror_uniandes_edu_co/IQCf87_ebROfQIySFE0ijkQ8AQ9uNlnDFtKChTOCjq-kF7s?e=JQ6Nto)
 
-### Interview: Parking Spots
+### Interview: Parking near Campus
 * **Interviewer:** Daniel Felipe Diab Gonzalez
 * **Interviewee:** José (Software Engineering Student)
+* **Evidence link:** Starbucks.m4a
+* **Question Bank:**
+
+| # | Question | Purpose |
+| :---: | :--- | :--- |
+| **1** | "Tell me how often do you drive to campus?" | **Understand commute frequency.** Establish a baseline for how heavily the user relies on driving as their primary mode of transportation. |
+| **2** | "Walk me through your typical morning routine when you drive to the campus... how is the flow of it?" | **Map the user journey.** Discover the step-by-step process, from early morning driving conditions to the bottleneck upon arrival. |
+| **3** | "Which parking lots do you normally use near the campus of the university and why those and not others?" | **Identify current solutions.** Learn which infrastructure the user prefers and the specific criteria (price, quality, recommendations) driving that choice. |
+| **4** | "Tell me about a specific time when it's hard for you to find parking?" | **Pinpoint extreme pain points.** Anchor the interview in a specific memory of frustration to uncover the reality of peak hour congestion. |
+| **5** | "What do you do in that situation... you are searching for more, you don't find it. What do you do?" | **Understand fallback strategies.** Discover the tools (like Waze) and workarounds the user relies on when their primary plan fails. |
+| **6** | "What do you feel when... going far away from campus... have you ever considered the safety of your car or your belongings?" | **Uncover emotional friction.** Explore the underlying anxieties related to vehicle damage and personal security in unfamiliar areas. |
+| **7** | "Has a parking lot ever surprised you with their price, in a good way or a bad way?" | **Evaluate financial friction.** Understand the user's price sensitivity and the frustration caused by unpredictable rates. |
+| **8** | "When you left your keys in a parking lot... how do you feel about that, do you do it on a regular basis?" | **Assess trust and risk tolerance.** Identify how users manage control over their property and their willingness to trust third-party attendants. |
+| **9** | "Have you ever used an app or method to check the availability of parking before leaving home?" | **Map existing alternatives.** Determine if the user is already seeking out proactive, tech-based solutions for their commute. |
+| **10** | "When you arrive to the university, do you ask someone to check... or you just go there and then you cry a little because you know that it's already full?" | **Identify process failures.** Highlight the "blind search" problem where users only discover a lack of availability upon physical arrival. |
+| **11** | "If you could know just one thing before leaving home related to parking, what would it be?" | **Prioritize unmet needs.** Uncover the single most valuable piece of information that a future digital solution should provide. |
+
 * **Insights:**
 
-| Dimension | Insight Description |
-| :--- | :--- |
-| **What?** | The user faces traffic congestion, limited parking availability, security concerns, and unpredictable pricing when trying to park near campus. |
-| **How?** | He drives daily for 6:00 a.m. classes. While early city traffic is smooth, bottlenecks form near campus. He relies on primary lots (SD Building, Tequendama), turns to Waze for alternatives when they are full, and occasionally has to park far away, leave keys with attendants, or park on the street. |
-| **Why?** | High demand causes primary university lots to fill up rapidly. Unfamiliar parking locations cause continuous anxiety about vehicle safety and property theft, while extreme price differences (e.g., 15k vs 25k) create financial frustration. |
-| **Who?** | University students who commute by car daily and need reliable, affordable, and secure parking options near campus. |
+| Situation | What? | How? | Why? | 
+| :--- | :--- | :--- | :--- | 
+| **1. Navigating Morning Traffic to Primary Lots** | José drives to campus daily for 6:00 a.m. classes, aiming for the SD building or Tequendama lots, but frequently encounters massive bottlenecks upon arrival. | He experiences a smooth initial commute through the city, but is forced to wait in long, stressful lines just to access the immediate campus vicinity. | Demand vastly outpaces supply at university-owned and highly recommended lots, creating a daily rush for limited, affordable spots. | 
+| **2. Resolving Parking Scarcity at Peak Times** | When his preferred lots are completely full, José is forced to scramble to find alternative parking spots further away from the campus. | He frantically uses navigation apps like Waze to locate nearby alternatives, and in extreme cases, is forced to park illegally on the street. | There is no centralized, real-time system to route drivers to available spots, forcing them into a reactive, stressful "blind search." |
+| **3. Managing Security Risks and Valet Handovers** | José frequently has to park in unfamiliar, distant lots where he is required to leave his car keys with attendants. | He acts highly defensive by emptying his car of valuables, putting everything in his backpack, and worrying all day about potential vehicle damage. | Parking far away in insecure areas of Bogotá naturally triggers anxiety, and leaving keys removes his sense of control over his property. | 
+| **4. Dealing with Unpredictable Pricing** | José faces drastic price variations across different parking lots, sometimes paying up to 25k compared to a standard 15k. | He feels surprised, frustrated, and financially strained when forced into a more expensive lot just to make it to class on time. | The lack of transparent, standardized pricing in the area means students are at the mercy of whatever lot happens to have an open space. | 
+| **5. Searching for Pre-Trip Information** | José wishes he could know the exact real-time availability of parking spaces and traffic conditions *before* he even leaves his house. | He currently drives to the university relying purely on luck and routine, often resulting in wasted time and the frustration of arriving at a full lot. | Without predictive data or a live tracking platform, students cannot make informed decisions about when to leave or where to route their cars. |
 * **Interviewers:** Carla
 * **Insights:** 
 
