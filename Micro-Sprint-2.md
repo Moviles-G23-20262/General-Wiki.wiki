@@ -54,8 +54,38 @@ Below are the key insights gathered from individual user interviews conducted to
 | **3. Dealing with Unethical E-Waste Handlers** | When trying to recycle electronic devices, Samuel discovered that some collection services charged fees to pick up items only to dump them as standard garbage. | He felt disappointed and distrustful, rejecting services that disguise common disposal as specialized recycling practices. | He expects transparency and accountability in recycling pipelines so that collected materials are genuinely reused and recovered. | 
 | **4. Envisioning a Real-Time Drop-off Platform** | Samuel envisions an application providing updated drop-off locations, showing accepted item types, real-time capacity, and exact indoor placement (e.g., specific mall floor). | He engaged constructively and optimistically, clearly articulating functional requirements that would streamline the citizen recycling experience. | He wants to eliminate the friction of searching blind and ensure drop-off bins have available space before leaving home. | 
 
-* **Interviewers:** Santiago
-* **Insights:** 
+### Interview: Special Waste Disposal Points
+* **Interviewers:** Santiago Bernal
+* **Interviewee:** Alejandra (21, Software Engineering Student )
+
+* **Question Bank:**
+
+| # | Question | Purpose |
+| :---: | :--- | :--- |
+| **1** | "Before we start, is it okay with you if I record the conversation? Great — to begin, could you tell me a little about yourself?" | Obtain consent and get to know the interviewee. Confirm agreement to record, break the ice, and gather basic demographic and background data. |
+| **2** | "Tell me a bit about your household — who lives there, and who usually handles the trash and recycling?" | Understand the household context. Identify who lives there and who is responsible for managing waste and recycling day to day. |
+| **3** | "Walk me through what happens to your waste on a normal day. Where does it go?" | Understand real behavior. Anchor the research in the concrete, everyday waste routine rather than theoretical intentions. |
+| **4** | "Think of the last time you had to get rid of something like a dead battery, an old phone or charger, a burnt-out light bulb, or a Tetra Pak carton. What did you do with it?" | Anchor in a recent, concrete action. Capture how the user handled a real special-waste item in the recent past. |
+| **5** | "How did you decide that was the right thing to do? Are you sure?" | Identify motivations and confidence. Uncover the reasoning and the level of certainty behind the disposal decision. |
+| **6** | "Are there things you keep around because you're not sure how to get rid of them? Tell me about them." | Surface hidden friction. Detect items that get stuck at home due to uncertainty about proper disposal. |
+| **7** | "Do you know of any recycling drop-off points near you? How did you find out about them?" | Map existing alternatives. Identify the current channels, places, and tools the user relies on to locate drop-off points. |
+| **8** | "What usually gets in the way? (Not knowing where / too far / no time / not sure it really gets recycled / something else?)" | Identify pain points. Discover the frictions, barriers, and doubts in the current disposal journey. |
+| **9** | "How much does distance matter? Would you go out of your way, or does it need to be on a route you already take?" | Understand effort tolerance. Assess how much detour or inconvenience the user is willing to accept to recycle. |
+| **10** | "Imagine an app where you pick a material and it shows the nearest place to drop it off, with directions. How, if at all, would that fit into your life?" | Explore requirements and fit. Validate the value proposition and understand how the solution would fit into the user's routine. |
+| **11** | "Beyond location, would tips on how to prepare each material (clean it, remove the cap, tape the battery terminals) be valuable — or is that too much?" | Test additional features. Gauge the value of preparation guidance as a complementary feature to location mapping. |
+| **12** | "What would stop you from using something like this?" | Identify adoption barriers. Uncover the obstacles that would prevent real, sustained use of the proposed app. |
+| **13** | "Is there anything I didn't ask about that you think matters here?" | Capture additional insights. Give the interviewee an open opportunity to raise anything the questions did not cover. |
+
+* **Insights:**
+
+| Situation | What? | How? | Why? |
+| :--- | :--- | :--- | :--- |
+| **1. Disposing of a Dead Phone Battery** | When her phone battery stopped working, the interviewee did not know where to dispose of it, so she searched online and found a battery recycling bin at Jumbo, where she took it to dispose of it safely. | She acted conscientiously, investing personal time to search online before acting, and only committed once she had located an official, safe collection point. | She wanted to be sure she was disposing of a hazardous item properly rather than tossing it in the regular trash, and the online research gave her the confidence that she was doing the right thing. |
+| **2. The Two-Bag Household Recycling Routine** | The interviewee's household separates waste into a black bag for non-recyclable waste and a white bag for recyclables, taking the bags out on Mondays, Wednesdays, and Fridays. | The whole family participates in separating waste, while her mom usually handles taking the trash out, following a fixed, established weekly schedule. | Recycling is treated as a shared household habit and civic routine, so separation happens by default for ordinary waste — even if special items still fall outside this system. |
+| **3. Discovering Drop-off Points Online and by Chance** | She knows of several drop-off points: a battery collection point and reward-based plastic-bottle recycling machines at Jumbo, and similar recycling points at Universidad de los Andes. | She discovered these points partly through online searches and partly by noticing them in person while she happened to be at those places. | There is no single reliable source for finding drop-off points, so the user depends on a mix of active searching and lucky in-person discovery, which leaves her knowledge incomplete and location-dependent. |
+| **4. Reacting to the Proposed App Concept** | The interviewee said she would use an app that maps the nearest drop-off point mostly for specific, occasional situations (like the phone battery), not as a daily app, and she valued added tips on how to prepare each material before recycling. | She engaged thoughtfully and honestly, imagining realistic scenarios of use while openly admitting that being in a hurry or feeling lazy could stop her from using it. | She sees the value clearly for rare, high-uncertainty moments but not for routine waste, and she is willing to take only a small detour — so convenience and low effort are decisive for real adoption. |
+
+* **Evidence link:** 
 ---
 
 ### Interview: Second Hand
