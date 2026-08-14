@@ -76,7 +76,7 @@ Below are the key insights gathered from individual user interviews conducted to
 | **12** | "What would stop you from using something like this?" | Identify adoption barriers. Uncover the obstacles that would prevent real, sustained use of the proposed app. |
 | **13** | "Is there anything I didn't ask about that you think matters here?" | Capture additional insights. Give the interviewee an open opportunity to raise anything the questions did not cover. |
 
-* **Insights:** https://drive.google.com/file/d/1QBjNmlJX7RTPNETA0ZLXGRMIzcmJ8DHf/view?usp=drive_link
+* **Insights:**
 
 | Situation | What? | How? | Why? |
 | :--- | :--- | :--- | :--- |
@@ -85,7 +85,7 @@ Below are the key insights gathered from individual user interviews conducted to
 | **3. Discovering Drop-off Points Online and by Chance** | She knows of several drop-off points: a battery collection point and reward-based plastic-bottle recycling machines at Jumbo, and similar recycling points at Universidad de los Andes. | She discovered these points partly through online searches and partly by noticing them in person while she happened to be at those places. | There is no single reliable source for finding drop-off points, so the user depends on a mix of active searching and lucky in-person discovery, which leaves her knowledge incomplete and location-dependent. |
 | **4. Reacting to the Proposed App Concept** | The interviewee said she would use an app that maps the nearest drop-off point mostly for specific, occasional situations (like the phone battery), not as a daily app, and she valued added tips on how to prepare each material before recycling. | She engaged thoughtfully and honestly, imagining realistic scenarios of use while openly admitting that being in a hurry or feeling lazy could stop her from using it. | She sees the value clearly for rare, high-uncertainty moments but not for routine waste, and she is willing to take only a small detour — so convenience and low effort are decisive for real adoption. |
 
-* **Evidence link:** 
+* **Evidence link:** https://drive.google.com/file/d/1QBjNmlJX7RTPNETA0ZLXGRMIzcmJ8DHf/view?usp=drive_link
 ---
 
 ### Interview: Second Hand
