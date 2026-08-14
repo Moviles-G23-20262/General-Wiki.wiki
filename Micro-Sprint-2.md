@@ -198,7 +198,7 @@ Based on the insights gathered during user interviews and our C2 session, we con
 
 * **Pink:** Carla Gonzalez
 
-Violet: Santiago Bernal
+* **Violet:** Santiago Bernal
 ![Brainstorm](https://github.com/Moviles-G23-20262/General-Wiki/blob/main/Brainstorm.png)
 
 
