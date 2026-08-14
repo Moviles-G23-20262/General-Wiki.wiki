@@ -61,16 +61,35 @@ Below are the key insights gathered from individual user interviews conducted to
 ### Interview: Second Hand
 * **Interviewer:** Sabrina Noguera
 * **Interviewee:** Anna (21 years old, Mechanical Engineering Student)
+
+* **Question Bank:**
+# | Question | Purpose
+-- | -- | --
+1 | "What is your name, how old are you, and what do you study?" | Get to know the interviewee. Break the ice and gather basic demographic and academic background data.
+2 | "Have you ever bought or sold a second-hand item? Can you tell me about the last time you did it?" | Understand real behavior. Anchor the research in a concrete, recent second-hand buying or selling experience rather than hypothetical behavior.
+3 | "What made you decide to buy this second-hand item instead of buying new?" | Identify motivations. Uncover the main drivers behind second-hand purchases, including price, convenience, and environmental considerations.
+4 | "How did you find the item that you bought?" | Map existing alternatives. Identify the channels and platforms students currently use to discover second-hand items.
+5 | "How did you communicate with the seller?" | Understand the communication process. Identify how buyers and sellers establish contact and confirm whether an item is still available.
+6 | "How was the process of payment and delivery of the item that you bought?" | Map the transaction journey. Understand how students coordinate payment, delivery, and face-to-face exchanges.
+7 | "What do you like about using those WhatsApp groups?" | Identify strengths of the current solution. Discover which aspects of WhatsApp make the current buying experience convenient or useful for students.
+8 | "Is there anything frustrating or any inconvenience about the process of buying clothes?" | Identify pain points. Discover barriers and negative experiences within the current second-hand purchasing process, including scheduling difficulties, excessive notifications, and information getting lost.
+9 | "How is the security of the group? Is there only people from the university there?" | Assess trust and security. Understand whether students perceive the current groups as sufficiently controlled and restricted to the university community.
+10 | "If you could change one thing about the way students currently buy and sell second-hand items at the university, what would you change?" | Prioritize unmet needs. Identify the user's most important improvement to the current buying and selling experience.
+11 | "Based on your experience, what would you expect from a platform specifically for University of Los Andes students to buy and sell second-hand items?" | Explore requirements. Identify the features and characteristics users would expect from a dedicated second-hand marketplace.
+12 | "Would you actually use it instead of WhatsApp or another platform?" | Validate adoption intent. Assess whether users would realistically switch from existing channels to a dedicated university platform.
+
+
 * **Insights:** 
 
-| Dimension | Insight Description |
-| :--- | :--- |
-| **What?** | The user tries to buy a second-hand item on a whatsapp group. |
-| **How?** | She finds the process quick and easy, but it is not as secure as expected. In addition, it is annoying because there are a lot of notifications from that. |
-| **Why?** | People from outside the university get in the whatsapp group and there are tons of messages because the sellers must resend the items very often. |
-| **Who?** | Students from the University, usually late teenagers and young adults who want to save money and avoid the waste of clothes and other materials. |
+Situation | What? | How? | Why?
+-- | -- | -- | --
+1. Discovering Affordable and Sustainable Clothing | Ana decided to buy second-hand clothing after finding an item through a WhatsApp group instead of buying something new. | She browsed photos posted by another student, became interested in an item, and contacted the seller directly to check its availability. | She values the combination of lower prices, convenience, and sustainability, seeing second-hand purchases as a way to reuse clothes and reduce waste.
+2. Coordinating the Buyer-Seller Exchange | Ana had to arrange a face-to-face meeting with the seller to receive the clothing and complete the payment. | Because both students had different class schedules, they had to find a moment when they were available. Ana eventually went to the seller's class and waited outside while the seller brought her the item. | The exchange itself was simple, but coordinating two different university schedules created unnecessary friction in an otherwise easy purchasing process.
+3. Dealing with Information Overload in WhatsApp Groups | Ana finds it difficult to browse second-hand items because WhatsApp groups become saturated with notifications and repeated posts. | Sellers repeatedly repost the same items because messages disappear after 24–48 hours, causing products to get lost among large amounts of new messages. | WhatsApp is being used as a marketplace even though its message-based structure does not provide effective organization or categorization for products.
+4. Looking for a More Secure and Organized Platform | Ana wants a dedicated platform where students can search for second-hand items in a more organized and secure environment. | She would prefer to browse categorized items and specifically look for what she wants without dealing with daily message saturation. She would also feel more comfortable with controlled access to the university community. | She believes better organization would improve the buyer experience, while security would make her more willing to adopt a dedicated platform instead of WhatsApp.
 
-> Interview's Link: https://www.filemail.com/d/emnooektykxhiln (Available for 1 week)
+> Interview's Link: https://drive.google.com/file/d/1pPxVTe-EaAQIeEs4MeLF9CrtZoql1yMy/view?usp=sharing
+
 
 ### Interview: Marketplace
 * **Interviewers:** Andrés 
