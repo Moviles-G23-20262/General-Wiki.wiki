@@ -32,6 +32,7 @@ Below are the key insights gathered from individual user interviews conducted to
 * **Interviewee:** Samuel Villamizar (22 years old, Mechanical Engineering Student)
 * **Evidence link:** https://drive.google.com/file/d/1QtdaF51Kp-9YbDj1qnrzzlLiay110zLr/view?usp=sharing
 * **Question Bank:**
+
 | # | Question | Purpose |
 | :---: | :--- | :--- |
 | **1** | “¿Cuál es tu nombre, cuántos años tienes y a qué te dedicas?” | **Get to know the interviewee.** Break the ice and gather basic demographic and background data. |
