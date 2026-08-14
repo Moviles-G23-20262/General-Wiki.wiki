@@ -52,6 +52,7 @@ Below are the key insights gathered from individual user interviews conducted to
 | **Why?** | People from outside the university get in the whatsapp group and there are tons of messages because the sellers must resend the items very often. |
 | **Who?** | Students from the University, usually late teenagers and young adults who want to save money and avoid the waste of clothes and other materials. |
 
+Interview's Link: https://www.filemail.com/d/emnooektykxhiln (Available for 1 week)
 
 ### Interview: Marketplace
 * **Interviewers:** Andrés & Santiago
