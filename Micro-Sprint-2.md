@@ -94,10 +94,18 @@ Based on the insights gathered during user interviews and our C2 session, we con
 
 
 
-### A. City Recycling Points Solution Prototype
-* **Core Value Proposition:** Real-time updates on active recycling points, accurate location detail within venues (e.g., floor/aisle level), and material prep tips.
+### CampusSwap Marketplace Solution Prototype
+
+* **Core Value Proposition:** A secure, peer-to-peer campus marketplace designed exclusively for university students to easily buy, sell, and trade specific academic materials (such as textbooks, calculators, and lab gear) within their own university community, reducing waste and saving money.
+
 * **UI Sketches / Wireframes:**
-  *(We must insert solution wireframes here)*
+  > [Figma Dynamic Prototype](https://pen-array-62325876.figma.site/)
+
+* **Key Screens & Features Description:**
+  * **Visual Theme & Identity:** A friendly, student-centered notebook aesthetic complete with clean card layouts, playful microcopy, and clear typography tailored to academic life.
+  * **Authentication & Onboarding:** Simple access flow with a clear tagline (*"buy & sell within your uni!"*) that establishes the exclusive, community-driven scope of the app.
+  * **Home & Discovery Dashboard:** Features a specialized search bar for academic gear and quick-access category filters (e.g., *Books, Electronics, Lab Gear*). The "Hot Deals" section highlights heavily discounted course materials to directly address the financial burden of brand-new resources.
+  * **Item Details & Trust Building:** Provides crucial academic context by tagging items with the specific courses they are used for (e.g., *For: MATH 201, PHYS 101*). It fosters a trustworthy environment by displaying peer seller ratings, item conditions, and a direct "Chat" button to facilitate safe, on-campus handoffs.
 
 
 ---
