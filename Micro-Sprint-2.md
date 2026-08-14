@@ -38,6 +38,9 @@ Below are the key insights gathered from individual user interviews conducted to
 | **Why?** | He strongly believes in environmental responsibility and feels a moral obligation to prevent hazardous waste from harming the ecosystem while maximizing material reuse. |
 | **Who?** | Environmentally conscious, practical, and tech-savvy user who deeply values accurate information and time efficiency. |
 
+> Interview's Link: https://drive.google.com/file/d/1QtdaF51Kp-9YbDj1qnrzzlLiay110zLr/view?usp=sharing
+
+
 * **Interviewers:** Santiago
 * **Insights:** 
 ---
@@ -54,7 +57,7 @@ Below are the key insights gathered from individual user interviews conducted to
 | **Why?** | People from outside the university get in the whatsapp group and there are tons of messages because the sellers must resend the items very often. |
 | **Who?** | Students from the University, usually late teenagers and young adults who want to save money and avoid the waste of clothes and other materials. |
 
-Interview's Link: https://www.filemail.com/d/emnooektykxhiln (Available for 1 week)
+> Interview's Link: https://www.filemail.com/d/emnooektykxhiln (Available for 1 week)
 
 ### Interview: Marketplace
 * **Interviewers:** Andrés 
