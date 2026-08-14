@@ -130,17 +130,22 @@ Two key problem domains were selected to map detailed user end-to-end experience
 ---
 
 ##  4. Brainstorming & Proposed Solution Prototypes
+
+### Brainstorming - Second Hand
 Based on the insights gathered during user interviews and our C2 session, we conducted a brainstorming process to sketch early-stage solution prototypes (Wireframes/ UI Mockups):
 <img width="960" height="657" alt="móviles" src="https://github.com/user-attachments/assets/aca3afec-02bb-482c-9401-426a2ea112dc" />
 
 
-
-### CampusSwap Marketplace Solution Prototype
+### Solution Prototype - CampusSwap Marketplace 
 
 * **Core Value Proposition:** A secure, peer-to-peer campus marketplace designed exclusively for university students to easily buy, sell, and trade specific academic materials (such as textbooks, calculators, and lab gear) within their own university community, reducing waste and saving money.
 
 * **UI Sketches / Wireframes:**
   > [Figma Dynamic Prototype](https://pen-array-62325876.figma.site/)
+
+
+* **Video Presentation:**
+  > [Figma Prototype Video]()
 
 * **Key Screens & Features Description:**
   * **Visual Theme & Identity:** A friendly, student-centered notebook aesthetic complete with clean card layouts, playful microcopy, and clear typography tailored to academic life.
