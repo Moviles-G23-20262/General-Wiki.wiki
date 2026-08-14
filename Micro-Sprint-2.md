@@ -38,6 +38,8 @@ Below are the key insights gathered from individual user interviews conducted to
 | **Why?** | He strongly believes in environmental responsibility and feels a moral obligation to prevent hazardous waste from harming the ecosystem while maximizing material reuse. |
 | **Who?** | Environmentally conscious, practical, and tech-savvy user who deeply values accurate information and time efficiency. |
 
+* **Interviewers:** Santiago
+* **Insights:** 
 ---
 
 ### Interview: Second Hand
@@ -55,7 +57,7 @@ Below are the key insights gathered from individual user interviews conducted to
 Interview's Link: https://www.filemail.com/d/emnooektykxhiln (Available for 1 week)
 
 ### Interview: Marketplace
-* **Interviewers:** Andrés & Santiago
+* **Interviewers:** Andrés 
 * **Insights:** 
 
 ### Interview: Parking Spots
