@@ -23,7 +23,7 @@ Welcome to the official Wiki for our mobile application development course. This
 Below is the structured roadmap for each weekly deliverable:
 
 ###  Available Deliverables:
-* **[Micro Sprint 2 (MS2) - Problem Identification & Insights](./Micro-Sprint-2)** *(Published)*
+* **[Micro Sprint 2 (MS2) - Problem Identification & Insights](./Micro-Sprint-2)** 
 
 ---
 
