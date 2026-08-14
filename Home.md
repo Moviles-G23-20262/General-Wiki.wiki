@@ -10,7 +10,7 @@ Welcome to the official Wiki for our mobile application development course. This
 | Name | Primary Role | 
 | :--- | :--- |
 | **Angie Gutiérrez** | 202223607 |
-| **Sabrina Nogueira** | 202310720 |
+| **Sabrina Noguera** | 202310720 |
 | **Andrés Botero** | 202223503 |
 | **Santiago Bernal** | 202115057 | 
 | **Daniel Diab** | 202212289 |
