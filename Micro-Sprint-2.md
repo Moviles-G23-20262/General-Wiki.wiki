@@ -41,7 +41,7 @@ Below are the key insights gathered from individual user interviews conducted to
 ---
 
 ### Interview: Second Hand
-* **Interviewer:** Sabrina Nogueira
+* **Interviewer:** Sabrina Noguera
 * **Interviewee:** Anna (21 years old, Mechanical Engineering Student)
 * **Insights:** 
 
