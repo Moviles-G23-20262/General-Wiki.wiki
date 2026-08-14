@@ -175,7 +175,7 @@ These are the questions that were asked, along with the intention of each:
 Two key problem domains were selected to map detailed user end-to-end experiences:
 
 ### A. Journey Map: Marketplace
-
+![journey map marketplace](https://github.com/Moviles-G23-20262/General-Wiki/blob/main/JourneyMapMarketplace.png)
 
 ### B. Journey Map: Parking Spots
 <img width="1303" height="727" alt="journey map parking lots" src="https://github.com/user-attachments/assets/47d4be2f-e767-4f34-b9ab-523098d35635" />
