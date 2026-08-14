@@ -30,15 +30,21 @@ Below are the key insights gathered from individual user interviews conducted to
 ### Interview: City Recycling Points
 * **Interviewer:** Angie Gutiérrez
 * **Interviewee:** Samuel Villamizar (22 years old, Mechanical Engineering Student)
+* **Evidence link:** https://drive.google.com/file/d/1QtdaF51Kp-9YbDj1qnrzzlLiay110zLr/view?usp=sharing
+* **Question Bank:** 
+*#### Phase 1: Introduction & Warm-up* *“To start, could you tell me a little bit about your daily routine regarding household waste and recycling?”
+*#### Phase 2: Habits & Knowledge (What & How)* *“How do you currently find out where to drop off specific materials (e.g., plastics, glass, e-waste)?”** *“How often do you visit a physical recycling point, and what usually motivates that trip?”** *“Can you walk me through the last time you tried to dispose of recyclable items outside your home?”
+*#### Phase 3: Pain Points & Frustrations (Why)* *“What is the most frustrating part about using or finding recycling stations in your area?”** *“Have you ever given up on dropping off recyclable items? What caused that friction?”** *“How confident do you feel about the classification rules at current drop-off spots?”
+*#### Phase 4: Mobile Solutions & Expectations* *“If you had an app to help you manage this, what is the single most critical piece of information you’d need before leaving home?”** *“How would you expect information about point status, accepted materials, or schedules to be presented?”*
 
-| Dimension | Insight Description |
-| :--- | :--- |
-| **What?** | The user actively searches online for collection points for expired medicine and electronic waste, but often finds non-existent, broken, or mismanaged bins used as regular garbage cans. |
-| **How?** | He behaves in a proactive and informed manner, yet expresses high frustration and uncertainty due to the lack of real-time updates across existing platforms. |
-| **Why?** | He strongly believes in environmental responsibility and feels a moral obligation to prevent hazardous waste from harming the ecosystem while maximizing material reuse. |
-| **Who?** | Environmentally conscious, practical, and tech-savvy user who deeply values accurate information and time efficiency. |
 
-> Interview's Link: https://drive.google.com/file/d/1QtdaF51Kp-9YbDj1qnrzzlLiay110zLr/view?usp=sharing
+
+| Situation | What? | How? | Why? | Who? |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Disposing of Expired Medicines** | Samuel kept a set of expired medications at home and actively searched online to find a specialized disposal drop-off point rather than throwing them into the trash or toilet. | He acted conscientiously and carefully, investing personal time to browse the internet to locate the nearest official collection point. | He firmly believes hazardous residues do not belong in common trash and understands the hidden ecological damage caused by improper disposal. | Samuel, a 22-year-old Mechanical Engineering student with strong environmental awareness and civic responsibility. |
+| **2. Finding Broken and Misused Collection Points** | When Samuel traveled to identified physical drop-off locations, he discovered several bins were non-existent, damaged, or being misused as ordinary trash cans. | He experienced frustration, annoyance, and skepticism upon seeing that the points found online were either unmaintained or neglected in practice. | Existing platforms lack verified, real-time maintenance and monitoring, causing citizens to lose trust in urban waste infrastructure. | Samuel, a pragmatic student who values reliability and dislikes wasting time on inaccurate information. |
+| **3. Dealing with Unethical E-Waste Handlers** | When trying to recycle electronic devices, Samuel discovered that some collection services charged fees to pick up items only to dump them as standard garbage. | He felt disappointed and distrustful, rejecting services that disguise common disposal as specialized recycling practices. | He expects transparency and accountability in recycling pipelines so that collected materials are genuinely reused and recovered. | Samuel, an engineering student who values technical efficiency and genuine sustainability over performative efforts. |
+| **4. Envisioning a Real-Time Drop-off Platform** | Samuel envisions an application providing updated drop-off locations, showing accepted item types, real-time capacity, and exact indoor placement (e.g., specific mall floor). | He engaged constructively and optimistically, clearly articulating functional requirements that would streamline the citizen recycling experience. | He wants to eliminate the friction of searching blind and ensure drop-off bins have available space before leaving home. | Samuel, a tech-savvy user who believes clear digital visibility and accurate location data will motivate widespread civic recycling. |
 
 
 * **Interviewers:** Santiago
