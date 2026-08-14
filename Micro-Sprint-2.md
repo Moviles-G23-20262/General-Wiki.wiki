@@ -77,6 +77,8 @@ Two key problem domains were selected to map detailed user end-to-end experience
 
 ##  4. Brainstorming & Proposed Solution Prototypes
 Based on the insights gathered during user interviews and our C2 session, we conducted a brainstorming process to sketch early-stage solution prototypes (Wireframes/UI Mockups):
+<img width="1920" height="1080" alt="Post unused items" src="https://github.com/user-attachments/assets/53798429-3350-4111-87d8-b28a6046a518" />
+
 
 ### A. City Recycling Points Solution Prototype
 * **Core Value Proposition:** Real-time updates on active recycling points, accurate location detail within venues (e.g., floor/aisle level), and material prep tips.
