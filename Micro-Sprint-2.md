@@ -232,7 +232,7 @@ Based on the insights gathered during user interviews and our C2 session, we con
 
 
 * **Video Presentation:**
-  > [Figma Prototype Video]()
+  > [Figma Prototype Video](https://uniandes-my.sharepoint.com/:v:/g/personal/a_boteror_uniandes_edu_co/IQBZ11BkjibcS4JPM2T6rApXAYBL2bCawEfD1ZUoKljMe_c?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=qjcLC9)
 
 * **Key Screens & Features Description:**
   * **Visual Theme & Identity:** A friendly, student-centered notebook aesthetic complete with clean card layouts, playful microcopy, and clear typography tailored to academic life.
