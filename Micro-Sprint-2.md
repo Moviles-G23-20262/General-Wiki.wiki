@@ -187,8 +187,46 @@ These are the questions that were asked, along with the intention of each:
 > Interview's Link: https://drive.google.com/drive/folders/12FiuQvRY6tK3IexeOHrA0kiI32Am-Ysx?usp=share_link
 
 * **Interviewers:** Carla
-* **Insights:** 
-
+* **Interviewees:**
+  * **Frequent Buyer:** Maria, Universidad de los Andes student who occasionally buys online and uses marketplaces to compare options and prices
+  * **Occasional Seller:** Pedro, Person who has sold personal items through digital platforms
+#### Question Bank Frequent Buyer
+ 
+| # | Question | Purpose |
+| :---: | :--- | :--- |
+| **1** | "How often do you buy products through marketplaces?" | **Establish behavior frequency.** Anchor the interview in real purchasing habits rather than hypothetical interest. |
+| **2** | "What is the first thing you check when you find a product that interests you?" | **Map the evaluation sequence.** Identify which signals the buyer prioritizes and in what order when assessing a listing. |
+| **3** | "What problems have you had buying in marketplaces?" | **Identify pain points.** Surface concrete frictions and negative experiences in the current buying journey. |
+| **4** | "What makes you trust a seller?" | **Understand trust drivers.** Uncover the positive signals that reduce perceived risk before committing to a purchase. |
+| **5** | "What generates distrust in you?" | **Understand risk signals.** Identify the red flags that cause a buyer to abandon a listing. |
+| **6** | "How important is it to be able to compare different products?" | **Assess comparison needs.** Measure how central price/quality comparison is to the decision process. |
+| **7** | "What information would you like to find more easily?" | **Explore requirements.** Pinpoint the data buyers currently have to hunt for and would expect a platform to surface. |
+| **8** | "If you could change one thing about current marketplaces, what would you change?" | **Prioritize unmet needs.** Isolate the single most critical improvement from the buyer's point of view. |
+ 
+#### Question Bank Occasional Seller
+ 
+| # | Question | Purpose |
+| :---: | :--- | :--- |
+| **1** | "How often do you sell products in marketplaces?" | **Establish seller profile.** Determine whether selling is occasional or habitual, and what triggers it. |
+| **2** | "What difficulties do you find when publishing a product?" | **Identify listing friction.** Understand the effort required to create a complete, competitive publication. |
+| **3** | "What questions do you get most often?" | **Detect repetitive workload.** Reveal which information gaps force sellers into redundant conversations. |
+| **4** | "What makes it difficult to make a sale?" | **Identify conversion barriers.** Surface the behaviors that waste seller time without closing a transaction. |
+| **5** | "How important is the seller's reputation?" | **Validate reputation mechanics.** Confirm whether sellers perceive reputation as a real driver of sales. |
+| **6** | "What information would you like the platform to show about buyers?" | **Explore two-sided trust.** Test whether trust signals are needed in the buyer→seller direction as well. |
+| **7** | "What would you improve about the sales process?" | **Explore requirements.** Identify the features that would reduce the operational burden of selling. |
+| **8** | "What would make you use a marketplace platform more?" | **Validate adoption intent.** Determine the conditions under which the seller would switch to or increase use of a platform. |
+ 
+#### Insights
+ 
+| Situation | What? | How? | Why? | Who? |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Comparing Multiple Listings Before Buying** | The buyer opens several publications at the same time whenever she is looking for something specific, reviewing price, characteristics and opinions across all of them before deciding. | She works manually and methodically, keeping parallel tabs open and mentally collecting scattered data to build her own comparison of price, quality and delivery conditions. | No platform consolidates this information, so the buyer has to reconstruct the comparison herself, turning a routine purchase into a slow research task. | A university student who buys online several times a month and treats every purchase as a comparison exercise. |
+| **2. Reading Trust Signals Instead of Product Data** | Before committing, the buyer checks the seller's reputation, number of sales, response speed and the comments of previous buyers — not only the price and photos. | She acts defensively, screening profiles for history and activity, and discards listings with new profiles, unusually low prices or little information. | Her main fear is paying for a product that never arrives, so reputation acts as her only available guarantee in the absence of formal protection. | A cautious buyer for whom perceived seller reliability outweighs a marginally better price. |
+| **3. Facing Incomplete or Misleading Listings** | The buyer has repeatedly found listings where the description is insufficient, the photos do not represent what actually arrives, or the item is shown as available when it is not. | She reacts with frustration and extra effort, either investigating further, messaging the seller, or abandoning the purchase entirely. | Sellers decide individually how much information to publish, so listing quality is inconsistent and the burden of verification falls on the buyer. | A buyer who has already been burned by inaccurate listings and now anticipates the risk. |
+| **4. Publishing an Item Takes More Effort Than Expected** | The seller must take photos, write a description, set a price and then personally answer questions from many different people every time she publishes something she no longer uses. | She invests significant personal time up front and repeatedly afterwards, since the same doubts arrive over and over from different buyers. | Listings do not enforce a minimum information standard, so gaps in the publication are transferred directly into repetitive one-to-one conversations. | An occasional seller who publishes items she no longer uses and is deterred by the operational cost. |
+| **5. Filtering Buyers Who Never Close the Deal** | The seller regularly deals with people who ask many questions but never buy, negotiate excessively, or stop responding after a price has already been agreed. | She spends time on conversations with no outcome, unable to distinguish genuinely interested buyers from casual browsers. | There is no signal about buyer reliability — reputation systems only work in one direction — so the seller carries all the uncertainty of the interaction. | An occasional seller who needs to protect her time and wants some guarantee of buyer commitment. |
+| **6. Expecting Reputation to Work in Both Directions** | Both interviewees want visible reliability signals: the buyer wants proof the seller is trustworthy, and the seller wants to know whether the buyer has completed previous purchases or has good references from other sellers. | Each side currently infers reliability from indirect clues (ratings, history, response speed) or simply accepts the risk when no information exists. | Trust is the real currency of the transaction, and a one-sided reputation system leaves half of the participants exposed. | Both profiles — buyer and seller — converge on symmetric reputation as the condition for participating comfortably. |
+ 
 
 
 * **Podcast - Summary Interviews** https://drive.google.com/file/d/1QK-CIM_sDyds5XgWPfLNt0oZ1XcF9jSG/view?usp=drive_link
