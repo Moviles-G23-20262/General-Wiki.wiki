@@ -2,63 +2,96 @@
 > **Problem Domain:** CampusSwap Marketplace (peer-to-peer academic materials exchange)
 
 Two empathy maps were developed for prospective users identified during MS2 interviews, representing the two sides of the marketplace: a **student with unused materials** and a **frequent comparison-driven buyer**.
+ 
+## Empathy Map 1 — Isabella
+*Made by: Daniel Diab*
+ 
+<img width="700" height="800" alt="EmpathyMap_Isabella" src="https://github.com/user-attachments/assets/fb812d43-4443-4ed9-9efa-ab52b5691732" />
+
+ 
+### 1. Who are we empathizing with?
+Isabella, 22, Audiovisual Communication student at Universidad de La Sabana. Owns unused course materials (calculator, books); has bought and sold secondhand academic items with mixed success. Her role spans **both sides** of the marketplace — she has things to sell and also buys occasionally.
+ 
+### 2. What does she need to DO?
+- Decide what to do with materials she no longer uses instead of letting them pile up in her room.
+- Find real buyers for niche used items (e.g. language textbooks), without relying only on classmates.
+- Trust an item's condition before buying it, without seeing it in person.
+- Quickly filter listings relevant to her program, avoiding noise from other majors.
+- **Success looks like:** selling what she doesn't use without extra effort, and buying secondhand with the same confidence as buying new.
+### 3. What does she SEE?
+- Her unused Introduction to Economics calculator sitting in her room.
+- Informal, disorganized channels with no categories by academic program.
+- Classmates who'd rather pay more for a new book than buy a used one with no guarantees.
+- No photos or clear evidence of condition in the few secondhand listings she comes across.
+### 4. What does she SAY?
+- "It's just laying around in my bedroom." *(about her calculator)*
+- "I usually just get things from my siblings."
+- "The condition needs to be really clear — new, old, or stained."
+- "I tried to sell my French book but nobody wanted the used one."
+### 5. What does she DO?
+- Buys a calculator for class, barely uses it, and defaults to her phone's calculator app instead.
+- Relies on hand-me-downs from her siblings instead of searching among strangers.
+- Attempts to sell a used book directly to classmates who need it.
+- Imagines an ideal platform with condition tags and program-based categories.
+### 6. What does she HEAR?
+- Classmates saying they'd rather buy new "just in case" when there's no way to verify a used item's condition.
+- Her siblings mentioning what materials they already have available before she buys anything new.
+- Scattered comments from other students about how hard it is to find something specific to their major among posts from other programs.
+- Little to no mention of a trustworthy secondhand platform within the university — the option barely comes up.
+### 7. What does she THINK and FEEL?
+ 
+| PAINS | GAINS |
+| --- | --- |
+| Ends up with unused materials taking up space with no easy resale channel. | Already has a family network that solves part of her sourcing needs — she knows the value of easy access. |
+| Buyers prefer brand-new over used when trust/condition isn't clearly established. | Would adopt a platform that gives visual proof of condition and filters by program. |
+| No categorization by academic program — browsing is inefficient and frustrating. | Feels optimistic and engaged when picturing a more organized, trustworthy system. |
+ 
+**Additional thoughts and feelings:** Mildly frustrated about money spent on something redundant (the calculator); comfortable and low-stress when the source is family; disappointed and a little discouraged after failing to sell the French book.
+ 
 ---
+ 
+## Empathy Map 2 — Maria
+*Made by: Daniel Diab*
+ 
+<img width="700" height="800" alt="EmpathyMap_Maria" src="https://github.com/user-attachments/assets/3f75d8ea-4f7e-4bc1-b26b-41a68847bd2c" />
 
-## Empathy Map 1: Isabella
-made by: Daniel Diab
-
-**Persona:** Isabella, 22, Audiovisual Communication student at Universidad de La Sabana. Owns unused course materials (calculator, books); has tried, with mixed success, to buy and sell second-hand academic items.
-
-| **SAYS** | **THINKS** |
+ 
+### 1. Who are we empathizing with?
+Maria, university student at Universidad de los Andes, a frequent online buyer who treats every marketplace purchase as a comparison exercise. Her role is that of a **repeat, experience-hardened buyer** who demands proof before committing to a purchase.
+ 
+### 2. What does she need to DO?
+- Compare price, quality, and delivery conditions across multiple listings without manually opening and cross-referencing every tab.
+- Verify a seller's real reputation before messaging or paying.
+- Spot red flags (new sellers, suspiciously low prices, photos that don't match reality) before wasting time or money.
+- **Success looks like:** deciding with confidence without having to do the verification work the platform should already provide.
+### 3. What does she SEE?
+- Multiple open tabs with different listings she has to compare manually.
+- Seller profiles with inconsistent history — some new, some with few reviews.
+- Product photos that, in the past, didn't match what she actually received.
+- Very low prices with no supporting information behind them.
+### 4. What does she SAY?
+- "I open a bunch of listings at once to compare them."
+- "The first thing I check is the seller's reputation."
+- "I've been burned by photos that don't match what showed up."
+- "I want to see number of sales, response speed, and reviews — not just the price."
+### 5. What does she DO?
+- Keeps multiple tabs open, manually cross-referencing price, quality, and delivery conditions across listings.
+- Screens seller profiles for history, activity, and prior reviews before messaging.
+- Discards listings from new, low-activity, or suspiciously cheap sellers.
+- Has messaged sellers directly to verify details when descriptions or photos feel incomplete.
+### 6. What does she HEAR?
+- Other buyers' stories of being scammed or receiving items that didn't match what was advertised.
+- Informal advice to "check the profile carefully before buying from someone."
+- Complaints that current platforms don't offer real protection to buyers.
+- Little to no mention of any shared trust standard across sellers — everyone evaluates it their own way.
+### 7. What does she THINK and FEEL?
+ 
+| PAINS | GAINS |
 | --- | --- |
-| "It's just laying around in my bedroom." | "I wish I didn't have to scroll through stuff from other majors." |
-| "I usually just get things from my siblings." | "Will this actually sell, or will people just want it brand new?" |
-| "The condition needs to be really clear — new, old, or stained." | "If it's organized by program, I'd actually use it." |
-| "I tried to sell my French book but nobody wanted the used one." | "I need visual proof before I trust what I'm buying." |
-
-| **DOES** | **FEELS** |
-| --- | --- |
-| Buys a calculator for class, barely uses it, defaults to her phone app instead. | Mildly frustrated — money spent on something redundant. |
-| Relies on siblings' hand-me-downs instead of searching among strangers. | Comfortable and low-stress when the source is family. |
-| Attempts to sell a used book directly to classmates who need it. | Disappointed and a little discouraged after failing to close the sale. |
-| Imagines an ideal platform with condition tags and program-based categories. | Optimistic and engaged when picturing a more organized, trustworthy system. |
-
-### Pains
-- Ends up with unused materials taking up space with no easy resale channel.
-- Buyers prefer brand-new over used when trust/condition isn't clearly established.
-- No categorization by academic program — browsing is inefficient.
-
-### Gains
-- A family network already solves *some* of her sourcing needs — she knows the value of easy access.
-- Would adopt a platform that gives visual proof of condition and filters by program.
-
+| No platform consolidates price/quality/reputation comparisons — she has to do it manually. | Values structured trust signals (seller history, response speed, reviews) as a real substitute for the lack of formal buyer protection. |
+| Listing quality is inconsistent; the verification burden falls entirely on the buyer. | Would engage more readily with a platform that surfaces comparison data and verified condition/reputation up front, reducing her manual research effort. |
+| Reputation systems are one-directional — she has no way to signal trust back, and no shared standard exists across sellers. | Feels relieved when reputation signals are strong enough to move forward with a purchase. |
+ 
+**Additional thoughts and feelings:** "Is this seller even real? Their profile looks new." — distrust as her first instinct; mentally taxed treating routine purchases like research tasks; defensive and cautious, actively looking for reasons to distrust; frustrated when she has to do extra legwork the listing should have covered; her biggest fear is paying and never getting the item.
+ 
 ---
-
-## Empathy Map 2: Maria 
-made by: Daniel Diab
-
-
-**Persona:** Maria, university student (Universidad de los Andes) who buys online frequently and treats every purchase on a marketplace as a comparison exercise.
-
-| **SAYS** | **THINKS** |
-| --- | --- |
-| "I open a bunch of listings at once to compare them." | "Is this seller even real? Their profile looks new." |
-| "The first thing I check is the seller's reputation." | "I shouldn't have to rebuild this comparison myself every time." |
-| "I've been burned by photos that don't match what showed up." | "A low price with no info is a red flag, not a deal." |
-| "I want to see number of sales, response speed, and reviews — not just the price." | "My biggest fear is paying and never getting the item." |
-
-| **DOES** | **FEELS** |
-| --- | --- |
-| Keeps multiple tabs open, manually cross-referencing price, quality, and delivery conditions across listings. | Mentally taxed — treats routine purchases like research tasks. |
-| Screens seller profiles for history, activity, and prior reviews before messaging. | Defensive and cautious, actively looking for reasons to distrust. |
-| Discards listings from new, low-activity, or suspiciously cheap sellers. | Relieved when reputation signals are strong enough to move forward. |
-| Has messaged sellers to verify details when descriptions/photos felt incomplete. | Frustrated when she has to do extra legwork the listing should have covered. |
-
-### Pains
-- No platform consolidates price/quality/reputation comparisons — she has to do it manually.
-- Listing quality is inconsistent; verification burden falls entirely on the buyer.
-- Reputation systems are one-directional — she has no way to signal trust back, and no shared standard exists across sellers.
-
-### Gains
-- Values structured trust signals (seller history, response speed, reviews) as a real substitute for lack of formal buyer protection.
-- Would engage more readily with a platform that surfaces comparison data and verified condition/reputation up front, reducing her manual research effort.
