@@ -188,3 +188,50 @@ Mateo, 20, Industrial Engineering student at Universidad de los Andes. He is a *
 | Inability to reach students outside his immediate social circle who actually need his specific items. | Feels relieved when he converts unused gear into instant pocket money. |
 
 **Additional thoughts and feelings:** Slightly annoyed by the inefficiency of current channels; skeptical about complex platforms; motivated by quick cash and hassle-free campus logistics.
+
+
+
+## Empathy Map 5 — Camilo, Graduating Seller
+*Made by: Carla González*
+
+
+<img width="700" height="800" alt="image" src="https://github.com/user-attachments/assets/75906bc6-87fe-4ea9-a3be-97ac250c1d12" />
+
+### 1. Who are we empathizing with?
+Camilo, 22, graduating Architecture student at Universidad de los Andes who is moving out of his student apartment near campus. He is a **bulk seller under time pressure** who needs to clear out furniture, drawing boards, and design supplies within two weeks.
+
+### 2. What does he need to DO?
+- Sell multiple items quickly before his apartment lease ends.
+- Coordinate pickup for larger items directly at his apartment or nearby campus spots.
+- Bundle related items (e.g., cutting mats + drafting tools + scale rulers) to sell them together efficiently.
+- **Success looks like:** emptying his apartment, recovering capital, and handing over items to younger students in his major before his move-out deadline.
+
+### 3. What does he SEE?
+- A room crammed with architecture models, drafting boards, and mini-appliances he can't take home.
+- Incoming freshmen looking for cheap apartment setups and specialized design tools.
+- Unresponsive buyers on generic secondhand apps who live too far from the university area.
+
+### 4. What does he SAY?
+- "I'm moving out next week and I can't take any of this furniture with me."
+- "If you take the drafting table, I'll throw in all these cutting mats for free."
+- "I need buyers who can pick this up nearby; I don't have a car to move things."
+
+### 5. What does he DO?
+- Creates multi-item bundle posts on social media with discounted prices.
+- Prioritizes buyers who live near the campus area and can pick up items immediately.
+- Lowers prices progressively as his moving deadline gets closer.
+
+### 6. What does he HEAR?
+- Landlord reminding him that the apartment must be completely empty by the end of the month.
+- Junior architecture students complaining about how expensive design tools are to buy new.
+- Friends telling him to just donate or throw away items if he can't sell them in time.
+
+### 7. What does he THINK and FEEL?
+
+| PAINS | GAINS |
+| --- | --- |
+| High stress due to strict move-out deadlines and logistical constraints. | Quick bundle sales that clear space fast. |
+| Dealing with unreliable buyers who reschedule pickup times at the last minute. | Connecting directly with incoming students from his same major who need his exact setup. |
+| Financial loss if forced to give away or discard valuable supplies. | Satisfaction in passing down tools to younger students while recouping money. |
+
+**Additional thoughts and feelings:** Anxious about timing; overwhelmed by moving logistics; practical and willing to discount prices for speed and convenience.
