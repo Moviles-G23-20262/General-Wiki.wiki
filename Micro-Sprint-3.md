@@ -95,3 +95,50 @@ Maria, university student at Universidad de los Andes, a frequent online buyer w
 **Additional thoughts and feelings:** "Is this seller even real? Their profile looks new." — distrust as her first instinct; mentally taxed treating routine purchases like research tasks; defensive and cautious, actively looking for reasons to distrust; frustrated when she has to do extra legwork the listing should have covered; her biggest fear is paying and never getting the item.
  
 ---
+
+
+
+## Empathy Map 3 — Valentina, a Student Buyer
+*Made by: Carla González*
+
+<img width="700" height="800" alt="EmpathyMap_Valentina" src="https://github.com/user-attachments/assets/86fd9ec7-c402-40c6-8aee-aa5a92af7391"/>
+
+### 1. Who are we empathizing with?
+Valentina, 18, first-year Business Administration student at Universidad de los Andes. She is a **budget-conscious, risk-averse buyer** who needs to purchase expensive introductory textbooks and academic materials for her first semester while keeping costs as low as possible.
+
+### 2. What does she need to DO?
+- Find all required first-year reading materials without spending her entire semester budget at the campus bookstore.
+- Ensure she is buying the exact book edition required by her professors without risking buying outdated material.
+- Avoid scams or paying upfront to sellers she doesn't know.
+- **Success looks like:** securing all her required course materials at a fraction of the retail price with zero financial risk.
+
+### 3. What does she SEE?
+- High retail prices for new textbooks and course materials at official stores.
+- Unorganized secondhand listings scattered across WhatsApp and Facebook groups.
+- Older students selling previous editions without specifying if they match current course syllabi.
+- Postings with vague condition descriptions like "good shape" without showing highlighted or damaged pages.
+
+### 4. What does she SAY?
+- "I can't afford $300,000 COP for a single finance textbook I'll only use for four months."
+- "Is this the 5th or 6th edition? The syllabus specifically asks for the 6th."
+- "I'm nervous about transferring money to someone I've never met before seeing the book."
+
+### 5. What does she DO?
+- Asks senior students in student associations for advice on which materials are strictly necessary.
+- Cross-checks course reading lists with listings on informal social groups.
+- Requests extra photos of book pages to verify how much highlighting or wear exists before buying.
+
+### 6. What does she HEAR?
+- Professors insisting that having the exact textbook edition is mandatory for homework.
+- Parents advising her to be cautious with online transactions and meet in safe campus places.
+- Senior students telling her that buying brand-new books is a waste of money.
+
+### 7. What does she THINK and FEEL?
+
+| PAINS | GAINS |
+| --- | --- |
+| Anxiety over making financial mistakes or buying the wrong book edition. | Transparent edition details linked directly to specific university courses. |
+| Fear of losing money in scams when paying upfront to unknown sellers. | Confidence when purchasing from verified peers within the university campus. |
+| Overwhelmed by the transition to university expenses and material requirements. | Empowered and smart when saving money on essential academic supplies. |
+
+**Additional thoughts and feelings:** Stressed about starting university costs; cautious about peer-to-peer transactions; relieved when she finds structured, clear course-specific listings.
