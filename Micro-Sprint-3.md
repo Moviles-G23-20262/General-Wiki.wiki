@@ -142,3 +142,49 @@ Valentina, 18, first-year Business Administration student at Universidad de los 
 | Overwhelmed by the transition to university expenses and material requirements. | Empowered and smart when saving money on essential academic supplies. |
 
 **Additional thoughts and feelings:** Stressed about starting university costs; cautious about peer-to-peer transactions; relieved when she finds structured, clear course-specific listings.
+
+
+## Empathy Map 4 — Mateo, Student Seller
+*Made by: Carla González*
+
+
+<img width="700" height="800" alt="image" src="https://github.com/user-attachments/assets/6acbb1be-5fec-462d-9411-bc1ecaacc1a4" />
+
+### 1. Who are we empathizing with?
+Mateo, 20, Industrial Engineering student at Universidad de los Andes. He is a **frequent seller and opportunistic buyer** who wants to monetise his past course materials and buy specialized engineering tools (e.g., drawing sets, scientific calculators) without overcomplicating transactions.
+
+### 2. What does he need to DO?
+- Post items for sale in under 2 minutes without filling out lengthy, non-relevant forms.
+- Coordinate safe physical handoffs on campus between classes without sharing his personal phone number with strangers.
+- Sell off last semester's specialized materials to fund current course requirements.
+- **Success looks like:** clearing out unused course items efficiently and closing sales with minimal back-and-forth messaging.
+
+### 3. What does he SEE?
+- Messy, unorganized WhatsApp group chats flooded with irrelevant chatter and buried listings.
+- Fellow engineering students asking to buy specific tools in last-minute study sessions.
+- External platforms demanding personal phone numbers or off-campus logistics for simple, low-value items.
+
+### 4. What does he SAY?
+- "I don't have time to answer twenty questions from someone who isn't actually going to buy."
+- "I just want to hand this over near the Mario Laserna building between my 10 AM and 11 AM classes."
+- "Why do I have to post this three times on different chats just to get one reply?"
+
+### 5. What does he DO?
+- Drops items in large university WhatsApp groups and hopes someone sees them before the chat moves on.
+- Prefers cash or instant bank transfers on the spot during campus meetups.
+- Abandons listings if potential buyers ask for time-consuming shipping or off-campus meetings.
+
+### 6. What does he HEAR?
+- Friends complaining about buyer ghosting after agreeing on a price.
+- Classmates saying they can't find specific engineering gear on general marketplace apps.
+- Warnings from peers about sharing personal contact information on open social media groups.
+
+### 7. What does he THINK and FEEL?
+
+| PAINS | GAINS |
+| --- | --- |
+| Waste of time negotiating with non-serious buyers or dealing with ghosting. | Having a centralized, campus-only space where buyers are verified students. |
+| Privacy concerns when giving out personal contact info in public chats. | Frictionless listing and quick in-person campus exchanges. |
+| Inability to reach students outside his immediate social circle who actually need his specific items. | Feels relieved when he converts unused gear into instant pocket money. |
+
+**Additional thoughts and feelings:** Slightly annoyed by the inefficiency of current channels; skeptical about complex platforms; motivated by quick cash and hassle-free campus logistics.
