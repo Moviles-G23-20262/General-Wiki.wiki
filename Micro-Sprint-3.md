@@ -6,7 +6,7 @@ During the initial idea, we had a broad brainstorming session focused on identif
 
 ## Brainstorming
 
-<img width="1920" height="1080" alt="1" src="https://github.com/user-attachments/assets/5ed5941a-ab82-4132-842c-4edf32b45fe9" />
+<img width="1500" height="1080" alt="1" src="https://github.com/user-attachments/assets/5ed5941a-ab82-4132-842c-4edf32b45fe9" />
 
 
 #### **Recycling Points in the City**
@@ -58,7 +58,7 @@ Based on this classification, our initial development focus will strictly target
 
 **The Darling** and **The Long Shot** features represent opportunities for differentiation and long-term growth, and will be explored in future iterations as the product matures. From this point onward, all documentation and design decisions focus exclusively on the **CampusSwap Marketplace** as the selected solution for the semester.
 
-## 4. Empathy Maps
+## 3. Empathy Maps
 5 empathy maps were developed for prospective users identified during MS2 interviews, representing the sides of the marketplace: a **student with unused materials** and a **frequent comparison-driven buyer**.
  
 ## Empathy Map 1 — Isabella
@@ -295,3 +295,12 @@ Camilo, 22, graduating Architecture student at Universidad de los Andes who is m
 | Financial loss if forced to give away or discard valuable supplies. | Satisfaction in passing down tools to younger students while recouping money. |
 
 **Additional thoughts and feelings:** Anxious about timing; overwhelmed by moving logistics; practical and willing to discount prices for speed and convenience.
+
+## 4. Personas
+Following the guidelines from workshop, 6 different personas where defined and presented below:
+
+### Persona 1: The Cost-Conscious Academic  
+<img width="750" height="880" alt="Persona 1 Template drawio" src="https://github.com/user-attachments/assets/6e5f6ad5-5b9e-42ab-b70b-fd959b609707" />
+
+### Persona 2: The Academic Recycler
+<img width="750" height="880" alt="Persona 2 Template drawio" src="https://github.com/user-attachments/assets/2e9a63ff-6265-484e-9996-9f117bc77d6c" />
