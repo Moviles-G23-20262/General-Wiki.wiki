@@ -136,7 +136,8 @@ Maria, university student at Universidad de los Andes, a frequent online buyer w
 ## Empathy Map 3 — Valentina, a Student Buyer
 *Made by: Carla González*
 
-<img width="700" height="800" alt="EmpathyMap_Valentina" src="https://github.com/user-attachments/assets/86fd9ec7-c402-40c6-8aee-aa5a92af7391"/>
+
+<img width="700" height="800" alt="image" src="https://github.com/user-attachments/assets/c011b682-6838-4f30-bf82-117600a059fb" />
 
 ### 1. Who are we empathizing with?
 Valentina, 18, first-year Business Administration student at Universidad de los Andes. She is a **budget-conscious, risk-averse buyer** who needs to purchase expensive introductory textbooks and academic materials for her first semester while keeping costs as low as possible.
@@ -183,7 +184,8 @@ Valentina, 18, first-year Business Administration student at Universidad de los 
 *Made by: Carla González*
 
 
-<img width="700" height="800" alt="image" src="https://github.com/user-attachments/assets/6acbb1be-5fec-462d-9411-bc1ecaacc1a4" />
+
+<img width="700" height="800" alt="image" src="https://github.com/user-attachments/assets/50bf602e-7305-4b4c-8874-54fb131346b7" />
 
 ### 1. Who are we empathizing with?
 Mateo, 20, Industrial Engineering student at Universidad de los Andes. He is a **frequent seller and opportunistic buyer** who wants to monetise his past course materials and buy specialized engineering tools (e.g., drawing sets, scientific calculators) without overcomplicating transactions.
@@ -230,7 +232,7 @@ Mateo, 20, Industrial Engineering student at Universidad de los Andes. He is a *
 *Made by: Carla González*
 
 
-<img width="700" height="800" alt="image" src="https://github.com/user-attachments/assets/75906bc6-87fe-4ea9-a3be-97ac250c1d12" />
+<img width="700" height="800" alt="image" src="https://github.com/user-attachments/assets/14a4f81c-0e1e-4386-9290-bdcf6bc666f7" />
 
 ### 1. Who are we empathizing with?
 Camilo, 22, graduating Architecture student at Universidad de los Andes who is moving out of his student apartment near campus. He is a **bulk seller under time pressure** who needs to clear out furniture, drawing boards, and design supplies within two weeks.
