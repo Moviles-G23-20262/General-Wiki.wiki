@@ -6,7 +6,7 @@ During the initial idea, we had a broad brainstorming session focused on identif
 
 ## Brainstorming
 
-<img width="1920" height="1080" alt="1" src="https://github.com/user-attachments/assets/45000a73-7988-48b3-b43d-41adde620b9d" />
+<img width="1920" height="1080" alt="1" src="https://github.com/user-attachments/assets/5ed5941a-ab82-4132-842c-4edf32b45fe9" />
 
 
 #### **Recycling Points in the City**
@@ -28,14 +28,14 @@ During the divergence phase of the Second-Hand Items Seller App and Educational 
 We also explored features to improve search and personalization, such as filters by faculty, degree, textbook, size, brand, color, and condition, as well as wishlists, notifications, and recommendations based on degree and semester. In addition, we considered trust and transaction features, including student verification, buyer and seller ratings, user profiles, messaging, price negotiation, offers, auctions, and recommended meeting points inside the university.
 In addition, we explored renting and pricing functionalities, such as rental calendars, returns and refunds, suggested prices based on similar products, and price estimation from photographs. At this stage, no ideas were discarded, allowing the team to fully explore the solution space before moving into the convergence phase.
 
-<img width="1300" height="900" alt="divergence" src="https://github.com/user-attachments/assets/802167ca-15d1-4a7d-ad24-f0d9fd678c2d" />
-
+<img width="900" height="870" alt="3" src="https://github.com/user-attachments/assets/397834ac-4001-408a-a047-8b780e428f26" />
 
 ## Congervence phase
 After completing the divergence phase for the Second-Hand Items Seller App and Educational Items Marketplace, we transitioned into a convergence phase to organize and prioritize the ideas we had. Similar concepts were merged and grouped according to their main functionality, while secondary or more complex features were deprioritized. The selected ideas were organized into key areas, including product publication and information, with features such as descriptions, photos, condition, price, availability status, degree, faculty, semester relevance, and academic categories. We also prioritized search and discovery, including textbook and academic equipment searches, filters, and wishlists.
 In addition, the convergence process identified marketplace interaction and trust as core areas, incorporating university verification, real product photographs, buyer and seller ratings, communication, buying and selling, exchanges, and posting needed items. Finally, exchange coordination was defined through university meeting points and coordination of location and time, resulting in a more focused and achievable feature set for the final solution.
 
-<img width="1300" height="900" alt="convergence" src="https://github.com/user-attachments/assets/07363ba1-a70a-4632-bfaf-eab3b117da4b" />
+<img width="900" height="900" alt="convergence" src="https://github.com/user-attachments/assets/775833c5-e24f-4b1f-a8f3-9cc29b6fb75e" />
+
 
 ## 2. Decision Process
 
@@ -45,7 +45,8 @@ After conducting brainstorming sessions for each concept and reviewing the resul
 
 To deepen our convergence process and guide feature prioritization, we applied the **Four Categories framework** introduced in class to our generated ideas. This method allowed us to evaluate our features beyond basic functionality, considering technical feasibility, user delight, innovation potential, and long-term vision.
 
-![Four Categories Matrix](https://github.com/Moviles-G23-20262/General-Wiki/blob/main/DecisionProcess.png)
+<img width="1200" height="900" alt="Decision Process" src="https://github.com/user-attachments/assets/18ed98b5-d311-4eff-bdbe-0b0c6f9a967c" />
+
 
 Each feature was classified into one of four categories, allowing us to structure our development roadmap:
 * **The Rational Choice:** Forms the core experience. Features include publishing items, setting prices, showing product conditions, filtering by faculty/degree, searching for specific textbooks/calculators, and ensuring trust through university student verification and direct buyer-seller communication.
