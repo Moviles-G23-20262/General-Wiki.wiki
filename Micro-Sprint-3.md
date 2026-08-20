@@ -305,3 +305,19 @@ Following the guidelines from workshop, 6 different personas where defined and p
 
 ### Persona 2: The Academic Recycler
 <img width="700" height="800" alt="Persona 2 Template drawio" src="https://github.com/user-attachments/assets/2e9a63ff-6265-484e-9996-9f117bc77d6c" />
+
+## 5. Solution Description
+
+University students frequently accumulate academic materials like textbooks, calculators, lab equipment, and other course-specific items, that become unnecessary once a course ends. At the same time, other students within the same institution often need those exact items for the courses they are currently taking. Today, this exchange happens through disorganized, informal channels such as WhatsApp groups, where listings are quickly buried under unrelated messages, there is no way to filter by faculty or course, and buyers and sellers have no reliable way to verify who they are dealing with. This creates friction on both sides of the transaction: sellers give up trying to find a buyer and let items pile up or get thrown away, while buyers waste time scrolling through irrelevant posts and hesitate to commit to purchases they cannot fully trust.
+
+**CampusSwap(denme un mejor nombre pls)** addresses this problem as a peer-to-peer marketplace built exclusively for university students, enabling them to buy, sell, and exchange academic materials within their own university community. Rather than relying on informal social channels, CampusSwap centralizes listings in a single, organized space designed specifically around academic life.
+
+The solution addresses the problem along three general fronts:
+
+- **Organization and discovery:** Items are categorized by faculty, degree, and course, allowing students to search and filter for exactly what they need instead of manually scanning through unrelated posts. This directly responds to the friction identified in interviews, where students like Isabella and Valentina struggled to find relevant items among general or disorganized listings.
+
+- **Trust and safety:** Access is restricted to verified members of the university community, and listings include seller ratings and clear item-condition information. This replaces the guesswork buyers like Maria currently rely on — manually cross-referencing seller history across multiple tabs — with structured trust signals built into the platform itself.
+
+- **Transaction coordination:** In-app messaging and suggested on-campus meeting points simplify how buyers and sellers agree on logistics, reducing the back-and-forth and privacy concerns raised by sellers like Mateo, who currently have to share personal contact information in open group chats to close a sale.
+
+Together, these three fronts form the core experience of the app, corresponding to the "Rational Choice" features identified during the convergence phase: publishing items with clear pricing and condition, filtering by academic relevance, and enabling trustworthy, verified communication between students. This core is intentionally scoped to solve the most critical pain points trust and organization, with high feasibility, before layering in engagement-driven features such as wishlists, notifications, and price negotiation, and eventually more advanced differentiators such as photo-based price estimation or live-location meeting recommendations as the product matures.
