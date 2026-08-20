@@ -6,7 +6,7 @@ During the initial idea, we had a broad brainstorming session focused on identif
 
 ## Brainstorming
 
-<img width="1500" height="1080" alt="1" src="https://github.com/user-attachments/assets/5ed5941a-ab82-4132-842c-4edf32b45fe9" />
+<img width="1000" height="880" alt="1" src="https://github.com/user-attachments/assets/5ed5941a-ab82-4132-842c-4edf32b45fe9" />
 
 
 #### **Recycling Points in the City**
@@ -28,13 +28,13 @@ During the divergence phase of the Second-Hand Items Seller App and Educational 
 We also explored features to improve search and personalization, such as filters by faculty, degree, textbook, size, brand, color, and condition, as well as wishlists, notifications, and recommendations based on degree and semester. In addition, we considered trust and transaction features, including student verification, buyer and seller ratings, user profiles, messaging, price negotiation, offers, auctions, and recommended meeting points inside the university.
 In addition, we explored renting and pricing functionalities, such as rental calendars, returns and refunds, suggested prices based on similar products, and price estimation from photographs. At this stage, no ideas were discarded, allowing the team to fully explore the solution space before moving into the convergence phase.
 
-<img width="900" height="870" alt="3" src="https://github.com/user-attachments/assets/397834ac-4001-408a-a047-8b780e428f26" />
+<img width="700" height="800" alt="3" src="https://github.com/user-attachments/assets/397834ac-4001-408a-a047-8b780e428f26" />
 
 ## Congervence phase
 After completing the divergence phase for the Second-Hand Items Seller App and Educational Items Marketplace, we transitioned into a convergence phase to organize and prioritize the ideas we had. Similar concepts were merged and grouped according to their main functionality, while secondary or more complex features were deprioritized. The selected ideas were organized into key areas, including product publication and information, with features such as descriptions, photos, condition, price, availability status, degree, faculty, semester relevance, and academic categories. We also prioritized search and discovery, including textbook and academic equipment searches, filters, and wishlists.
 In addition, the convergence process identified marketplace interaction and trust as core areas, incorporating university verification, real product photographs, buyer and seller ratings, communication, buying and selling, exchanges, and posting needed items. Finally, exchange coordination was defined through university meeting points and coordination of location and time, resulting in a more focused and achievable feature set for the final solution.
 
-<img width="900" height="900" alt="convergence" src="https://github.com/user-attachments/assets/775833c5-e24f-4b1f-a8f3-9cc29b6fb75e" />
+<img width="700" height="800" alt="convergence" src="https://github.com/user-attachments/assets/775833c5-e24f-4b1f-a8f3-9cc29b6fb75e" />
 
 
 ## 2. Decision Process
@@ -45,7 +45,7 @@ After conducting brainstorming sessions for each concept and reviewing the resul
 
 To deepen our convergence process and guide feature prioritization, we applied the **Four Categories framework** introduced in class to our generated ideas. This method allowed us to evaluate our features beyond basic functionality, considering technical feasibility, user delight, innovation potential, and long-term vision.
 
-<img width="1200" height="900" alt="Decision Process" src="https://github.com/user-attachments/assets/18ed98b5-d311-4eff-bdbe-0b0c6f9a967c" />
+<img width="1000" height="880" alt="Decision Process" src="https://github.com/user-attachments/assets/18ed98b5-d311-4eff-bdbe-0b0c6f9a967c" />
 
 
 Each feature was classified into one of four categories, allowing us to structure our development roadmap:
@@ -300,7 +300,7 @@ Camilo, 22, graduating Architecture student at Universidad de los Andes who is m
 Following the guidelines from workshop, 6 different personas where defined and presented below:
 
 ### Persona 1: The Cost-Conscious Academic  
-<img width="750" height="880" alt="Persona 1 Template drawio" src="https://github.com/user-attachments/assets/6e5f6ad5-5b9e-42ab-b70b-fd959b609707" />
+<img width="700" height="800" alt="Persona 1 Template drawio" src="https://github.com/user-attachments/assets/6e5f6ad5-5b9e-42ab-b70b-fd959b609707" />
 
 ### Persona 2: The Academic Recycler
-<img width="750" height="880" alt="Persona 2 Template drawio" src="https://github.com/user-attachments/assets/2e9a63ff-6265-484e-9996-9f117bc77d6c" />
+<img width="700" height="800" alt="Persona 2 Template drawio" src="https://github.com/user-attachments/assets/2e9a63ff-6265-484e-9996-9f117bc77d6c" />
