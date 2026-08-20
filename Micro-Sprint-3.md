@@ -52,7 +52,7 @@ Each feature was classified into one of four categories, allowing us to structur
 
 Based on this classification, our initial development focus will strictly target **The Rational Choice** features, as they directly address the most critical user pain points (trust and organization) with high feasibility and immediate value. Once a stable and reliable core experience is established, features from **The Most Likely to Delight** will be introduced to improve motivation and retention.
 
-**The Darling** and **The Long Shot** features represent opportunities for differentiation and long-term growth, and will be explored in future iterations as the product matures. From this point onward, all documentation and design decisions focus exclusively on the **CampusSwap Marketplace** as the selected solution for the semester[cite: 1].
+**The Darling** and **The Long Shot** features represent opportunities for differentiation and long-term growth, and will be explored in future iterations as the product matures. From this point onward, all documentation and design decisions focus exclusively on the **CampusSwap Marketplace** as the selected solution for the semester.
 
 ## 4. Empathy Maps
 5 empathy maps were developed for prospective users identified during MS2 interviews, representing the sides of the marketplace: a **student with unused materials** and a **frequent comparison-driven buyer**.
