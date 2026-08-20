@@ -1,21 +1,21 @@
 # Micro Sprint 3 (O2): Empathy Maps
 > **Problem Domain:** CampusSwap Marketplace (peer-to-peer academic materials exchange)
 
-## 1. Brainstorming Process
+## Brainstorming Process
 During the initial idea, we had a broad brainstorming session focused on identifying problems and opportunities within the university environment. We explored four different product ideas from the problems we had in the course’s padlet: Second-Hand Items Seller App, Educational Items Marketplace, Recycling Points in the City, and University Parking Finder. For each concept, we first identified possible situations and pain points experienced by university students and then generated multiple potential solutions without immediately evaluating their technical workability. This allowed us to maintain a divergent thinking process and explore different opportunities before converging on two options.
 
 ### Brainstorming
-<img width="1978" height="2160" alt="1" src="https://github.com/user-attachments/assets/4f57b15a-4fce-4181-af39-27aa3dffd2c7" />
+<img width="1720" height="1080" alt="1" src="https://github.com/user-attachments/assets/4f57b15a-4fce-4181-af39-27aa3dffd2c7" />
 
-**Recycling Points in the City**
+#### **Recycling Points in the City**
 This concept addressed the difficulty students may experience when trying to dispose of recyclable materials responsibly. During brainstorming, we considered situations such as students having recyclable materials at home or university but not knowing where to take them, recycling points being difficult to locate, or users being unsure about what materials each point accepts.
 We found some smart features that could be included as: recommending the closest recycling point based on the user's location and material type, predicting which recycling point is most convenient based on opening hours and distance, and using image recognition to help users identify whether an item is potentially recyclable.
 
-**University Parking Finder**
+#### **University Parking Finder**
 This concept was focused on the difficulties students and university visitors may experience when looking for parking close to campus. The brainstorming considered situations such as arriving late to class because of time spent searching for a parking space, not knowing which parking lots are available, uncertainty about prices, and having to move between different locations before finding an available space.
 Smart features that we found could include predicting parking availability based on historical patterns, recommending the best parking lot according to the user's arrival time, price and distance, and dynamically suggesting alternative locations when a parking lot becomes unavailable.
 
-**Second-Hand Items and Marketplace App**
+#### **Second-Hand Items and Marketplace App**
 We finally decided to use those ideas for the next process! Those concepts focused on the difficulties students experience when trying to sell or buy second-hand or academic products within the university community. During the brainstorming, we identified that students frequently have products they no longer use, either they are clothes, books, or any other educational items; students have difficulty finding an appropriate buyer and end up throwing them away or not knowing what to do with them. Existing channels such as WhatsApp groups can become disorganized because messages are continuously posted and daily deleted, products are difficult to search for, and previous listings quickly become buried. There can also be uncertainty regarding whether the person on the other side of the transaction is actually part of the university community or not.
 A relevant situation identified in the research was that students can finish a course with materials that are still useful but no longer necessary for them, while another student may need exactly the same product. We also identified difficulties related to finding specific editions or models, determining the condition of used products, and finding academic materials through general marketplaces or WhatsApp groups.
 Some smart features that we could include are course, degree and semester-based recommendations, intelligent search, automatic product categorization, smart matching between buyers and sellers, and price estimation based on the product's condition and similar listings.
@@ -26,13 +26,13 @@ During the divergence phase of the Second-Hand Items Seller App and Educational 
 We also explored features to improve search and personalization, such as filters by faculty, degree, textbook, size, brand, color, and condition, as well as wishlists, notifications, and recommendations based on degree and semester. In addition, we considered trust and transaction features, including student verification, buyer and seller ratings, user profiles, messaging, price negotiation, offers, auctions, and recommended meeting points inside the university.
 In addition, we explored renting and pricing functionalities, such as rental calendars, returns and refunds, suggested prices based on similar products, and price estimation from photographs. At this stage, no ideas were discarded, allowing the team to fully explore the solution space before moving into the convergence phase.
 
-<img width="1770" height="2160" alt="divergence" src="https://github.com/user-attachments/assets/3b331132-3f15-4c4b-bb79-954ca63f798e" />
+<img width="1400" height="880" alt="divergence" src="https://github.com/user-attachments/assets/3b331132-3f15-4c4b-bb79-954ca63f798e" />
 
 ### Congervence phase
 After completing the divergence phase for the Second-Hand Items Seller App and Educational Items Marketplace, we transitioned into a convergence phase to organize and prioritize the ideas we had. Similar concepts were merged and grouped according to their main functionality, while secondary or more complex features were deprioritized. The selected ideas were organized into key areas, including product publication and information, with features such as descriptions, photos, condition, price, availability status, degree, faculty, semester relevance, and academic categories. We also prioritized search and discovery, including textbook and academic equipment searches, filters, and wishlists.
 In addition, the convergence process identified marketplace interaction and trust as core areas, incorporating university verification, real product photographs, buyer and seller ratings, communication, buying and selling, exchanges, and posting needed items. Finally, exchange coordination was defined through university meeting points and coordination of location and time, resulting in a more focused and achievable feature set for the final solution.
 
-<img width="1548" height="2160" alt="convergence phase" src="https://github.com/user-attachments/assets/9e19ca05-833d-4429-b34d-eab892d9bb55" />
+<img width="1400" height="880" alt="convergence phase" src="https://github.com/user-attachments/assets/9e19ca05-833d-4429-b34d-eab892d9bb55" />
 
 
 ## 4. Empathy Maps
