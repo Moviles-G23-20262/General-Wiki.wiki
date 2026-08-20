@@ -6,7 +6,7 @@ During the initial idea, we had a broad brainstorming session focused on identif
 
 ## Brainstorming
 
-<img width="1700" height="1080" alt="1" src="https://github.com/user-attachments/assets/45000a73-7988-48b3-b43d-41adde620b9d" />
+<img width="1920" height="1080" alt="1" src="https://github.com/user-attachments/assets/45000a73-7988-48b3-b43d-41adde620b9d" />
 
 
 #### **Recycling Points in the City**
@@ -28,14 +28,14 @@ During the divergence phase of the Second-Hand Items Seller App and Educational 
 We also explored features to improve search and personalization, such as filters by faculty, degree, textbook, size, brand, color, and condition, as well as wishlists, notifications, and recommendations based on degree and semester. In addition, we considered trust and transaction features, including student verification, buyer and seller ratings, user profiles, messaging, price negotiation, offers, auctions, and recommended meeting points inside the university.
 In addition, we explored renting and pricing functionalities, such as rental calendars, returns and refunds, suggested prices based on similar products, and price estimation from photographs. At this stage, no ideas were discarded, allowing the team to fully explore the solution space before moving into the convergence phase.
 
-<img width="1400" height="880" alt="divergence" src="https://github.com/user-attachments/assets/802167ca-15d1-4a7d-ad24-f0d9fd678c2d" />
+<img width="1300" height="900" alt="divergence" src="https://github.com/user-attachments/assets/802167ca-15d1-4a7d-ad24-f0d9fd678c2d" />
 
 
 ## Congervence phase
 After completing the divergence phase for the Second-Hand Items Seller App and Educational Items Marketplace, we transitioned into a convergence phase to organize and prioritize the ideas we had. Similar concepts were merged and grouped according to their main functionality, while secondary or more complex features were deprioritized. The selected ideas were organized into key areas, including product publication and information, with features such as descriptions, photos, condition, price, availability status, degree, faculty, semester relevance, and academic categories. We also prioritized search and discovery, including textbook and academic equipment searches, filters, and wishlists.
 In addition, the convergence process identified marketplace interaction and trust as core areas, incorporating university verification, real product photographs, buyer and seller ratings, communication, buying and selling, exchanges, and posting needed items. Finally, exchange coordination was defined through university meeting points and coordination of location and time, resulting in a more focused and achievable feature set for the final solution.
 
-<img width="1400" height="880" alt="convergence" src="https://github.com/user-attachments/assets/07363ba1-a70a-4632-bfaf-eab3b117da4b" />
+<img width="1300" height="900" alt="convergence" src="https://github.com/user-attachments/assets/07363ba1-a70a-4632-bfaf-eab3b117da4b" />
 
 ## 2. Decision Process
 
