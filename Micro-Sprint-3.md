@@ -64,7 +64,7 @@ Based on this classification, our initial development focus will strictly target
 ## Empathy Map 1 — Isabella
 *Made by: Daniel Diab*
  
-<img width="700" height="800" alt="EmpathyMap_Isabella" src="https://github.com/user-attachments/assets/fb812d43-4443-4ed9-9efa-ab52b5691732" />
+<img width="848" height="830" alt="image" src="https://github.com/user-attachments/assets/cc5ce0a2-c557-40eb-b158-a048daebb110" />
 
  
 ### 1. Who are we empathizing with?
@@ -111,7 +111,8 @@ Isabella, 22, Audiovisual Communication student at Universidad de La Sabana. Own
 ## Empathy Map 2 — Maria
 *Made by: Daniel Diab*
  
-<img width="700" height="800" alt="EmpathyMap_Maria" src="https://github.com/user-attachments/assets/3f75d8ea-4f7e-4bc1-b26b-41a68847bd2c" />
+<img width="855" height="846" alt="image" src="https://github.com/user-attachments/assets/50751b0a-c064-44c9-98a9-69aa4645441b" />
+
 
  
 ### 1. Who are we empathizing with?
