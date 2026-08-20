@@ -34,6 +34,25 @@ In addition, the convergence process identified marketplace interaction and trus
 
 <img width="1400" height="880" alt="convergence phase" src="https://github.com/user-attachments/assets/9e19ca05-833d-4429-b34d-eab892d9bb55" />
 
+## 2. Decision Process
+
+To decide which problem to focus on for the semester, we applied an additional convergence step following the Divergence-Convergence Pattern taught in class. Initially, our team explored four different product ideas: Second-Hand Items Seller App, Educational Items Marketplace, Recycling Points in the City, and University Parking Finder.
+
+After conducting brainstorming sessions for each concept and reviewing the resulting idea boards, we evaluated the potential of each problem in terms of user impact, feasibility, and relevance to common student challenges. While all ideas addressed valid needs, the combination of the **Second-Hand Items Seller App and Educational Items Marketplace** stood out. Students frequently possess academic items they no longer use and face significant friction when trying to sell them, while buyers struggle with disorganized channels and a lack of trust.
+
+To deepen our convergence process and guide feature prioritization, we applied the **Four Categories framework** introduced in class to our generated ideas. This method allowed us to evaluate our features beyond basic functionality, considering technical feasibility, user delight, innovation potential, and long-term vision.
+
+![Four Categories Matrix](https://github.com/Moviles-G23-20262/General-Wiki/blob/main/DecisionProcess.png)
+
+Each feature was classified into one of four categories, allowing us to structure our development roadmap:
+* **The Rational Choice:** Forms the core experience. Features include publishing items, setting prices, showing product conditions, filtering by faculty/degree, searching for specific textbooks/calculators, and ensuring trust through university student verification and direct buyer-seller communication.
+* **The Most Likely to Delight:** Enhances user engagement. Includes creating wishlists, receiving notifications for matching products, rating buyers/sellers, negotiating prices, and providing recommended meeting points inside the university.
+* **The Darling:** Represents innovative, smart differentiators. Features include approximating prices from a photograph, suggesting items based on degree/semester, and recommending meeting points based on the user's live location.
+* **The Long Shot:** Encompasses complex or future-vision features. Includes renting academic items with availability calendars, returning rented items for refunds, conducting limited-time auctions, and processing in-app payments.
+
+Based on this classification, our initial development focus will strictly target **The Rational Choice** features, as they directly address the most critical user pain points (trust and organization) with high feasibility and immediate value. Once a stable and reliable core experience is established, features from **The Most Likely to Delight** will be introduced to improve motivation and retention.
+
+**The Darling** and **The Long Shot** features represent opportunities for differentiation and long-term growth, and will be explored in future iterations as the product matures. From this point onward, all documentation and design decisions focus exclusively on the **CampusSwap Marketplace** as the selected solution for the semester[cite: 1].
 
 ## 4. Empathy Maps
 5 empathy maps were developed for prospective users identified during MS2 interviews, representing the sides of the marketplace: a **student with unused materials** and a **frequent comparison-driven buyer**.
