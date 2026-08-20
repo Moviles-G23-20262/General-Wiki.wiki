@@ -100,9 +100,9 @@ Isabella, 22, Audiovisual Communication student at Universidad de La Sabana. Own
  
 | PAINS | GAINS |
 | --- | --- |
-| Ends up with unused materials taking up space with no easy resale channel. | Already has a family network that solves part of her sourcing needs — she knows the value of easy access. |
+| Ends up with unused materials taking up space with no easy resale channel. | Already has a family network that solves part of her sourcing needs, she knows the value of easy access. |
 | Buyers prefer brand-new over used when trust/condition isn't clearly established. | Would adopt a platform that gives visual proof of condition and filters by program. |
-| No categorization by academic program — browsing is inefficient and frustrating. | Feels optimistic and engaged when picturing a more organized, trustworthy system. |
+| No categorization by academic program, browsing is inefficient and frustrating. | Feels optimistic and engaged when picturing a more organized, trustworthy system. |
  
 **Additional thoughts and feelings:** Mildly frustrated about money spent on something redundant (the calculator); comfortable and low-stress when the source is family; disappointed and a little discouraged after failing to sell the French book.
  
