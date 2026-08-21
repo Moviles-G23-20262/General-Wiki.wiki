@@ -332,6 +332,8 @@ The solution addresses the problem along three general fronts:
 
 - **Transaction coordination:** In-app messaging and suggested on-campus meeting points simplify how buyers and sellers agree on logistics, reducing the back-and-forth and privacy concerns raised by sellers like Mateo, who currently have to share personal contact information in open group chats to close a sale.
 
+Together, these three fronts form the core experience of the app, corresponding to the "Rational Choice" features identified during the convergence phase: publishing items with clear pricing and condition, filtering by academic relevance, and enabling trustworthy, verified communication between students. This core is intentionally scoped to solve the most critical pain points trust and organization, with high feasibility, before layering in engagement-driven features such as wishlists, notifications, and price negotiation, and eventually more advanced differentiators such as photo-based price estimation or live-location meeting recommendations as the product matures.
+
 ### Key Features of the App
 To achieve this, the application blends core marketplace functionalities with smart features that reduce friction and respond dynamically to user behavior:
 
@@ -341,7 +343,7 @@ To achieve this, the application blends core marketplace functionalities with sm
 *   **Dynamic Meeting Points (Smart Feature):** Recommends secure, convenient on-campus exchange locations based on the real-time location or class schedules of both the buyer and seller.
 *   **Categorized Academic Discovery:** Organizes all listings by faculty, degree, and course, eliminating irrelevant noise from the feed.
 
-Together, these three fronts form the core experience of the app, corresponding to the "Rational Choice" features identified during the convergence phase: publishing items with clear pricing and condition, filtering by academic relevance, and enabling trustworthy, verified communication between students. This core is intentionally scoped to solve the most critical pain points trust and organization, with high feasibility, before layering in engagement-driven features such as wishlists, notifications, and price negotiation, and eventually more advanced differentiators such as photo-based price estimation or live-location meeting recommendations as the product matures.
+<img width="952" height="956" alt="SmartFeaturesAndFinalIdea" src="https://github.com/Moviles-G23-20262/General-Wiki/blob/main/Description.png" />
 
 ### **Use of Generative AI**
 In accordance with the course guidelines on the use of AI, this team used AI tools only for brainstorming, outlining, and idea generation. We dont use AI for content generation; the text was written, verified, and edited by the team.
