@@ -306,11 +306,23 @@ Following the guidelines from workshop, 6 different personas where defined and p
 ### Persona 2: The Academic Recycler
 <img width="700" height="800" alt="Persona 2 Template drawio" src="https://github.com/user-attachments/assets/2e9a63ff-6265-484e-9996-9f117bc77d6c" />
 
+### Persona 3: The Conscious Declutterer
+<img width="700" height="800" alt="Daniela drawio" src="https://github.com/user-attachments/assets/a32c1c95-c222-4935-b739-4be4291fcc6e" />
+
+### Persona 4: The Cautious Newcomer
+<img width="700" height="800" alt="Persona4 drawio" src="https://github.com/user-attachments/assets/aa0867be-fc83-4ef9-a496-c21d3d1a4304" />
+
 ## 5. Solution Description
 
 University students frequently accumulate academic materials like textbooks, calculators, lab equipment, and other course-specific items, that become unnecessary once a course ends. At the same time, other students within the same institution often need those exact items for the courses they are currently taking. Today, this exchange happens through disorganized, informal channels such as WhatsApp groups, where listings are quickly buried under unrelated messages, there is no way to filter by faculty or course, and buyers and sellers have no reliable way to verify who they are dealing with. This creates friction on both sides of the transaction: sellers give up trying to find a buyer and let items pile up or get thrown away, while buyers waste time scrolling through irrelevant posts and hesitate to commit to purchases they cannot fully trust.
 
-**CampusSwap(denme un mejor nombre pls)** addresses this problem as a peer-to-peer marketplace built exclusively for university students, enabling them to buy, sell, and exchange academic materials within their own university community. Rather than relying on informal social channels, CampusSwap centralizes listings in a single, organized space designed specifically around academic life.
+### **We present to you:**
+
+**Student Raccoon 🦝**: *One student's junk is another student's survival 😈*
+
+(Students are raccoons because they're constantly scavenging for cheap shit)
+
+This app addresses this problem as a peer-to-peer marketplace built exclusively for university students, enabling them to buy, sell, and exchange academic materials within their own university community. Rather than relying on informal social channels, Student Raccoon centralizes listings in a single, organized space designed specifically around academic life.
 
 The solution addresses the problem along three general fronts:
 
