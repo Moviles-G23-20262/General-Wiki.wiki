@@ -332,6 +332,15 @@ The solution addresses the problem along three general fronts:
 
 - **Transaction coordination:** In-app messaging and suggested on-campus meeting points simplify how buyers and sellers agree on logistics, reducing the back-and-forth and privacy concerns raised by sellers like Mateo, who currently have to share personal contact information in open group chats to close a sale.
 
+### Key Features of the App
+To achieve this, the application blends core marketplace functionalities with smart features that reduce friction and respond dynamically to user behavior:
+
+*   **University Verification:** Restricts platform access exclusively to verified institutional emails, establishing immediate baseline trust.
+*   **Smart Matching (Smart Feature):** Automatically notifies buyers the moment a new listing matches their predefined wishlist, specific degree, or current semester courses.
+*   **AI Price Estimation (Smart Feature):** Allows sellers to upload a photo of their item (e.g., a calculator or textbook), using image recognition to suggest a fair, competitive selling price based on its visible condition.
+*   **Dynamic Meeting Points (Smart Feature):** Recommends secure, convenient on-campus exchange locations based on the real-time location or class schedules of both the buyer and seller.
+*   **Categorized Academic Discovery:** Organizes all listings by faculty, degree, and course, eliminating irrelevant noise from the feed.
+
 Together, these three fronts form the core experience of the app, corresponding to the "Rational Choice" features identified during the convergence phase: publishing items with clear pricing and condition, filtering by academic relevance, and enabling trustworthy, verified communication between students. This core is intentionally scoped to solve the most critical pain points trust and organization, with high feasibility, before layering in engagement-driven features such as wishlists, notifications, and price negotiation, and eventually more advanced differentiators such as photo-based price estimation or live-location meeting recommendations as the product matures.
 
 ### **Use of Generative AI**
