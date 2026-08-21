@@ -298,7 +298,7 @@ Camilo, 22, graduating Architecture student at Universidad de los Andes who is m
 **Additional thoughts and feelings:** Anxious about timing; overwhelmed by moving logistics; practical and willing to discount prices for speed and convenience.
 
 ## 4. Personas
-Following the guidelines from workshop, 6 different personas where defined and presented below:
+Following the guidelines from workshop, 4 different personas were defined and presented below:
 
 ### Persona 1: The Cost-Conscious Academic  
 <img width="700" height="800" alt="Persona 1 Template drawio" src="https://github.com/user-attachments/assets/6e5f6ad5-5b9e-42ab-b70b-fd959b609707" />
@@ -320,7 +320,7 @@ University students frequently accumulate academic materials like textbooks, cal
 
 #### **Student Raccoon 🦝**: *One student's junk is another student's survival 😈*
 
-(Students are raccoons because they're constantly scavenging for cheap shit)
+(The metaphor: Students are raccoons because they're constantly scavenging for cheap shit)
 
 This app addresses this problem as a peer-to-peer marketplace built exclusively for university students, enabling them to buy, sell, and exchange academic materials within their own university community. Rather than relying on informal social channels, Student Raccoon centralizes listings in a single, organized space designed specifically around academic life.
 
@@ -342,7 +342,7 @@ In accordance with the course guidelines on the use of AI, this team used AI too
 How we use:
 * Language and clarity. We write our own descriptions and then asked the AI for feedback on grammar, wording, and clarity, since English is not our first language.
 * Brainstorming synthesis. We use AI to organize and summarize the raw output of our brainstorm sessions into clearer groups, so we could identify themes most easy.
-* Personas. We use AI to generate example personas and reference cases, which we used for improving the personas we had written.
+* Personas. We reviewed AI suggested reference examples for the personas and reference cases, which we used for improving the personas we had written.
 * Idea refinement. We presented the ideas we generate ourselves and asked the AI to challenge them and suggest alternative directions, which helped us to compare options before deciding as a team.
 
 
