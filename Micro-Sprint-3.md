@@ -318,7 +318,7 @@ University students frequently accumulate academic materials like textbooks, cal
 
 ### **We present to you:**
 
-**Student Raccoon 🦝**: *One student's junk is another student's survival 😈*
+#### **Student Raccoon 🦝**: *One student's junk is another student's survival 😈*
 
 (Students are raccoons because they're constantly scavenging for cheap shit)
 
