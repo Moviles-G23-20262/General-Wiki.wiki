@@ -333,3 +333,17 @@ The solution addresses the problem along three general fronts:
 - **Transaction coordination:** In-app messaging and suggested on-campus meeting points simplify how buyers and sellers agree on logistics, reducing the back-and-forth and privacy concerns raised by sellers like Mateo, who currently have to share personal contact information in open group chats to close a sale.
 
 Together, these three fronts form the core experience of the app, corresponding to the "Rational Choice" features identified during the convergence phase: publishing items with clear pricing and condition, filtering by academic relevance, and enabling trustworthy, verified communication between students. This core is intentionally scoped to solve the most critical pain points trust and organization, with high feasibility, before layering in engagement-driven features such as wishlists, notifications, and price negotiation, and eventually more advanced differentiators such as photo-based price estimation or live-location meeting recommendations as the product matures.
+
+### **Use of Generative AI**
+In accordance with the course guidelines on the use of AI, this team used AI tools only for brainstorming, outlining, and idea generation. We dont use AI for content generation; the text was written, verified, and edited by the team.
+
+**Tools used [Claude and ChatGPT]**
+
+How we use:
+* Language and clarity. We write our own descriptions and then asked the AI for feedback on grammar, wording, and clarity, since English is not our first language.
+* Brainstorming synthesis. We use AI to organize and summarize the raw output of our brainstorm sessions into clearer groups, so we could identify themes most easy.
+* Personas. We use AI to generate example personas and reference cases, which we used for improving the personas we had written.
+* Idea refinement. We presented the ideas we generate ourselves and asked the AI to challenge them and suggest alternative directions, which helped us to compare options before deciding as a team.
+
+
+
