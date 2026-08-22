@@ -49,7 +49,7 @@
  
 ---
  
-## PAS 4 — No shared trust/reputation standard across sellers
+## PAS 4: No shared trust/reputation standard across sellers
  
 | Section | Content |
 |---|---|
