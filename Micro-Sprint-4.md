@@ -204,7 +204,7 @@
 | 4 | How many messages do a buyer and a seller exchange in the app chat before they agree on a meeting point, and how long this conversation take ? | 2 | Mateo complains about "twenty questions" before a sale. If the number is high, the listing is missing information (condition edition, price), and we can improve listing template or the meeting point suggestion |
 | 5 | At what time of the day and wich days of the week do students publish and browse the most ? | 2 | Help us schedule notifications so they arrive when students are free, instead of being ignored. |
 | 6 | Which categories of items (books, calculators, lab equipment, furniture) generate the most listings and the most completed exchanges ? | 3 | Shows if we need specialized categories, or if some categories, or if some categories are dead and should be merged or removed |
-| 7 | ??? | 3 | ... |
-| 8 | ??? | 3 | ... |
-| 9 | ??? | 4 | ... |
+| 7 | ??? | 3 (New or deprecated/updated features) | ... |
+| 8 | ??? | 3 (New or deprecated/updated features) | ... |
+| 9 | ??? | 4 (Benefits from data) | ... |
 | 10 | Which listings are published but never sold, how long do they stay active, and what do they have in common (price, category, photos, seller rating) ? | (2/3/4) | Combines user experience, feature decisions and data value: it shows the exact pattern of a "dead" listing, so we can warn sellers or suggest a price drop before they give up |
