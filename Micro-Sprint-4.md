@@ -1,4 +1,8 @@
-# Problems–Alternatives–Solutions (PAS) Hypotheses
+# 1. Description of the problem and the proposed solution
+
+# 2. Analytics Persona
+
+# 3. Problems–Alternatives–Solutions (PAS) Hypotheses
 **made by:** Daniel Diab
 **Source:** Empathy maps & personas from MS3 (Isabella, Maria, Valentina, Mateo, Camilo)
 ## PAS 1: Unused materials with no organized resale channel
@@ -194,7 +198,7 @@
 ---
 
 
-## 5. 10 Business Questions
+# 5. 10 Business Questions
 
 | # | Business Question | Type | Why it is useful |
 |---:|---|:---:|---|
