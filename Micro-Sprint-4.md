@@ -197,6 +197,7 @@
 ## 5. 10 Business Questions
 
 | # | Business Question | Type | Why it is useful |
+|---:|---|:---:|---|
 | 1 | In wich screens and features of the app do crashes happen most often,  and on wich OS versions and device models ? | 1 | Tells the team where to debug first and wich devices to proritize in testing |
 | 2 | How many listings does a buyer open before contacting a seller, and how many before completing an exchange | 2 | Maria compares many listings manually. If the number is very high, our search and comparison screens are not givin enough information aat first sight. |
 | 3 | Wich photos do sellers upload most (number of photos, angles, close-ups of damage), and how does that relate to the number of buyers who contact them ? | 2 | Isabella and Valentina both said condition must be clear. If listings with 3+ photos get more contacts, we can guide sellers with a photo checlist |
