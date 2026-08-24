@@ -1,7 +1,8 @@
 # 1. Description of the problem and the proposed solution
 
 # 2. Analytics Persona
-<img width="222" height="336" alt="AnalyticsPersona" src="https://github.com/Moviles-G23-20262/General-Wiki/blob/main/AnalyticPersona.png" />
+<img width="522" height="636" alt="AnalyticsPersona" src="https://github.com/Moviles-G23-20262/General-Wiki/blob/main/AnalyticPersona.png" />
+
 [Open in other tab](https://canva.link/6rrbtqnul83csc7)
 
 # 3. Problems–Alternatives–Solutions (PAS) Hypotheses
