@@ -215,3 +215,10 @@
 | 8 | Wich fields of the listing form do sellers leave empty most often (course, edition, condition, faculty) ? | 3 | Empty field breaak our filters, we can decide to make a field required, optional, or automatic (for example, taking the faculty from the profile) |
 | 9 | How do prices of the same item vary (same book edition, same model) between sellers, faculties and item condition ? | 4 | This price history is the data that feeds AI Price estimation and let us show a "fair price" range between both sides of the transaction. |
 | 10 | Which listings are published but never sold, how long do they stay active, and what do they have in common (price, category, photos, seller rating) ? | (2/3/4) | Combines user experience, feature decisions and data value: it shows the exact pattern of a "dead" listing, so we can warn sellers or suggest a price drop before they give up |
+
+
+# 6. Context Canvas
+To clearly illustrate the environment and overall structure of our proposed solution, we developed a Context Canvas for the selected problem. The image is provided in high resolution and can be enlarged for detailed viewing.
+<img width="1800" height="1200" alt="Context-Canvas drawio" src="https://github.com/user-attachments/assets/493349ac-6e6a-44de-8b6a-c4290424ba66" />
+
+
