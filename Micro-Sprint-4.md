@@ -219,7 +219,7 @@
 
 # 6. Context Canvas
 To clearly illustrate the environment and overall structure of our proposed solution, we developed a Context Canvas for the selected problem. The image is provided in high resolution and can be enlarged for detailed viewing.
-<img width="2400" height="600" alt="Context-Canvas drawio" src="https://github.com/user-attachments/assets/493349ac-6e6a-44de-8b6a-c4290424ba66" />
+<img width="2400" height="500" alt="Context-Canvas drawio" src="https://github.com/user-attachments/assets/493349ac-6e6a-44de-8b6a-c4290424ba66" />
 
 Our Context Canvas presents a mobile marketplace exclusively for university of los Andes students, designed to facilitate the buying, selling, exchanging, and reuse of academic materials such as books, calculators, lab coats, and equipment. It addresses the difficulty of finding affordable and specific academic products while providing a more organized and trustworthy alternative to general marketplaces and social media groups.
 The app is mainly used around campus, allowing students to quickly search for items, publish products, communicate with buyers or sellers, and coordinate exchanges.
