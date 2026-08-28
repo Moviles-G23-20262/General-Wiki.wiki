@@ -249,6 +249,9 @@ The solution differentiates itself through academic-specific categories, faculty
 The VD-Map shows how we plan to answer the ten business questions of section 5. Each chain starts in a database, passes through a transformation (the circle, with the operation written in the grey box under it) and ends in a visualization (the rectangle), and that visualization is what answers the question (the cloud, coloured by its type). The image is in high resolution and can be enlarged.
  
 <img width="4000" height="1000" alt="image" src="https://github.com/user-attachments/assets/7959889c-60e7-4fa8-a1c9-cabe9509063f" />
+
+[Open in other tab](https://app.diagrams.net/#)
+
 We drew the databases in the middle on purpose, because almost all of them are shared. The Listing DB is used by seven of the ten questions and the event log by five. That was probably the most useful thing the map showed us: we do not need to add new services to answer these questions, we need the ones we already declared in the Context Canvas (the cloud database and storage, the messaging engine, the identity provider) to be well instrumented from the first version of the app.
  
 The two dashed cylinders are sources we do not have. One is a database with labels for the photos (angle, close up, damage), which we would need for the second half of question 3. Without it we can count how many photos a listing has, but we cannot say what kind of photos they are. The other is the course catalog with the ISBN and the edition that each course requires, and that one depends on the university publishing the reference every semester. It worries us more, because the AI price suggestion needs it too. If we never get access to it we would have to build our own catalog from the listings that students publish.
