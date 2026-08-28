@@ -1,5 +1,21 @@
 # 1. Description of the problem and the proposed solution
 
+**made by:** Carla Fernanda González Mina
+ 
+In university communities there is a massive waste of academic resources. Brand new materials are too expensive, and finding a specific second hand item is difficult because the places where students look today (Facebook Marketplace, WhatsApp groups, MercadoLibre) are unorganized, full of non students, and give no way to check if a book matches the edition that a course actually requires.
+ 
+We are the Mobile App Development Team, and we are developing CampusSwap, a marketplace restricted to verified students of Universidad de los Andes, to solve the problem of wasted academic materials and to create a trustworthy, organized and course specific place to buy, sell and reuse books, calculators, lab equipment and design tools.
+ 
+The app is organized around four ideas that come directly from our personas and from the Context Canvas in section 6:
+ 
+- **Course specific search.** Listings are filtered by faculty, degree and course code, so students find exactly what their syllabus asks for.
+- **Trust and safety.** Access is gated by institutional email (OAuth with the University Identity Provider), every listing requires real photos and a condition tag, and both sides rate each other after the exchange.
+- **Privacy in the negotiation.** Buyer and seller talk through in app messaging, so nobody has to publish a personal phone number, and they agree on a campus meeting point inside the app.
+- **Smart features.** An AI price suggestion that proposes a fair price range from a photo of the item, and smart matching that notifies a student when a new listing matches their wishlist or their current courses.
+Payments stay outside the platform: the exchange is in person on campus, so the app never stores payment credentials. The main constraints we have to respect are the short time windows students have between classes, weak connectivity in basements and large buildings, budget devices with limited battery and storage, and the privacy of student data.
+ 
+All of this is a set of hypotheses about how students behave, so the app also has to produce data. That data is for our analytics persona, Jesús Lievano, a product manager who needs to see supply and demand of course materials by faculty in real time, detect scam patterns, prove the impact of the platform to the University Administration, and get clean historical prices to train the AI price model. Sections 5 and 7 define exactly what we have to measure for him.
+
 # 2. Analytics Persona
 <img width="722" height="836" alt="AnalyticsPersona" src="https://github.com/Moviles-G23-20262/General-Wiki/blob/main/AnalyticPersona.png" />
 
@@ -227,3 +243,15 @@ The app is mainly used around campus, allowing students to quickly search for it
 It integrates university authentication, camera/gallery, notifications, and cloud services to manage users and listings.
 The solution differentiates itself through academic-specific categories, faculty and degree filters, student verification, and smart features such as personalized recommendations, buyer-seller matching, and approximate price suggestions. Key constraints include privacy, reliable connectivity, quick interactions between classes, and efficient mobile performance.
 
+# 7. VD-Map the Visualization Data Map
+**made by:** Carla Fernanda Gonzalez Mina
+ 
+The VD-Map shows how we plan to answer the ten business questions of section 5. Each chain starts in a database, passes through a transformation (the circle, with the operation written in the grey box under it) and ends in a visualization (the rectangle), and that visualization is what answers the question (the cloud, coloured by its type). The image is in high resolution and can be enlarged.
+ 
+<img width="4000" height="1000" alt="image" src="https://github.com/user-attachments/assets/7959889c-60e7-4fa8-a1c9-cabe9509063f" />
+We drew the databases in the middle on purpose, because almost all of them are shared. The Listing DB is used by seven of the ten questions and the event log by five. That was probably the most useful thing the map showed us: we do not need to add new services to answer these questions, we need the ones we already declared in the Context Canvas (the cloud database and storage, the messaging engine, the identity provider) to be well instrumented from the first version of the app.
+ 
+The two dashed cylinders are sources we do not have. One is a database with labels for the photos (angle, close up, damage), which we would need for the second half of question 3. Without it we can count how many photos a listing has, but we cannot say what kind of photos they are. The other is the course catalog with the ISBN and the edition that each course requires, and that one depends on the university publishing the reference every semester. It worries us more, because the AI price suggestion needs it too. If we never get access to it we would have to build our own catalog from the listings that students publish.
+ 
+Question 9 is the clearest case of the data coming back into the product. The price range it calculates is exactly what feeds the AI Price Estimation Service, so it is not only a report for the team. Question 10 was the last one we added, and it was easy because it reuses four sources that were already in the map for other questions.
+ 
