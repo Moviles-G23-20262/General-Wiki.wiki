@@ -1,3 +1,5 @@
+[<- Back to Home](./Home)
+
 # Functional Scenarios
 
 Personas used: Isabella (seller/buyer), Maria (comparison-driven buyer), Valentina (budget-conscious first-year buyer), Mateo (frequent seller/opportunistic buyer), Camilo (graduating bulk seller).
