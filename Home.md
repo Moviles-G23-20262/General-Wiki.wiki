@@ -26,6 +26,8 @@ Below is the structured roadmap for each weekly deliverable:
 * **[Micro Sprint 2 (MS2) - Problem Identification & Insights](./Micro-Sprint-2)** 
 * **[Micro Sprint 3 (MS3)](./Micro-Sprint-3)** 
 * **[Micro Sprint 4 (MS4) - Integrating Analytics](./Micro-Sprint-4)** 
+* **[Sprint 1 Deliverable](./Sprint-1-deliverable)** 
+
 ---
 
 ## Project Useful Links
