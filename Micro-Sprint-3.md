@@ -1,6 +1,8 @@
 # Micro Sprint 3 (O2): Empathy Maps
 > **Problem Domain:** CampusSwap Marketplace (peer-to-peer academic materials exchange)
 
+[<- Back to Home](./Home)
+
 ## Brainstorming Process
 During the initial idea, we had a broad brainstorming session focused on identifying problems and opportunities within the university environment. We explored four different product ideas from the problems we had in the course’s padlet: Second-Hand Items Seller App, Educational Items Marketplace, Recycling Points in the City, and University Parking Finder. For each concept, we first identified possible situations and pain points experienced by university students and then generated multiple potential solutions without immediately evaluating their technical workability. This allowed us to maintain a divergent thinking process and explore different opportunities before converging on two options.
 
