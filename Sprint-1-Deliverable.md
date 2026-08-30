@@ -1,8 +1,43 @@
 [<- Back to Home](./Home)
-# Selected Problem
+# Problem, Solution, Revenue Model & Value Proposition
 
-**Marketplace:** 
-   > *"In the university communities there is usually a waste of resources, (i.e.) the academic materials required for the courses. Since frequently, these are bought for a class and once the course is over, they are never used again and instead they are kept and forgotten or thrown away. Additionally, it is sometimes hard to find these resources and buying them brand-new can be very expensive and many students are willing to use second-hand materials provided by their peers. The existing marketplaces do not provide the required alternatives to find the specific elements for the courses, at least not to the extent at which a university community itself can. Currently used alternatives, such as groups in social networks are not organized nor trustworthy enough."*
+## Selected Problem
+
+In university communities there is a massive waste of academic resources. Students frequently buy materials like textbooks, calculators, lab equipment, design tools; for a single course and never use them again once it ends, so items pile up in bedrooms or get thrown away. At the same time, other students in the same institution need those exact items for courses they are currently taking.
+
+Today this exchange happens through disorganized, informal channels: Facebook Marketplace, WhatsApp groups, MercadoLibre; that are unorganized, open to non-students, and give buyers no reliable way to verify whether an item matches the exact edition or condition their course actually requires. This creates friction on both sides: sellers give up trying to find a buyer and let items go to waste, while buyers waste time scrolling through irrelevant posts, hesitate to commit to purchases they can't verify, and often default to buying new out of distrust, even when a used option would be cheaper and just as good.
+
+Our user research (interviews and empathy maps with students such as Isabella, Maria, Valentina, Mateo, and Camilo) validated this across both sides of the transaction: sellers waste time answering repetitive questions from non-serious buyers and worry about sharing personal contact information; buyers treat every purchase as a manual research task, cross-referencing tabs and screening seller history because no shared trust standard exists.
+
+## Proposed Solution
+
+**CampusSwap** is a peer-to-peer marketplace restricted to verified students of Universidad de los Andes, built to turn wasted academic materials into a trustworthy, organized, course-specific exchange for books, calculators, lab equipment, and design tools.
+
+The solution is organized around three core fronts, drawn directly from our personas and Context Canvas:
+
+- **Course-specific search.** Listings are filtered by faculty, degree, and course code, so students find exactly what their syllabus requires instead of scrolling through irrelevant posts.
+- **Trust and safety.** Access is gated by institutional email (OAuth with the University Identity Provider), every listing requires real photos and a condition tag, and both sides rate each other after the exchange.
+- **Privacy and safe coordination.** Buyers and sellers negotiate through in-app messaging — never exposing a personal phone number — and agree on a pre-mapped, safe, on-campus meeting point for the handoff.
+
+On top of this core, smart features differentiate the product further: an **AI price suggestion** that proposes a fair price range from a photo of the item, and **smart matching** that notifies a student when a new listing matches their wishlist or current courses. Payments always stay outside the platform; the exchange happens in person on campus, so CampusSwap never stores payment credentials.
+
+## Revenue Model
+
+Because payments are intentionally kept off-platform (in-person, cash or peer-to-peer transfer, for trust and safety reasons), CampusSwap cannot monetize through transaction fees or payment processing. The proposed model is therefore **freemium**, monetizing visibility and convenience rather than the exchange itself:
+
+- **Free core experience:** publishing listings, course-based search, in-app messaging, ratings, and meeting-point coordination remain free for all verified students; this protects adoption and trust, which are the platform's main value drivers.
+- **Boosted/featured listings:** sellers under time pressure (e.g., graduating students like Camilo) can pay a small fee to promote a listing or bundle to the top of search results and category pages for a limited time.
+- **Premium seller tools:** an optional subscription for frequent sellers (e.g., Mateo) offering advanced analytics on their own listings (views, contact rate), unlimited AI price suggestions, and priority placement in smart-matching notifications.
+- **Institutional partnerships:** potential future revenue from partnering with the university (e.g., co-sponsored sustainability initiatives, bookstore buy-back integration) rather than charging students directly, aligned with the platform's non-profit, community-first positioning.
+
+## Value Proposition
+
+For university students who need affordable, specific academic materials and want to responsibly get rid of the ones they no longer use, **CampusSwap** is a peer-to-peer marketplace exclusive to verified students that makes buying and selling academic materials organized, trustworthy, and course-specific, unlike general marketplaces or informal WhatsApp groups, which are disorganized, open to non-students, and offer no way to verify condition or edition.
+
+CampusSwap gives:
+- **Buyers** (Maria, Valentina) confidence to purchase used items through verified sellers, structured condition proof, and course/edition-specific filtering, replacing manual, tab-by-tab research with a single trustworthy view.
+- **Sellers** (Isabella, Mateo, Camilo) a fast, privacy-preserving way to reach the exact students who need their items, without the inefficiency and repetitive back-and-forth of WhatsApp groups.
+- **The university community** a more sustainable, lower-waste ecosystem for academic materials, with data (Section 5 & 7) that lets the platform continuously validate and improve trust, pricing, and matching over time.
 
 # Functional Scenarios
 
