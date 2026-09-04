@@ -241,6 +241,19 @@ Link:
 
 # 4. Personas
 
+### Prospective Persona 1: The Cost-Conscious Academic  
+<img width="700" height="800" alt="Persona 1 Template drawio" src="https://github.com/user-attachments/assets/6e5f6ad5-5b9e-42ab-b70b-fd959b609707" />
+
+### Prospective Persona 2: The Academic Recycler
+<img width="700" height="800" alt="Persona 2 Template drawio" src="https://github.com/user-attachments/assets/2e9a63ff-6265-484e-9996-9f117bc77d6c" />
+
+### Prospective Persona 3: The Conscious Declutterer
+<img width="700" height="800" alt="Daniela drawio" src="https://github.com/user-attachments/assets/a32c1c95-c222-4935-b739-4be4291fcc6e" />
+
+### Prospective Persona 4: The Cautious Newcomer
+<img width="700" height="800" alt="Persona4 drawio" src="https://github.com/user-attachments/assets/aa0867be-fc83-4ef9-a496-c21d3d1a4304" />
+
+
 # 5. Empathy Maps
 
 ## Empathy Map 1 — Isabella
