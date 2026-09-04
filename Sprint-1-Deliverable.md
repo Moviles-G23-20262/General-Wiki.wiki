@@ -1,5 +1,9 @@
 [<- Back to Home](./Home)
-# Problem, Solution, Revenue Model & Value Proposition
+
+# 0. Ethical Video
+[Video hereee](url)
+
+# 1. Description of the problem and the proposed solution
 
 ## Selected Problem
 
@@ -39,7 +43,7 @@ CampusSwap gives:
 - **Sellers** (Isabella, Mateo, Camilo) a fast, privacy-preserving way to reach the exact students who need their items, without the inefficiency and repetitive back-and-forth of WhatsApp groups.
 - **The university community** a more sustainable, lower-waste ecosystem for academic materials, with data (Section 5 & 7) that lets the platform continuously validate and improve trust, pricing, and matching over time.
 
-# Problems–Alternatives–Solutions (PAS) Hypotheses
+# 2. Problems–Alternatives–Solutions (PAS) Hypotheses
  
 ## PAS 1: Unused materials with no organized resale channel
  
@@ -231,11 +235,19 @@ CampusSwap gives:
 | **Environmental Conditions** | Depends on notification delivery reliability (OS-level push service); listing volume must be high enough to make matching valuable. |
 | **Constraints** | Over-notifying could annoy users — matching must be precise; requires up-to-date user profile data (degree/semester) to work well. Under the revenue model, premium sellers get priority placement in smart-matching notifications, so the matching algorithm needs a clear tie-breaking rule for when a free listing and a paid-priority listing both match the same buyer, to avoid a lower-relevance paid match crowding out a better free match and hurting conversion.
 
-# Context Canvas
+# 3. Context Canvas
 <img width="2600" height="750" alt="Context-Canvas MOVILES drawio" src="https://github.com/user-attachments/assets/de801518-e85c-45a1-8a11-30a9ec4404a4" />
 Link: 
 
-# Functional Scenarios
+# 4. Personas
+
+# 5. Empathy Maps
+
+# 6. Business Questions
+
+# 7. Visualization Data Map (VD-Map)
+
+# 8. Functional Scenarios
 
 Personas used: Isabella (seller/buyer), Maria (comparison-driven buyer), Valentina (budget-conscious first-year buyer), Mateo (frequent seller/opportunistic buyer), Camilo (graduating bulk seller).
 
@@ -371,7 +383,7 @@ Personas used: Isabella (seller/buyer), Maria (comparison-driven buyer), Valenti
 | **System reaction** | The Smart Matching Service compares the new listing against all active wishlists and course/degree profiles, and triggers a push notification only for the students whose saved criteria match, avoiding notifying the whole user base. |
 | **Execution context** | Isabella has notification permissions enabled and hasn't opened the app in three days; the match must be precise enough that she doesn't feel spammed by irrelevant alerts. |
 
-# Quality Scenarios
+# 9. Quality Scenarios
 
 | **Scenario Name**               | **Quality Attributes**            | **App Status and Context**                                                               | **Changes in the Context**                                                                            | **System Reaction**                                                                                                             |
 | ------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -387,3 +399,8 @@ Personas used: Isabella (seller/buyer), Maria (comparison-driven buyer), Valenti
 | **Foreign Exchange Student**    | Internationalization              | The app is installed on a smartphone where the OS default language is set to English.    | An exchange student opens the app to look for course materials.                                       | The app detects the device language and dynamically translates the static UI elements (menus, buttons) to English.              |
 | **Dead Battery Mid-Chat**       | Resilience                        | A buyer and seller are chatting in the app to finalize a campus meeting spot.            | The buyer's phone battery dies immediately after they hit "send" on a message.                        | The message remains in a local pending state; upon reboot, the app syncs with the cloud and sends the message successfully.     |
 | **Spam Listing Attack**         | Security, Availability            | The app is operating normally.                                                           | A botnet attempts to create thousands of fake, duplicate textbook listings within seconds.            | Rate limiting triggers, blocking the suspicious IP addresses and requiring a CAPTCHA challenge for rapid successive uploads.    |
+
+
+## Wireframe Link
+
+## Mockup Link
