@@ -40,7 +40,7 @@ CampusSwap gives:
 - **The university community** a more sustainable, lower-waste ecosystem for academic materials, with data (Section 5 & 7) that lets the platform continuously validate and improve trust, pricing, and matching over time.
 
 # Context Canvas
-<img width="2398" height="900" alt="Context-Canvas MOVILES drawio" src="https://github.com/user-attachments/assets/de801518-e85c-45a1-8a11-30a9ec4404a4" />
+<img width="2398" height="800" alt="Context-Canvas MOVILES drawio" src="https://github.com/user-attachments/assets/de801518-e85c-45a1-8a11-30a9ec4404a4" />
 Link: 
 
 # Functional Scenarios
