@@ -243,6 +243,242 @@ Link:
 
 # 5. Empathy Maps
 
+## Empathy Map 1 — Isabella
+*Made by: Daniel Diab*
+ 
+<img width="848" height="830" alt="image" src="https://github.com/user-attachments/assets/cc5ce0a2-c557-40eb-b158-a048daebb110" />
+
+ 
+### 1. Who are we empathizing with?
+Isabella, 22, Audiovisual Communication student at Universidad de La Sabana. Owns unused course materials (calculator, books); has bought and sold secondhand academic items with mixed success. Her role spans **both sides** of the marketplace — she has things to sell and also buys occasionally.
+ 
+### 2. What does she need to DO?
+- Decide what to do with materials she no longer uses instead of letting them pile up in her room.
+- Find real buyers for niche used items (e.g. language textbooks), without relying only on classmates.
+- Trust an item's condition before buying it, without seeing it in person.
+- Quickly filter listings relevant to her program, avoiding noise from other majors.
+- **Success looks like:** selling what she doesn't use without extra effort, and buying secondhand with the same confidence as buying new.
+### 3. What does she SEE?
+- Her unused Introduction to Economics calculator sitting in her room.
+- Informal, disorganized channels with no categories by academic program.
+- Classmates who'd rather pay more for a new book than buy a used one with no guarantees.
+- No photos or clear evidence of condition in the few secondhand listings she comes across.
+### 4. What does she SAY?
+- "It's just laying around in my bedroom." *(about her calculator)*
+- "I usually just get things from my siblings."
+- "The condition needs to be really clear — new, old, or stained."
+- "I tried to sell my French book but nobody wanted the used one."
+### 5. What does she DO?
+- Buys a calculator for class, barely uses it, and defaults to her phone's calculator app instead.
+- Relies on hand-me-downs from her siblings instead of searching among strangers.
+- Attempts to sell a used book directly to classmates who need it.
+- Imagines an ideal platform with condition tags and program-based categories.
+### 6. What does she HEAR?
+- Classmates saying they'd rather buy new "just in case" when there's no way to verify a used item's condition.
+- Her siblings mentioning what materials they already have available before she buys anything new.
+- Scattered comments from other students about how hard it is to find something specific to their major among posts from other programs.
+- Little to no mention of a trustworthy secondhand platform within the university — the option barely comes up.
+### 7. What does she THINK and FEEL?
+ 
+| PAINS | GAINS |
+| --- | --- |
+| Ends up with unused materials taking up space with no easy resale channel. | Already has a family network that solves part of her sourcing needs, she knows the value of easy access. |
+| Buyers prefer brand-new over used when trust/condition isn't clearly established. | Would adopt a platform that gives visual proof of condition and filters by program. |
+| No categorization by academic program, browsing is inefficient and frustrating. | Feels optimistic and engaged when picturing a more organized, trustworthy system. |
+ 
+**Additional thoughts and feelings:** Mildly frustrated about money spent on something redundant (the calculator); comfortable and low-stress when the source is family; disappointed and a little discouraged after failing to sell the French book.
+ 
+---
+ 
+## Empathy Map 2 — Maria
+*Made by: Daniel Diab*
+ 
+<img width="855" height="846" alt="image" src="https://github.com/user-attachments/assets/50751b0a-c064-44c9-98a9-69aa4645441b" />
+
+
+ 
+### 1. Who are we empathizing with?
+Maria, university student at Universidad de los Andes, a frequent online buyer who treats every marketplace purchase as a comparison exercise. Her role is that of a **repeat, experience-hardened buyer** who demands proof before committing to a purchase.
+ 
+### 2. What does she need to DO?
+- Compare price, quality, and delivery conditions across multiple listings without manually opening and cross-referencing every tab.
+- Verify a seller's real reputation before messaging or paying.
+- Spot red flags (new sellers, suspiciously low prices, photos that don't match reality) before wasting time or money.
+- **Success looks like:** deciding with confidence without having to do the verification work the platform should already provide.
+### 3. What does she SEE?
+- Multiple open tabs with different listings she has to compare manually.
+- Seller profiles with inconsistent history — some new, some with few reviews.
+- Product photos that, in the past, didn't match what she actually received.
+- Very low prices with no supporting information behind them.
+### 4. What does she SAY?
+- "I open a bunch of listings at once to compare them."
+- "The first thing I check is the seller's reputation."
+- "I've been burned by photos that don't match what showed up."
+- "I want to see number of sales, response speed, and reviews — not just the price."
+### 5. What does she DO?
+- Keeps multiple tabs open, manually cross-referencing price, quality, and delivery conditions across listings.
+- Screens seller profiles for history, activity, and prior reviews before messaging.
+- Discards listings from new, low-activity, or suspiciously cheap sellers.
+- Has messaged sellers directly to verify details when descriptions or photos feel incomplete.
+### 6. What does she HEAR?
+- Other buyers' stories of being scammed or receiving items that didn't match what was advertised.
+- Informal advice to "check the profile carefully before buying from someone."
+- Complaints that current platforms don't offer real protection to buyers.
+- Little to no mention of any shared trust standard across sellers — everyone evaluates it their own way.
+### 7. What does she THINK and FEEL?
+ 
+| PAINS | GAINS |
+| --- | --- |
+| No platform consolidates price/quality/reputation comparisons — she has to do it manually. | Values structured trust signals (seller history, response speed, reviews) as a real substitute for the lack of formal buyer protection. |
+| Listing quality is inconsistent; the verification burden falls entirely on the buyer. | Would engage more readily with a platform that surfaces comparison data and verified condition/reputation up front, reducing her manual research effort. |
+| Reputation systems are one-directional — she has no way to signal trust back, and no shared standard exists across sellers. | Feels relieved when reputation signals are strong enough to move forward with a purchase. |
+ 
+**Additional thoughts and feelings:** "Is this seller even real? Their profile looks new." — distrust as her first instinct; mentally taxed treating routine purchases like research tasks; defensive and cautious, actively looking for reasons to distrust; frustrated when she has to do extra legwork the listing should have covered; her biggest fear is paying and never getting the item.
+ 
+---
+
+
+
+## Empathy Map 3 — Valentina, a Student Buyer
+*Made by: Carla González*
+
+
+<img width="700" height="800" alt="image" src="https://github.com/user-attachments/assets/c011b682-6838-4f30-bf82-117600a059fb" />
+
+### 1. Who are we empathizing with?
+Valentina, 18, first-year Business Administration student at Universidad de los Andes. She is a **budget-conscious, risk-averse buyer** who needs to purchase expensive introductory textbooks and academic materials for her first semester while keeping costs as low as possible.
+
+### 2. What does she need to DO?
+- Find all required first-year reading materials without spending her entire semester budget at the campus bookstore.
+- Ensure she is buying the exact book edition required by her professors without risking buying outdated material.
+- Avoid scams or paying upfront to sellers she doesn't know.
+- **Success looks like:** securing all her required course materials at a fraction of the retail price with zero financial risk.
+
+### 3. What does she SEE?
+- High retail prices for new textbooks and course materials at official stores.
+- Unorganized secondhand listings scattered across WhatsApp and Facebook groups.
+- Older students selling previous editions without specifying if they match current course syllabi.
+- Postings with vague condition descriptions like "good shape" without showing highlighted or damaged pages.
+
+### 4. What does she SAY?
+- "I can't afford $300,000 COP for a single finance textbook I'll only use for four months."
+- "Is this the 5th or 6th edition? The syllabus specifically asks for the 6th."
+- "I'm nervous about transferring money to someone I've never met before seeing the book."
+
+### 5. What does she DO?
+- Asks senior students in student associations for advice on which materials are strictly necessary.
+- Cross-checks course reading lists with listings on informal social groups.
+- Requests extra photos of book pages to verify how much highlighting or wear exists before buying.
+
+### 6. What does she HEAR?
+- Professors insisting that having the exact textbook edition is mandatory for homework.
+- Parents advising her to be cautious with online transactions and meet in safe campus places.
+- Senior students telling her that buying brand-new books is a waste of money.
+
+### 7. What does she THINK and FEEL?
+
+| PAINS | GAINS |
+| --- | --- |
+| Anxiety over making financial mistakes or buying the wrong book edition. | Transparent edition details linked directly to specific university courses. |
+| Fear of losing money in scams when paying upfront to unknown sellers. | Confidence when purchasing from verified peers within the university campus. |
+| Overwhelmed by the transition to university expenses and material requirements. | Empowered and smart when saving money on essential academic supplies. |
+
+**Additional thoughts and feelings:** Stressed about starting university costs; cautious about peer-to-peer transactions; relieved when she finds structured, clear course-specific listings.
+
+
+## Empathy Map 4 — Mateo, Student Seller
+*Made by: Carla González*
+
+
+
+<img width="700" height="800" alt="image" src="https://github.com/user-attachments/assets/50bf602e-7305-4b4c-8874-54fb131346b7" />
+
+### 1. Who are we empathizing with?
+Mateo, 20, Industrial Engineering student at Universidad de los Andes. He is a **frequent seller and opportunistic buyer** who wants to monetise his past course materials and buy specialized engineering tools (e.g., drawing sets, scientific calculators) without overcomplicating transactions.
+
+### 2. What does he need to DO?
+- Post items for sale in under 2 minutes without filling out lengthy, non-relevant forms.
+- Coordinate safe physical handoffs on campus between classes without sharing his personal phone number with strangers.
+- Sell off last semester's specialized materials to fund current course requirements.
+- **Success looks like:** clearing out unused course items efficiently and closing sales with minimal back-and-forth messaging.
+
+### 3. What does he SEE?
+- Messy, unorganized WhatsApp group chats flooded with irrelevant chatter and buried listings.
+- Fellow engineering students asking to buy specific tools in last-minute study sessions.
+- External platforms demanding personal phone numbers or off-campus logistics for simple, low-value items.
+
+### 4. What does he SAY?
+- "I don't have time to answer twenty questions from someone who isn't actually going to buy."
+- "I just want to hand this over near the Mario Laserna building between my 10 AM and 11 AM classes."
+- "Why do I have to post this three times on different chats just to get one reply?"
+
+### 5. What does he DO?
+- Drops items in large university WhatsApp groups and hopes someone sees them before the chat moves on.
+- Prefers cash or instant bank transfers on the spot during campus meetups.
+- Abandons listings if potential buyers ask for time-consuming shipping or off-campus meetings.
+
+### 6. What does he HEAR?
+- Friends complaining about buyer ghosting after agreeing on a price.
+- Classmates saying they can't find specific engineering gear on general marketplace apps.
+- Warnings from peers about sharing personal contact information on open social media groups.
+
+### 7. What does he THINK and FEEL?
+
+| PAINS | GAINS |
+| --- | --- |
+| Waste of time negotiating with non-serious buyers or dealing with ghosting. | Having a centralized, campus-only space where buyers are verified students. |
+| Privacy concerns when giving out personal contact info in public chats. | Frictionless listing and quick in-person campus exchanges. |
+| Inability to reach students outside his immediate social circle who actually need his specific items. | Feels relieved when he converts unused gear into instant pocket money. |
+
+**Additional thoughts and feelings:** Slightly annoyed by the inefficiency of current channels; skeptical about complex platforms; motivated by quick cash and hassle-free campus logistics.
+
+
+
+## Empathy Map 5 — Camilo, Graduating Seller
+*Made by: Carla González*
+
+
+<img width="700" height="800" alt="image" src="https://github.com/user-attachments/assets/14a4f81c-0e1e-4386-9290-bdcf6bc666f7" />
+
+### 1. Who are we empathizing with?
+Camilo, 22, graduating Architecture student at Universidad de los Andes who is moving out of his student apartment near campus. He is a **bulk seller under time pressure** who needs to clear out furniture, drawing boards, and design supplies within two weeks.
+
+### 2. What does he need to DO?
+- Sell multiple items quickly before his apartment lease ends.
+- Coordinate pickup for larger items directly at his apartment or nearby campus spots.
+- Bundle related items (e.g., cutting mats + drafting tools + scale rulers) to sell them together efficiently.
+- **Success looks like:** emptying his apartment, recovering capital, and handing over items to younger students in his major before his move-out deadline.
+
+### 3. What does he SEE?
+- A room crammed with architecture models, drafting boards, and mini-appliances he can't take home.
+- Incoming freshmen looking for cheap apartment setups and specialized design tools.
+- Unresponsive buyers on generic secondhand apps who live too far from the university area.
+
+### 4. What does he SAY?
+- "I'm moving out next week and I can't take any of this furniture with me."
+- "If you take the drafting table, I'll throw in all these cutting mats for free."
+- "I need buyers who can pick this up nearby; I don't have a car to move things."
+
+### 5. What does he DO?
+- Creates multi-item bundle posts on social media with discounted prices.
+- Prioritizes buyers who live near the campus area and can pick up items immediately.
+- Lowers prices progressively as his moving deadline gets closer.
+
+### 6. What does he HEAR?
+- Landlord reminding him that the apartment must be completely empty by the end of the month.
+- Junior architecture students complaining about how expensive design tools are to buy new.
+- Friends telling him to just donate or throw away items if he can't sell them in time.
+
+### 7. What does he THINK and FEEL?
+
+| PAINS | GAINS |
+| --- | --- |
+| High stress due to strict move-out deadlines and logistical constraints. | Quick bundle sales that clear space fast. |
+| Dealing with unreliable buyers who reschedule pickup times at the last minute. | Connecting directly with incoming students from his same major who need his exact setup. |
+| Financial loss if forced to give away or discard valuable supplies. | Satisfaction in passing down tools to younger students while recouping money. |
+
+**Additional thoughts and feelings:** Anxious about timing; overwhelmed by moving logistics; practical and willing to discount prices for speed and convenience.
+
 # 6. Business Questions
 
 | # | Business Question | Type | Why it is useful |
