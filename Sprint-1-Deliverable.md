@@ -253,6 +253,10 @@ Link:
 ### Prospective Persona 4: The Cautious Newcomer
 <img width="700" height="800" alt="Persona4 drawio" src="https://github.com/user-attachments/assets/aa0867be-fc83-4ef9-a496-c21d3d1a4304" />
 
+### Analytics Persona: Product Manager
+<img width="722" height="836" alt="AnalyticsPersona" src="https://github.com/Moviles-G23-20262/General-Wiki/blob/main/AnalyticPersona.png" />
+
+[Open in other tab](https://canva.link/6rrbtqnul83csc7)
 
 # 5. Empathy Maps
 
