@@ -232,7 +232,7 @@ CampusSwap gives:
 | **Constraints** | Over-notifying could annoy users — matching must be precise; requires up-to-date user profile data (degree/semester) to work well. Under the revenue model, premium sellers get priority placement in smart-matching notifications, so the matching algorithm needs a clear tie-breaking rule for when a free listing and a paid-priority listing both match the same buyer, to avoid a lower-relevance paid match crowding out a better free match and hurting conversion.
 
 # Context Canvas
-<img width="2398" height="800" alt="Context-Canvas MOVILES drawio" src="https://github.com/user-attachments/assets/de801518-e85c-45a1-8a11-30a9ec4404a4" />
+<img width="2600" height="750" alt="Context-Canvas MOVILES drawio" src="https://github.com/user-attachments/assets/de801518-e85c-45a1-8a11-30a9ec4404a4" />
 Link: 
 
 # Functional Scenarios
