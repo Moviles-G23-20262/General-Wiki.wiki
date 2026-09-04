@@ -671,6 +671,3 @@ Personas used: Isabella (seller/buyer), Maria (comparison-driven buyer), Valenti
 | **Spam Listing Attack**         | Security, Availability            | The app is operating normally.                                                           | A botnet attempts to create thousands of fake, duplicate textbook listings within seconds.            | Rate limiting triggers, blocking the suspicious IP addresses and requiring a CAPTCHA challenge for rapid successive uploads.    |
 
 
-## Wireframe Link
-
-## Mockup Link
