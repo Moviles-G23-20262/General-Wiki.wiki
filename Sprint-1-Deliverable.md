@@ -734,3 +734,5 @@ Personas used: Isabella (seller/buyer), Maria (comparison-driven buyer), Valenti
 | **Spam Listing Attack**         | Security, Availability            | The app is operating normally.                                                           | A botnet attempts to create thousands of fake, duplicate textbook listings within seconds.            | Rate limiting triggers, blocking the suspicious IP addresses and requiring a CAPTCHA challenge for rapid successive uploads.    |
 
 
+# Ethics Video
+[Video](https://uniandes-my.sharepoint.com/:v:/g/personal/a_boteror_uniandes_edu_co/IQCR2ST9Z82GT5Urzky_9Z8bAYp9zS0DqnPWR0zFnO2ccoc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Ta7J3X)
