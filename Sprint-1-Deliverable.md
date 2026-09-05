@@ -50,6 +50,7 @@ CampusSwap gives:
 | Section | Content |
 |---|---|
 | **Problem** | Students (e.g., Isabella) accumulate academic materials they no longer use, calculators, books and have no easy, organized way to resell them within their own community, so items pile up or get thrown away. |
+| **Alternatives** | Today, students post their unused items in faculty WhatsApp groups or on Facebook Marketplace. When no one replies within a few days, they give up and the items stay stored or are eventually discarded. |
 | **Solution Statement** | CampusSwap lets students publish listings categorized by faculty, degree, and course, so unused items reach the exact students who need them. |
 | **Top Features** | *Isabella (seller/buyer):* "I want to publish an item with my program tagged so that I can reach students who actually need it." **Interaction:** create listing, select category/program. |
 | **App similar apps / what's different** | Similar to Facebook Marketplace / WhatsApp groups, but scoped exclusively to one university and organized by academic taxonomy (faculty → degree → course) instead of a flat, chronological feed. |
@@ -66,6 +67,7 @@ CampusSwap gives:
 | Section | Content |
 |---|---|
 | **Problem** | Buyers (e.g., Isabella's classmates) prefer paying more for new items over used ones because there is no reliable way to verify an item's condition before buying. |
+| **Alternatives** | Buyers currently ask sellers for additional photos over WhatsApp and judge condition from low-quality images, or they avoid the risk entirely and buy new. |
 | **Solution Statement** | Require sellers to attach condition tags (New/Good/Fair/Damaged) and real photos to every listing, giving buyers visual proof before committing. |
 | **Top Features** | *Isabella (seller):* "Given that I'm listing a used book, I want to add a condition tag and photos so that I can build buyer trust without extra back-and-forth." |
 | **App similar apps / what's different** | Unlike informal WhatsApp posts with vague descriptions ("good shape"), listings enforce structured condition metadata — the structured condition proof promised to buyers in the value proposition. |
@@ -82,6 +84,7 @@ CampusSwap gives:
 | Section | Content |
 |---|---|
 | **Problem** | Repeat buyers (e.g., Maria) must manually open multiple tabs to compare price, quality, and seller reputation, since no platform consolidates this. |
+| **Alternatives** | Repeat buyers keep several Marketplace tabs and WhatsApp screenshots open at the same time, comparing price, condition and seller reputation manually across platforms. |
 | **Solution Statement** | Provide a single search/comparison view showing price, condition, and seller rating side by side for matching listings. |
 | **Top Features** | *Maria (buyer):* "I want to see price, condition, and seller rating together in one view so that I can decide without opening multiple tabs." |
 | **App similar apps / what's different** | Similar to e-commerce comparison filters (MercadoLibre-style), but scoped to verified university sellers only. |
@@ -98,6 +101,7 @@ CampusSwap gives:
 | Section | Content |
 |---|---|
 | **Problem** | Maria has no reliable way to verify a seller's real reputation; reputation signals are inconsistent or absent, so she treats every purchase as a research task. |
+| **Alternatives** | Buyers assess trust using indirect signals: how old the seller's profile is, how many mutual friends they share, or asking classmates whether they know the person. |
 | **Solution Statement** | Implement a two-way rating and review system where both buyers and sellers rate each other after every transaction, visible on profiles. |
 | **Top Features** | *Maria (buyer):* "I want to see a seller's rating, number of sales, and response speed so that I can trust them before messaging." |
 | **App similar apps / what's different** | Similar to Airbnb/Uber's bidirectional rating systems, adapted to a peer-to-peer academic marketplace. |
@@ -114,6 +118,7 @@ CampusSwap gives:
 | Section | Content |
 |---|---|
 | **Problem** | Budget-conscious first-years (e.g., Valentina) risk buying the wrong textbook edition, since informal listings rarely specify whether it matches the current syllabus. |
+| **Alternatives** | Buyers compare the listing's cover photo against the publisher's website, or ask the seller to photograph the copyright page to confirm the edition. |
 | **Solution Statement** | Link listings directly to specific course codes and required editions, pulled from a course-materials reference list. |
 | **Top Features** | *Valentina (buyer):* "I want to filter listings by exact course code and edition so that I can avoid buying outdated material." |
 | **App similar apps / what's different** | Unlike Facebook groups with free-text titles, listings are structured against a course/edition taxonomy. |
@@ -130,6 +135,7 @@ CampusSwap gives:
 | Section | Content |
 |---|---|
 | **Problem** | First-year buyers (e.g., Valentina) are nervous about transferring money to unknown sellers before seeing the item in person. |
+| **Alternatives** | Buyers limit themselves to sellers recommended by a friend, or require meeting in a public place and paying in cash instead of transferring money in advance. |
 | **Solution Statement** | Restrict the platform to verified institutional accounts and recommend safe, on-campus meeting points for in-person exchange instead of remote payment. |
 | **Top Features** | *Valentina (buyer):* "I want to only interact with verified university students and meet in a safe campus spot so that I can avoid being scammed." |
 | **App similar apps / what's different** | Unlike general marketplaces open to the public, access is gated by institutional email verification, specifically the @uniandes.edu.co domain. |
@@ -146,6 +152,7 @@ CampusSwap gives:
 | Section | Content |
 |---|---|
 | **Problem** | Frequent sellers (e.g., Mateo) drop items into large WhatsApp groups where messages get buried under unrelated chatter within minutes. |
+| **Alternatives** | Sellers repost the same item every few days so it is not buried in the group chat, or contact individually the students they know are taking the course. |
 | **Solution Statement** | Provide a persistent, searchable listing feed that doesn't disappear over time, replacing chat-based selling. |
 | **Top Features** | *Mateo (seller):* "I want my listing to stay visible and searchable so that I don't have to repost it multiple times." |
 | **App similar apps / what's different** | Unlike chat apps, listings persist until sold/removed and are indexed for search — a core marketplace behavior WhatsApp groups lack. |
@@ -162,6 +169,7 @@ CampusSwap gives:
 | Section | Content |
 |---|---|
 | **Problem** | Sellers (e.g., Mateo) must share their personal phone number in open group chats to close a sale, raising privacy concerns. |
+| **Alternatives** | Sellers use a secondary phone number for transactions, or restrict their sales to people already in their social circle. |
 | **Solution Statement** | Provide in-app messaging so buyers and sellers can coordinate without exchanging personal phone numbers. |
 | **Top Features** | *Mateo (seller):* "I want to message a buyer inside the app so that I don't have to share my personal number." |
 | **App similar apps / what's different** | Similar to marketplace-native chat (e.g., Facebook Marketplace messaging), scoped to verified university accounts only. |
@@ -178,6 +186,7 @@ CampusSwap gives:
 | Section | Content |
 |---|---|
 | **Problem** | Graduating students (e.g., Camilo) need to sell many items quickly before a move-out deadline but have no efficient way to bundle related items into one listing. |
+| **Alternatives** | Bulk sellers publish a single photo of all their items in a group chat with one combined price, and then answer the same questions individually for each interested buyer. |
 | **Solution Statement** | Allow sellers to create multi-item bundle listings with a combined price and discount. |
 | **Top Features** | *Camilo (seller):* "I want to bundle several related items into one listing so that I can sell them together quickly before I move out." |
 | **App similar apps / what's different** | Unlike single-item listings on most marketplaces, bundles let a seller offload multiple related items in one transaction. |
@@ -194,6 +203,7 @@ CampusSwap gives:
 | Section | Content |
 |---|---|
 | **Problem** | Sellers under time pressure (e.g., Camilo) lose time and money when buyers reschedule or fail to show up for agreed pickup times. |
+| **Alternatives** | Sellers reconfirm the meeting over WhatsApp the same morning, or only accept buyers who contacted them through a group they recognize. |
 | **Solution Statement** | Suggest and coordinate concrete on-campus meeting points and times directly in-app, with confirmations from both parties. |
 | **Top Features** | *Camilo (seller):* "I want to confirm a specific pickup time and place with a buyer inside the app so that I can reduce no-shows." |
 | **App similar apps / what's different** | Similar to ride-hailing pickup confirmation flows, adapted to peer-to-peer item handoff on campus. |
@@ -210,6 +220,7 @@ CampusSwap gives:
 | Section | Content |
 |---|---|
 | **Problem** | Sellers across personas (Isabella, Mateo) are unsure how to price used academic items competitively, leading to overpricing (no buyers) or underpricing (lost value). |
+| **Alternatives** | 	Sellers search for similar items on MercadoLibre and Facebook Marketplace, estimate an average from the asking prices they find, and set the price by intuition. |
 | **Solution Statement** | Offer an AI-assisted price suggestion: the seller uploads a photo of the item, and image recognition + comparison with similar listings suggests a fair price range. |
 | **Top Features** | *Mateo (seller):* "I want the app to suggest a price based on a photo of my item so that I don't have to guess its value." |
 | **App similar apps / what's different** | A smart differentiator not offered by informal channels or basic marketplaces. |
@@ -226,6 +237,7 @@ CampusSwap gives:
 | Section | Content |
 |---|---|
 | **Problem** | Students only occasionally check the marketplace and miss new listings that match what they actually need, since nothing proactively notifies them. |
+| **Alternatives** | Buyers stay in several WhatsApp groups and scroll them regularly, and ask classmates to notify them if a relevant item appears. |
 | **Solution Statement** | Implement smart matching: automatically notify a student when a new listing matches their wishlist, degree, or current-semester courses. |
 | **Top Features** | *Isabella / Valentina (buyer):* "I want to be notified when an item matching my program or wishlist is posted so that I don't have to keep checking manually." |
 | **App similar apps / what's different** | A smart-feature layer on top of the core categorized-listing experience, similar to wishlist-alert features in e-commerce apps. |
