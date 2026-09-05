@@ -1,7 +1,7 @@
 [<- Back to Home](./Home)
 
 # 0. Ethical Video
-[Video hereee](url)
+[Video](https://uniandes-my.sharepoint.com/:v:/g/personal/a_boteror_uniandes_edu_co/IQCR2ST9Z82GT5Urzky_9Z8bAYp9zS0DqnPWR0zFnO2ccoc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Ta7J3X)
 
 # 1. Description of the problem and the proposed solution
 
@@ -732,7 +732,3 @@ Personas used: Isabella (seller/buyer), Maria (comparison-driven buyer), Valenti
 | **Foreign Exchange Student**    | Internationalization              | The app is installed on a smartphone where the OS default language is set to English.    | An exchange student opens the app to look for course materials.                                       | The app detects the device language and dynamically translates the static UI elements (menus, buttons) to English.              |
 | **Dead Battery Mid-Chat**       | Resilience                        | A buyer and seller are chatting in the app to finalize a campus meeting spot.            | The buyer's phone battery dies immediately after they hit "send" on a message.                        | The message remains in a local pending state; upon reboot, the app syncs with the cloud and sends the message successfully.     |
 | **Spam Listing Attack**         | Security, Availability            | The app is operating normally.                                                           | A botnet attempts to create thousands of fake, duplicate textbook listings within seconds.            | Rate limiting triggers, blocking the suspicious IP addresses and requiring a CAPTCHA challenge for rapid successive uploads.    |
-
-
-# Ethics Video
-[Video](https://uniandes-my.sharepoint.com/:v:/g/personal/a_boteror_uniandes_edu_co/IQCR2ST9Z82GT5Urzky_9Z8bAYp9zS0DqnPWR0zFnO2ccoc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Ta7J3X)
