@@ -20,23 +20,43 @@ Student Raccoon is a hyper-localized, closed-loop academic marketplace designed 
 
 ## 2. UI/UX Design Specification
 
-### 2.1 Colour Palette and Rationale
-The visual identity transitions from informal notebook themes into a modern, accessible, and friendly campus ecosystem built on shades of lilac, deep violet, and warm neutrals:
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/5d338fd2-b19d-44a7-a252-1cba792a26d5" />
 
-* **Primary Color — Deep Violet (`#5A3E85` / `#6C4F8D`):** Applied to primary call-to-actions (e.g., *Log In*, *+ Sell* FAB button) and active states. Deep violet conveys stability, community focus, and visual authority while avoiding clinical or corporate stiffness.
-* **Secondary Surface — Soft Lavender (`#EAE2F8` / `#F3EDFD`):** Used across application backgrounds, card containers, and category chips. This light hue reduces eye strain during prolonged browsing and creates a comfortable, approachable student aesthetic.
-* **Accent & Notification Tone — Soft Butter Yellow (`#F3F9D2` / `#FDF4C8`):** Applied to highlight cards, demo credential blocks, and special offer banners (*Weekly Deal*). It provides contrast without aggressive visual alarm.
-* **Functional States & Badges:**
-  * *Condition Badges (`#E2F5E9` / `#4E9F6E`):* Soft green indicator for items tagged *Like New* or *Good*, reinforcing buyer confidence.
-  * *Text / Contrast (`#2B2338`):* High-contrast dark charcoal violet for primary labels, ensuring compliance with mobile accessibility guidelines (WCAG AA).
+### 2.1 Colour Palette and Rationale
+
+The visual identity uses a focused palette built around soft lilac, purple, deep violet, and a warm light green. The combination creates a modern, friendly, and approachable student-oriented aesthetic while maintaining sufficient contrast for functional UI elements.
+
+* **Primary Light Purple — `#E0B0FF`:** Used as the main expressive brand color for prominent visual elements, selected highlights, illustrations, and decorative UI components. Its soft appearance reinforces the friendly and youthful character of the application.
+
+* **Secondary Purple — `#A87BC7`:** Used as a supporting brand color for secondary actions, interface accents, selected states, and visual hierarchy. It bridges the lighter primary purple with the darker functional color.
+
+* **Primary Deep Violet — `#734A91`:** Used for primary actions, important interactive elements, headings, icons, and high-emphasis UI components. The darker tone provides strong visual contrast while maintaining consistency with the purple-based identity.
+
+* **Soft Green — `#EAF0CE`:** Used as a complementary accent and light surface color for highlighted sections, informational cards, positive states, and special content. Its warm, muted character balances the purple palette without introducing a visually aggressive accent.
+
+The application should maintain a restrained use of these colors rather than introducing additional brand colors. Different shades may be produced through opacity or standard UI-state treatments when necessary, but the four colors above constitute the core visual identity.
 
 ### 2.2 Typography & Fonts
-* **Brand & Display Header Font — Baloo 2 / Fredoka (Rounded Sans-Serif):**
-  * *Usage:* Screen titles, logo treatment (*Student Raccoon*), category headers, and prominent metric tags.
-  * *Rationale:* The soft, rounded geometric terminals convey friendliness, warmth, and playfulness without losing structural legibility.
-* **Body & Functional UI Font — Inter / Roboto (System Sans-Serif):**
-  * *Usage:* Form input labels, search fields, item descriptions, price tags, and ratings.
-  * *Rationale:* Provides neutral horizontal pacing, optimal kerning, and crisp legibility on small mobile displays across various screen densities.
+
+The typography system uses three dedicated typefaces, each with a clearly defined role:
+
+* **Title Font — Outfit:**
+
+  * *Usage:* Screen titles, major headings, prominent metrics, and other high-level display text.
+  * *Rationale:* Outfit's geometric and contemporary appearance gives the interface a distinctive visual identity while remaining clean and highly legible.
+
+* **Label Font — Nunito:**
+
+  * *Usage:* Form labels, buttons, navigation labels, category labels, badges, and other short interface elements.
+  * *Rationale:* Nunito's rounded forms complement the soft purple palette and contribute to the approachable and friendly character of the application.
+
+* **Body Font — Inter:**
+
+  * *Usage:* Item descriptions, paragraphs, search text, supporting information, prices, and other longer-form content.
+  * *Rationale:* Inter provides excellent readability at small sizes and is optimized for dense digital interfaces, making it suitable for the application's functional and informational content.
+
+The typography hierarchy should therefore follow **Outfit for titles, Nunito for UI labels, and Inter for body content**, maintaining consistent font usage throughout the application.
+
 
 ### 2.3 Icons and Imagery
 * **Iconography:** Clean, modern line icons with rounded strokes (Material Design Icons / Feather Icons) representing essential navigation: *Home*, *Search*, *+ Sell*, *Cart*, and *Profile/Seller*. Specialized status badges (star ratings, condition tags, verified checks) feature consistent 2px stroke weighting.
@@ -45,13 +65,8 @@ The visual identity transitions from informal notebook themes into a modern, acc
   * *Brand Mascot:* Minimalist raccoon icon with a badge container serving as the platform identifier on splash and onboarding screens.
 
 ### 2.4 UI Prototype
-The current UI prototype embodies the first iterative pass of key user flows:
 
-| Screen Flow | Visual Reference | Key UI Elements |
-| :--- | :---: | :--- |
-| **Authentication & Onboarding** | ![Login Screen](imagen_4.png) | High-contrast input fields, branded mascot icon, clear CTA button, and accessible demo access panel. |
-| **Home & Discovery Feed** | ![Home Screen](Captura_de_pantalla_2026-09-10_181802.jpg) | Dynamic search bar, persistent notifications & wishlist header, deal hero carousel, and academic category filters. |
-| **Search Results & Catalog Grid** | ![Search Screen](Captura_de_pantalla_2026-09-10_181852.jpg) | Two-column product grid with condition tags, aggregate peer ratings, price labels, and fast filter triggers. |
+The UI prototype was made with Figma Make, you can see it [here](https://lilac-jazz-20250877.figma.site/)
 
 ### 2.5 Navigational Patterns
 The mobile app leverages established, ergonomic Android/iOS interaction patterns:
