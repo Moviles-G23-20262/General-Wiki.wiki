@@ -68,6 +68,51 @@ The typography hierarchy should therefore follow **Outfit for titles, Nunito for
 
 The UI prototype was made with Figma Make, you can see it [here](https://lilac-jazz-20250877.figma.site/)
 
+The proposed wireframes standardize authentication, profile information, and product publication through shared components and consistent interactions. These flows follow the colour palette, typography hierarchy, and imagery standards defined in Sections 2.1 until 2.3. 
+
+**Authentication and Login Assets**
+* **Brand Identity:** The login screen should use the CampusSwap mascot and badge container consistently with the application's visual identity. Outfit is used for headings, Nunito for labels and buttons, and Inter for supporting information.
+* **Email Access:** The proposed form includes *email* and *password* fields, aligning the interface with the verified university community described in the value proposition. Verified status requires a separate verification step.
+* **Primary Action:** The *Log in* button uses deep violet (`#734A91`) and a consistent rounded shape. Password visibility controls and persistent field labels support form completion.
+* **Feedback:** Empty, loading, and error states provide clear guidance. Validation messages appear beside the relevant fields, and demonstration access remains separate from the intended login experience.
+* **Supporting Navigation:** Registration and password-recovery links should connect to their corresponding flows when available. Successful simulated authentication leads to *Home*.
+
+<p align="center">
+<img width="500" height="600" alt="image" src="https://github.com/user-attachments/assets/8bfdd32b-e078-4818-ae07-f644d2462172" />
+</p>
+
+**Profile and Seller Interface**
+
+* **User Identity:** The proposed profile displays an avatar, display name, and institutional verification status without publicly exposing the full institutional email address.
+* **Community Trust:** Ratings follow a consistent visual treatment. Users without reviews receive a *No reviews yet* state instead of a fabricated score.
+* **Listing Overview:** A *My listings* section provides access to the user's published items. Cards reuse the image containers, prices, and condition badges defined for product publication.
+* **Visual Consistency:** The profile reuses the typography and components of the authentication and publishing screens. A single label should be agreed for the existing *Profile/Seller* navigation destination.
+
+<p align="center">
+<img width="500" height="600" alt="image" src="https://github.com/user-attachments/assets/6a5c7618-c4fe-4cd6-92ea-fff6f66278b9" />
+</p>
+
+**Sell Product Publishing Flow**
+
+The proposed flow organizes publication into product information, academic classification, review, and confirmation:
+
+1. **Product Information and Photo Upload:** An *Add photos* area offers camera and gallery options, image previews, removal controls, and cover-photo selection. The form includes title, description, category, and price with an explicit currency label. Failed uploads should allow a retry without losing the remaining form data.
+2. **Course Selection and Condition:** A searchable selector displays course codes and names to support academic classification. A *Not associated with a course* option is proposed for general-purpose items, subject to the team's classification rules. Sellers select exactly one condition badge: *Like New*, *Good*, or *Fair*.
+3. **Listing Review:** A preview displays photos, title, price, description, category, course, condition, and seller information. An *Edit* action allows corrections while preserving previously entered information.
+4. **Publication Feedback:** The *Publish listing* action displays a loading state followed by confirmation or a recoverable error. Successful simulated publication offers *View listing* and *Back to Home* actions.
+
+<p align="center">
+<img width="500" height="600" alt="image" src="https://github.com/user-attachments/assets/15613054-5c0f-4094-a366-cff261561bd5" />
+</p>
+
+**Flow Consistency and Navigation**
+
+* **Entry Point:** The central *+ Sell* action opens the publishing flow.
+* **Sequential Navigation:** *Continue*, *Back*, and *Review listing* actions use consistent placement and preserve information when moving between steps.
+* **Exit Behaviour:** Leaving an unfinished listing should request confirmation before discarding changes. The proposed focused form temporarily hides BottomNav and restores it when returning to a main destination.
+* **Profile Integration:** Listing previews, product details, and *My listings* should share the same product presentation and condition labels.
+* **Prototype Scope:** Authentication, image upload, and publication may be simulated for this design deliverable. Evidence should clearly distinguish completed frames from planned interactions.
+
 ### 2.5 Navigational Patterns
 The mobile app leverages established, ergonomic Android/iOS interaction patterns:
 * **Persistent Bottom Navigation Bar (BottomNav):** Anchors the 5 primary destinations (*Home*, *Search*, *+ Sell*, *Cart*, *Seller*). The central *+ Sell* action uses an elevated Floating Action Button (FAB) style to give primary affordance to item publication.
