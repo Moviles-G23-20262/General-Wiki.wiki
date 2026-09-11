@@ -107,7 +107,7 @@ The proposed flow organizes publication into product information, academic class
 
 **Flow Consistency and Navigation**
 
-* **Entry Point:** The central *+ Sell* action opens the publishing flow.
+* **Entry Point:** The central *Sell* action opens the publishing flow.
 * **Sequential Navigation:** *Continue*, *Back*, and *Review listing* actions use consistent placement and preserve information when moving between steps.
 * **Exit Behaviour:** Leaving an unfinished listing should request confirmation before discarding changes. The proposed focused form temporarily hides BottomNav and restores it when returning to a main destination.
 * **Profile Integration:** Listing previews, product details, and *My listings* should share the same product presentation and condition labels.
