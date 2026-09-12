@@ -134,8 +134,8 @@ The proposed flow organizes publication into product information, academic class
 
 ### 2.5 Navigational Patterns
 The mobile app leverages established, ergonomic Android/iOS interaction patterns:
-* **Persistent Bottom Navigation Bar: ** The app uses five primary destinations: Home, Search, Cart, + Sell, and Profile. The central + Sell action uses a prominent FAB-style button to give greater affordance to the main item-publication action.
-* **Direct Category Filtering (Horizontal Chips): ** A horizontally scrollable chip container allows users to quickly switch between product categories such as All, Books, Calculators, and Lab Supplies, while additional academic filters can be applied for faculty, degree, or condition.
-* **Hierarchical Stack Navigation: ** Selecting a product from a listing opens a detailed product screen containing relevant information such as photos, price, condition, and seller information. A top-left back button (←) allows users to return to the previous screen.
+* **Persistent Bottom Navigation Bar:** The app uses five primary destinations: Home, Search, Cart, + Sell, and Profile. The central + Sell action uses a prominent FAB-style button to give greater affordance to the main item-publication action.
+* **Direct Category Filtering (Horizontal Chips):** A horizontally scrollable chip container allows users to quickly switch between product categories such as All, Books, Calculators, and Lab Supplies, while additional academic filters can be applied for faculty, degree, or condition.
+* **Hierarchical Stack Navigation:** Selecting a product from a listing opens a detailed product screen containing relevant information such as photos, price, condition, and seller information. A top-left back button (←) allows users to return to the previous screen.
 * **Modal Bottom Sheets for Fast Actions:** Search refinement, filtering, sorting, and other temporary actions are presented through bottom sheets, allowing users to modify their search without losing their current browsing context.
 
