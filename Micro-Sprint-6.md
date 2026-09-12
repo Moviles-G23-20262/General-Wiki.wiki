@@ -20,42 +20,44 @@ Student Raccoon is a hyper-localized, closed-loop academic marketplace designed 
 
 ## 2. UI/UX Design Specification
 
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/5d338fd2-b19d-44a7-a252-1cba792a26d5" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/5d8896b0-35ad-4455-8afe-c05dce2b1a7a" />
 
 ### 2.1 Colour Palette and Rationale
 
-The visual identity uses a focused palette built around soft lilac, purple, deep violet, and a warm light green. The combination creates a modern, friendly, and approachable student-oriented aesthetic while maintaining sufficient contrast for functional UI elements.
+The visual identity uses a focused palette built around deep navy, multiple shades of blue, and soft blue-lavender tones. This combination creates a modern, polished, and approachable aesthetic while providing a clear visual hierarchy across the application's interface.
 
-* **Primary Light Purple — `#E0B0FF`:** Used as the main expressive brand color for prominent visual elements, selected highlights, illustrations, and decorative UI components. Its soft appearance reinforces the friendly and youthful character of the application.
+* **Deep Navy — `#0E122F`:** Used as the darkest foundational color for high-emphasis elements, primary text, headings, navigation components, and other areas requiring strong contrast. Its deep tone provides a sense of stability and gives the interface a strong visual foundation.
 
-* **Secondary Purple — `#A87BC7`:** Used as a supporting brand color for secondary actions, interface accents, selected states, and visual hierarchy. It bridges the lighter primary purple with the darker functional color.
+* **Primary Blue — `#202A6A`:** Used for primary interface elements such as buttons, important actions, active navigation states, and prominent UI components. It provides strong contrast while maintaining the application's blue visual identity.
 
-* **Primary Deep Violet — `#734A91`:** Used for primary actions, important interactive elements, headings, icons, and high-emphasis UI components. The darker tone provides strong visual contrast while maintaining consistency with the purple-based identity.
+* **Accent Blue — `#3B4DC4`:** Used as the primary accent color for interactive elements, links, highlights, selected states, and other components that need to attract the user's attention. Its brighter tone establishes a clear distinction from the darker primary colors.
 
-* **Soft Green — `#EAF0CE`:** Used as a complementary accent and light surface color for highlighted sections, informational cards, positive states, and special content. Its warm, muted character balances the purple palette without introducing a visually aggressive accent.
+* **Secondary Blue — `#8B94D0`:** Used for secondary interface elements, supporting text, borders, icons, inactive states, and other lower-emphasis components. This softer blue helps establish visual hierarchy without competing with primary actions.
 
-The application should maintain a restrained use of these colors rather than introducing additional brand colors. Different shades may be produced through opacity or standard UI-state treatments when necessary, but the four colors above constitute the core visual identity.
+* **Light Blue — `#C6C9E2`:** Used primarily for light surfaces, backgrounds, cards, subtle highlights, and decorative elements. Its pale tone provides visual separation while keeping the interface clean and lightweight.
+
+The application should maintain these five colors as its core visual identity. Additional colors should be avoided unless they are required for functional states such as errors, warnings, or success indicators. Opacity and tonal variations of the established palette may be used when additional visual hierarchy is required.
 
 ### 2.2 Typography & Fonts
 
-The typography system uses three dedicated typefaces, each with a clearly defined role:
+The typography system uses three dedicated typefaces, each assigned a specific role within the interface:
 
-* **Title Font — Outfit:**
+* **Heading Font — Fraunces:**
 
-  * *Usage:* Screen titles, major headings, prominent metrics, and other high-level display text.
-  * *Rationale:* Outfit's geometric and contemporary appearance gives the interface a distinctive visual identity while remaining clean and highly legible.
+  * *Usage:* Screen titles, major headings, section headers, prominent metrics, and other high-emphasis display text.
+  * *Rationale:* Fraunces is a distinctive serif typeface that gives the interface a refined and expressive character. Its strong contrast and organic forms create a visual identity that feels sophisticated while remaining approachable.
 
-* **Label Font — Nunito:**
+* **Body Font — Outfit:**
 
-  * *Usage:* Form labels, buttons, navigation labels, category labels, badges, and other short interface elements.
-  * *Rationale:* Nunito's rounded forms complement the soft purple palette and contribute to the approachable and friendly character of the application.
+  * *Usage:* Paragraphs, item descriptions, form fields, buttons, navigation elements, labels, prices, and other general interface content.
+  * *Rationale:* Outfit provides a clean, contemporary sans-serif appearance with excellent readability across digital interfaces. Its geometric construction complements the structured blue color palette while keeping the interface modern and accessible.
 
-* **Body Font — Inter:**
+* **Monospace Font — JetBrains Mono:**
 
-  * *Usage:* Item descriptions, paragraphs, search text, supporting information, prices, and other longer-form content.
-  * *Rationale:* Inter provides excellent readability at small sizes and is optimized for dense digital interfaces, making it suitable for the application's functional and informational content.
+  * *Usage:* Source code, code snippets, technical identifiers, terminal commands, and other content that benefits from a fixed-width typeface.
+  * *Rationale:* JetBrains Mono is specifically designed for programming and technical content. Its distinct character shapes and consistent spacing improve readability when displaying code and other monospaced information.
 
-The typography hierarchy should therefore follow **Outfit for titles, Nunito for UI labels, and Inter for body content**, maintaining consistent font usage throughout the application.
+The typography hierarchy should therefore follow **Fraunces for headings, Outfit for body and interface text, and JetBrains Mono for monospace code**, maintaining consistent font usage throughout the application.
 
 
 ### 2.3 Icons and Imagery
