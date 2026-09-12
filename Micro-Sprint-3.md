@@ -320,11 +320,9 @@ University students frequently accumulate academic materials like textbooks, cal
 
 ### **We present to you:**
 
-#### **Student Raccoon 🦝**: *One student's junk is another student's survival 😈*
+#### **CampusSwap**: *Buy. Sell. Swap. All on campus*
 
-(The metaphor: Students are raccoons because they're constantly scavenging for cheap shit)
-
-This app addresses this problem as a peer-to-peer marketplace built exclusively for university students, enabling them to buy, sell, and exchange academic materials within their own university community. Rather than relying on informal social channels, Student Raccoon centralizes listings in a single, organized space designed specifically around academic life.
+This app addresses this problem as a peer-to-peer marketplace built exclusively for university students, enabling them to buy, sell, and exchange academic materials within their own university community. Rather than relying on informal social channels, CampusSwap centralizes listings in a single, organized space designed specifically around academic life.
 
 The solution addresses the problem along three general fronts:
 
