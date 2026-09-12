@@ -8,10 +8,10 @@ University students frequently retain high-cost academic gear (calculators, lab 
 * **Trust & Safety Vacuum:** Open platforms leave buyers vulnerable to counterfeit accounts, unverified item conditions, and unsafe off-campus transaction logistics.
 * **Frictional Pricing & Matching:** Students struggle to assess fair second-hand valuation and spend excessive time coordinating meetups.
 
-### 1.2 The Student Raccoon Value Proposition
+### 1.2 The Campus Swap Value Proposition
 **"One student's junk is another student's survival."**
 
-Student Raccoon is a hyper-localized, closed-loop academic marketplace designed strictly for verified university peers. It differentiates itself from generic alternatives through three foundational pillars:
+Campus Swap is a hyper-localized, closed-loop academic marketplace designed strictly for verified university peers. It differentiates itself from generic alternatives through three foundational pillars:
 1. **Academic-Specific Taxonomy:** Items are mapped directly to university faculties, study programs, and course syllabi, eliminating irrelevant noise.
 2. **Community-Grounded Trust:** Verification through institutional email ensures accountability, reinforced by peer ratings and explicit condition badges (*Like New*, *Good*, *Fair*).
 3. **Smart Friction Reduction:** Automated wishlist matching, AI-assisted valuation suggestions, and designated safe on-campus meeting locations minimize communication friction.
@@ -64,7 +64,6 @@ The typography hierarchy should therefore follow **Fraunces for headings, Outfit
 * **Iconography:** Clean, modern line icons with rounded strokes (Material Design Icons / Feather Icons) representing essential navigation: *Home*, *Search*, *+ Sell*, *Cart*, and *Profile/Seller*. Specialized status badges (star ratings, condition tags, verified checks) feature consistent 2px stroke weighting.
 * **Imagery Standard:** 
   * *Product Photography:* Displayed in fixed aspect-ratio rounded containers (12px border radius) to maintain uniform grid alignment.
-  * *Brand Mascot:* Minimalist raccoon icon with a badge container serving as the platform identifier on splash and onboarding screens.
 
 ### 2.4 UI Prototype
 
