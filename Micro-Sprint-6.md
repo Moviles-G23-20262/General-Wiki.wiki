@@ -99,7 +99,7 @@ The proposed wireframes standardize authentication, profile information, and pro
 * **Feedback:** Empty, loading, and error states provide clear guidance. Validation messages appear beside the relevant fields, and demonstration access remains separate from the intended login experience.
 * **Supporting Navigation:** Registration and password-recovery links should connect to their corresponding flows when available. Successful simulated authentication leads to *Home*.
 
-<img width="500" height="700" alt="campus swap primero" src="https://github.com/user-attachments/assets/53c1b5f1-2c05-4b8f-a037-119f6fcdb99e" />
+<img width="500" height="800" alt="campus swap primero" src="https://github.com/user-attachments/assets/53c1b5f1-2c05-4b8f-a037-119f6fcdb99e" />
 
 
 **Profile and Seller Interface**
@@ -109,7 +109,7 @@ The proposed wireframes standardize authentication, profile information, and pro
 * **Listing Overview:** A *My listings* section provides access to the user's published items. Cards reuse the image containers, prices, and condition badges defined for product publication.
 * **Visual Consistency:** The profile reuses the typography and components of the authentication and publishing screens. A single label should be agreed for the existing *Profile/Seller* navigation destination.
 
-<img width="500" height="700" alt="profile campus swap" src="https://github.com/user-attachments/assets/6d8943e2-f2ba-4a25-ae20-fd0edc593512" />
+<img width="500" height="800" alt="profile campus swap" src="https://github.com/user-attachments/assets/6d8943e2-f2ba-4a25-ae20-fd0edc593512" />
 
 
 **Sell Product Publishing Flow**
@@ -121,7 +121,7 @@ The proposed flow organizes publication into product information, academic class
 3. **Listing Review:** A preview displays photos, title, price, description, category, course, condition, and seller information. An *Edit* action allows corrections while preserving previously entered information.
 4. **Publication Feedback:** The *Publish listing* action displays a loading state followed by confirmation or a recoverable error. Successful simulated publication offers *View listing* and *Back to Home* actions.
 
-<img width="500" height="700" alt="sell and buy flow" src="https://github.com/user-attachments/assets/4e48f55d-45a9-439c-9be9-74491d9a5ae0" />
+<img width="500" height="800" alt="sell and buy flow" src="https://github.com/user-attachments/assets/4e48f55d-45a9-439c-9be9-74491d9a5ae0" />
 
 
 **Flow Consistency and Navigation**
@@ -134,8 +134,8 @@ The proposed flow organizes publication into product information, academic class
 
 ### 2.5 Navigational Patterns
 The mobile app leverages established, ergonomic Android/iOS interaction patterns:
-* **Persistent Bottom Navigation Bar: The app uses five primary destinations: Home, Search, Cart, + Sell, and Profile. The central + Sell action uses a prominent FAB-style button to give greater affordance to the main item-publication action.
-* **Direct Category Filtering (Horizontal Chips): A horizontally scrollable chip container allows users to quickly switch between product categories such as All, Books, Calculators, and Lab Supplies, while additional academic filters can be applied for faculty, degree, or condition.
-* **Hierarchical Stack Navigation: Selecting a product from a listing opens a detailed product screen containing relevant information such as photos, price, condition, and seller information. A top-left back button (←) allows users to return to the previous screen.
-* **Modal Bottom Sheets for Fast Actions: Search refinement, filtering, sorting, and other temporary actions are presented through bottom sheets, allowing users to modify their search without losing their current browsing context.
+* **Persistent Bottom Navigation Bar: ** The app uses five primary destinations: Home, Search, Cart, + Sell, and Profile. The central + Sell action uses a prominent FAB-style button to give greater affordance to the main item-publication action.
+* **Direct Category Filtering (Horizontal Chips): ** A horizontally scrollable chip container allows users to quickly switch between product categories such as All, Books, Calculators, and Lab Supplies, while additional academic filters can be applied for faculty, degree, or condition.
+* **Hierarchical Stack Navigation: ** Selecting a product from a listing opens a detailed product screen containing relevant information such as photos, price, condition, and seller information. A top-left back button (←) allows users to return to the previous screen.
+* **Modal Bottom Sheets for Fast Actions: ** Search refinement, filtering, sorting, and other temporary actions are presented through bottom sheets, allowing users to modify their search without losing their current browsing context.
 
