@@ -3,18 +3,39 @@
 ## 1. Value Proposition
 
 ### 1.1 Core Problem & Market Gap
-University students frequently retain high-cost academic gear (calculators, lab coats, technical textbooks) that falls out of use after a single semester. Conversely, incoming students face prohibitive retail prices. Existing channels—primarily informal WhatsApp groups, general Facebook groups, and generic e-commerce platforms—present major frictions:
-* **High Information Decay:** Postings in chat groups are volatile, get buried immediately, and offer no structured filtering by faculty, major, or course code.
-* **Trust & Safety Vacuum:** Open platforms leave buyers vulnerable to counterfeit accounts, unverified item conditions, and unsafe off-campus transaction logistics.
-* **Frictional Pricing & Matching:** Students struggle to assess fair second-hand valuation and spend excessive time coordinating meetups.
 
-### 1.2 The Campus Swap Value Proposition
-**"One student's junk is another student's survival."**
+University students routinely acquire high-cost, course-specific materials — calculators, lab equipment, technical textbooks — that become dead weight the moment a semester ends, while incoming students face the same items at full retail price with no reliable way to source them second-hand. The channels students currently improvise around this — WhatsApp groups, general Facebook groups and marketplace pages, and generic e-commerce sites like MercadoLibre — were never built for this problem, and it shows in three specific, recurring frictions:
 
-Campus Swap is a hyper-localized, closed-loop academic marketplace designed strictly for verified university peers. It differentiates itself from generic alternatives through three foundational pillars:
-1. **Academic-Specific Taxonomy:** Items are mapped directly to university faculties, study programs, and course syllabi, eliminating irrelevant noise.
-2. **Community-Grounded Trust:** Verification through institutional email ensures accountability, reinforced by peer ratings and explicit condition badges (*Like New*, *Good*, *Fair*).
-3. **Smart Friction Reduction:** Automated wishlist matching, AI-assisted valuation suggestions, and designated safe on-campus meeting locations minimize communication friction.
+* **Information decay.** A listing in a WhatsApp group has a shelf life of minutes before it's buried under unrelated chatter; there is no persistent index, and nothing lets a buyer filter by faculty, program, or exact course code.
+* **A trust vacuum.** These channels are open to anyone, not just verified students, so buyers have no way to confirm a seller is real, no structured proof of an item's condition, and no shared reputation signal to fall back on.
+* **Frictional pricing and coordination.** Sellers guess at fair prices with no comparable data, and both sides burn time negotiating logistics and a safe place to meet — with no institutional layer making any of it easier.
+
+### 1.2 The CampusSwap Value Proposition
+
+
+CampusSwap is a hyper-localized, closed-loop marketplace built exclusively for verified university students — not a general marketplace with a student filter bolted on, but a product designed around how academic materials actually move through a campus.
+
+**For** university students who need affordable, course-specific academic materials and want a responsible way to offload the ones they no longer use, **CampusSwap is** a peer-to-peer marketplace restricted to verified students that makes buying and selling academic materials organized, trustworthy, and course-specific. **Unlike** WhatsApp groups, Facebook Marketplace, or general e-commerce platforms like MercadoLibre — which are disorganized, open to non-students, and offer no way to verify condition, edition, or seller legitimacy — **CampusSwap** turns that same exchange into a structured, verified, academic-first experience.
+
+That difference holds up feature by feature, not just in positioning:
+
+| Friction today | WhatsApp / Facebook groups | General e-commerce (MercadoLibre) | CampusSwap |
+|---|---|---|---|
+| Finding the right item | Buried in chat history, no filters | Filterable, but not by faculty/course | Filtered by faculty, program, and exact course code |
+| Verifying who you're dealing with | Anyone can join and post | Open to the public | Institutional-email verification only |
+| Proof of condition | A vague description at best | Seller-written, unverified | Required real photos + explicit condition tag |
+| Reputation | None | Generic buyer/seller reviews | Peer ratings scoped to a community you actually belong to |
+| Contact & safety | Personal phone number shared openly | Off-platform contact, no safety layer | In-app messaging, no number shared, pre-mapped safe on-campus meeting points |
+| Pricing an item | Pure guesswork | Broad market comps, not academic-specific | AI-suggested price range trained on comparable academic listings |
+| Discovery of new matches | Manual re-checking of chats | Generic keyword alerts | Wishlist-based smart matching tied to your program and courses |
+
+The three pillars that make this possible:
+
+1. **Academic-specific taxonomy** — items map directly to faculties, programs, and course syllabi, so search means "what my course needs," not "everything anyone posted this week."
+2. **Community-grounded trust** — institutional email verification, peer ratings, and explicit condition badges (*Like New*, *Good*, *Fair*) replace the guesswork of dealing with strangers.
+3. **Smart friction reduction** — wishlist-based smart matching, AI-assisted price suggestions, and designated safe on-campus meeting points remove the manual coordination cost that kills deals on informal channels.
+
+No single one of these is unique in isolation — marketplaces have filters, e-commerce sites have reviews. What's differentiated is that all three are scoped to one closed, verified academic community solving one specific problem, which is exactly the trade-off a general-purpose platform can't make without losing its broader reach.
 
 ---
 
