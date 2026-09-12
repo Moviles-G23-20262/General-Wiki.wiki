@@ -133,9 +133,54 @@ The proposed flow organizes publication into product information, academic class
 * **Prototype Scope:** Authentication, image upload, and publication may be simulated for this design deliverable. Evidence should clearly distinguish completed frames from planned interactions.
 
 ### 2.5 Navigational Patterns
-The mobile app leverages established, ergonomic Android/iOS interaction patterns:
-* **Persistent Bottom Navigation Bar:** The app uses five primary destinations: Home, Search, Cart, + Sell, and Profile. The central + Sell action uses a prominent FAB-style button to give greater affordance to the main item-publication action.
-* **Direct Category Filtering (Horizontal Chips):** A horizontally scrollable chip container allows users to quickly switch between product categories such as All, Books, Calculators, and Lab Supplies, while additional academic filters can be applied for faculty, degree, or condition.
-* **Hierarchical Stack Navigation:** Selecting a product from a listing opens a detailed product screen containing relevant information such as photos, price, condition, and seller information. A top-left back button (←) allows users to return to the previous screen.
-* **Modal Bottom Sheets for Fast Actions:** Search refinement, filtering, sorting, and other temporary actions are presented through bottom sheets, allowing users to modify their search without losing their current browsing context.
+The mobile app leverages established, ergonomic Android/iOS interaction patterns, so navigation feels native on both platforms and requires no learning curve. The navigation system is organized in four layers:
 
+| Layer | Purpose | Pattern used |
+|---|---|---|
+| **Primary** | Move between top-level areas | Persistent bottom navigation bar (5 destinations) |
+| **Secondary** | Go deeper inside an area | Hierarchical push to detail screens |
+| **Lateral** | Narrow the current content | Category chips and an expandable filter panel |
+| **Transient** | Focused tasks that take over the screen | Full-screen modal flow |
+
+**Persistent bottom navigation bar**
+
+* **Destinations (5):** *Home*, *Search*, *+ Sell*, *Cart*, *Seller*. The count respects the recommendation of three to five top-level destinations.
+* **Central FAB-style action:** *+ Sell* is a raised, filled button at the centre of the bar, in the most reachable point of the thumb zone.
+* **Persistence:** the bar remains visible on detail screens, keeping every primary area one tap away.
+* **Theme awareness:** the bar adapts to the light and dark themes exposed by the header theme toggle, preserving contrast in both.
+
+**Publishing flow**
+
+The *+ Sell* action opens the listing flow as a full-screen modal, hiding the bottom navigation bar for its duration to signal a focused task. The flow follows *Product Info & Photos → Course & Condition → Review → Confirmation*, with a step indicator, consistent *Continue* and *Back* placement, and data preserved when moving between steps.
+
+**Home header**
+
+* A fixed header holds the brand mark, a search field, and three utility actions: theme toggle, notifications, and wishlist. *Notifications* and *Wishlist* are defined as header-level destinations rather than bottom-bar destinations, to keep the primary bar at five items.
+
+**Direct category filtering (horizontal chips)**
+
+* A horizontally scrollable chip container (*All*, *Calculators*, *Textbooks*, *Lab Supplies*, *Supplies*, *Notes*, *Electronics*) changes category without a screen transition: the content updates in place.
+* Single-select: exactly one category chip is active at a time, with *All* as the default.
+* Section-level "See all" links move the user from a curated Home carousel into the full results view.
+
+**Hierarchical stack navigation**
+
+Browsing pushes from a listing to **Product Detail**, which presents an image carousel with position dots, category / course / condition badges, price and rating, seller summary, description, *Add to Cart* and *Buy Now*, and related materials.
+
+* A floating back control (←) sits over the image at the top left, paired with a wishlist control at the top right.
+* The bottom navigation bar stays visible, so the user can leave the branch for any primary destination at any time.
+
+**Back navigation**
+
+* Each primary destination keeps its own back stack and scroll position, so a product opened from *Search* returns to the search results rather than to *Home*.
+* Tapping the already-active destination pops its stack to the root screen and scrolls the content to the top.
+* On Android the system back gesture pops the current stack; on a root destination it returns to *Home*, and on *Home* it triggers the standard confirm-to-exit behaviour. On iOS the edge-swipe-back gesture is supported on every pushed screen.
+* Any screen holding uncommitted input intercepts back and asks for confirmation before discarding it.
+
+**Search and filters**
+
+The Search destination shows a result count and a results grid. The filter control expands an inline panel beneath the search field so the results stay visible while the query is refined and no context is lost. The panel exposes *Category*, *Condition* (All, New, Like New, Good, Fair), a *Max Price* slider, and *Sort by* (Relevance, Price low, Price high, Rating).
+
+**Navigation states**
+
+The Cart defines an empty state that carries a navigational action ("Cart is empty" → *Browse Items*), so a dead end always offers a way forward. Every list surface should apply the same treatment, with skeleton loading and inline retry on error.
