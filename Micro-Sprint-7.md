@@ -1,0 +1,203 @@
+# Micro Sprint 7: Extended Value Proposition, UI/UX Design System & Native Mockups
+
+## 1. Value Proposition of the Solution
+
+To refine our value proposition, we reviewed several existing marketplaces and peer-to-peer exchange channels that address parts of the problem space, but fail to resolve the unique academic, logistical, and safety needs identified in our student research.
+
+### Relevant Existing Solutions
+
+* **MercadoLibre:**
+  Focuses on broad e-commerce cataloging, national shipping logistics, digital payment escrow, and broad third-party buyer/seller reviews.
+* **Facebook Marketplace:**
+  Focuses on hyper-local community listings, free-form photo uploads, direct Messenger chat integration, and informal peer agreements.
+* **WhatsApp / Telegram Student Groups:**
+  Focus on instant, real-time message broadcasting within peer networks, informal photo sharing, and zero-cost entry.
+* **Chegg / AbeBooks:**
+  Focus on dedicated textbook rentals, retail buyback programs, ISBN lookups, and global standard inventory.
+* **Wallapop / OfferUp:**
+  Focus on neighborhood-level second-hand trading, proximity-based item discovery, in-app messaging, and direct cash or digital handover.
+
+### What Makes Our Solution Different
+
+Most existing channels solve only one or two dimensions of the problem. General platforms like MercadoLibre or Facebook Marketplace offer wide catalogs but lack student verification, causing severe trust issues, safety concerns during off-campus handovers, and completely irrelevant search results. Specialized platforms like Chegg focus almost exclusively on US retail textbooks and neglect everyday campus gear like lab coats, drawing kits, calculators, and uniform supplies. Meanwhile, informal WhatsApp groups have an information shelf-life of minutes before listings get permanently buried.
+
+Our proposed solution, **CampusSwap (Student Raccoon)**, combines these capabilities into a single mobile experience specifically engineered for verified university communities:
+
+* **Closed-Loop Institutional Trust:** Access is strictly bounded by university single sign-on (SSO) and verified institutional email, eliminating anonymous bad actors and external scammers.
+* **Academic-Specific Taxonomy:** Listings are indexed directly by faculty, study program, and exact university course codes, transforming search from broad keyword guessing into exact syllabus alignment.
+* **Built-In Condition Verification:** Sellers are prompted with structured condition badges (*Like New*, *Good*, *Fair*) and photo checklists, preventing mismatches between online photos and physical items.
+* **Campus-Centric Transaction Safety:** Logistics are coordinated through designated on-campus meeting zones, eliminating the risk of meeting strangers in isolated or unfamiliar areas.
+* **Smart Valuation & Discovery:** Machine learning models assist students in calculating realistic second-hand prices while automated wishlist matching alerts buyers the second an item from their course becomes available.
+
+### Refined Value Proposition
+
+Our value proposition is to provide university students with a verified, closed-loop academic marketplace that transforms chaotic peer-to-peer exchanges into a secure, course-structured, and zero-friction experience. Unlike generic e-commerce sites or disposable chat groups, CampusSwap unifies institutional identity verification, academic syllabus categorization, automated price guidance, and safe in-campus handover coordination into a single student-centered mobile platform.
+
+This makes the solution especially valuable because it directly tackles the root causes of transaction abandonment: fear of fraud, wasted time scrolling through irrelevant listings, awkward price haggling, and personal safety risks. By combining smart algorithmic matching with context-aware meeting logistics, CampusSwap keeps valuable academic tools circulating affordably within the university ecosystem.
+
+---
+
+## 2. Important Aspects of the UI/UX Design
+
+### 2.1 Colour Palette and Rationale
+
+The visual identity uses a focused palette built around deep navy, multiple shades of blue, and soft blue-lavender tones. This combination creates a modern, polished, and approachable aesthetic while providing a clear visual hierarchy across the application's interface.
+
+* **Deep Navy — `#0E122F`:** Used as the darkest foundational color for high-emphasis elements, primary text, headings, navigation components, and other areas requiring strong contrast. Its deep tone provides a sense of stability and gives the interface a strong visual foundation.
+* **Primary Blue — `#202A6A`:** Used for primary interface elements such as buttons, important actions, active navigation states, and prominent UI components. It provides strong contrast while maintaining the application's blue visual identity.
+* **Accent Blue — `#3B4DC4`:** Used as the primary accent color for interactive elements, links, highlights, selected states, and other components that need to attract the user's attention. Its brighter tone establishes a clear distinction from the darker primary colors.
+* **Secondary Blue — `#8B94D0`:** Used for secondary interface elements, supporting text, borders, icons, inactive states, and other lower-emphasis components. This softer blue helps establish visual hierarchy without competing with primary actions.
+* **Light Blue — `#C6C9E2`:** Used primarily for light surfaces, backgrounds, cards, subtle highlights, and decorative elements. Its pale tone provides visual separation while keeping the interface clean and lightweight.
+
+The application maintains these five colors as its core visual identity. Additional colors are avoided unless required for functional states such as errors, warnings, or success indicators:
+* **Semantic Status Indicators:**
+  * *Like New (`#2E7D32`):* Verified premium condition.
+  * *Good (`#E65100`):* Functional with light wear.
+  * *Fair (`#C62828`):* Noticeable wear, fully operational.
+
+### 2.2 Fonts
+
+The typography system uses three dedicated typefaces, each assigned a specific role within the interface:
+
+* **Heading Font — Fraunces:**
+  * *Usage:* Screen titles, major headings, section headers, prominent metrics, and other high-emphasis display text.
+  * *Rationale:* Fraunces is a distinctive serif typeface that gives the interface a refined and expressive character. Its strong contrast and organic forms create a visual identity that feels sophisticated while remaining approachable.
+* **Body Font — Outfit:**
+  * *Usage:* Paragraphs, item descriptions, form fields, buttons, navigation elements, labels, prices, and other general interface content.
+  * *Rationale:* Outfit provides a clean, contemporary sans-serif appearance with excellent readability across digital interfaces. Its geometric construction complements the structured blue color palette while keeping the interface modern and accessible.
+* **Monospace Font — JetBrains Mono:**
+  * *Usage:* Course codes (e.g., `ISIS-3510`, `MATE-1203`), pricing numbers, technical identifiers, and transaction tokens.
+  * *Rationale:* JetBrains Mono is specifically designed for technical content. Its distinct character shapes and consistent spacing improve readability when displaying codes and structured data.
+
+### 2.3 Icons and Images
+
+For interface components and iconography, the design incorporates standard mobile conventions based on Material Design resources in Figma:
+
+* Buttons and structural UI components follow the Material 3 Design Kit.
+* System icons are adapted from the Material Design Icons library with a consistent 2px stroke weight and rounded stroke terminals.
+* Standardizing on Material-based assets guarantees immediate learnability, as university students already recognize these interaction cues from mobile ecosystems.
+* **Product Photography Standard:** All item listings enforce a strict 1:1 square aspect ratio with smooth 12px rounded corners, creating an orderly catalog grid regardless of camera differences.
+* **The Student Raccoon Mascot:** The application features an original raccoon mascot icon serving as the platform identifier. The mascot represents resourcefulness, circular reuse, and community solidarity, embodying the philosophy that "one student's junk is another student's survival."
+
+### 2.4 UI Prototype
+
+The high-fidelity UI prototype of the application was developed in Figma and is accessible through the following link:
+
+[CampusSwap High-Fidelity UI Prototype – Figma](https://lilac-jazz-20250877.figma.site/)
+
+The prototype reflects the mobile-first nature of the solution and includes the main interaction flows required by the proposed value proposition. Through the prototype, users can explore authentication, profile setup, smart course matching, search filters, AI-assisted listing publication, in-app messaging, and dynamic safe meeting point selection. Every screen enforces touch targets of at least 48x48 dp, high-contrast labels compliant with WCAG AA standards, and consistent visual feedback across all states.
+
+### 2.5 Navigational Patterns
+
+The navigational structure follows a mobile-first pattern that privileges simplicity, direct access, and low cognitive load across four layers:
+
+| Layer | Purpose | Pattern Used |
+|---|---|---|
+| **Primary** | Move between top-level areas | Persistent bottom navigation bar (5 destinations) |
+| **Secondary** | Go deeper inside an area | Hierarchical stack push to detail screens |
+| **Lateral** | Narrow the current content | Category chips and an expandable filter panel |
+| **Transient** | Focused tasks that take over the screen | Full-screen modal flow |
+
+* **Persistent Bottom Navigation Bar:** Anchors the five primary destinations: *Home*, *Search*, elevated central *+ Sell* FAB, *Cart*, and *Seller/Profile*.
+* **Direct Horizontal Category Chips:** Single-select filter chips (*All*, *Calculators*, *Textbooks*, *Lab Supplies*) update content dynamically on the active view without triggering jarring page reloads.
+* **Hierarchical Stack Drill-Downs:** Selecting an item pushes to a full-screen detailed product view while preserving the parent scroll position and back stack.
+* **Contextual Bottom Sheets (Modals):** Advanced filtering, sorting options, and meeting point confirmations open as draggable bottom sheets, allowing users to modify parameters while keeping the underlying product list visible.
+
+---
+
+## 3. Value of CAS and Smart Features
+
+### How do the smart features help me to generate value?
+
+Our smart features transform second-hand trading from a chaotic manual chore into an automated, zero-friction experience. The primary value generated is the drastic reduction of cognitive load and search fatigue:
+
+* **Automated Syllabus & Wishlist Matching:**
+  Instead of forcing students to repeatedly search for mandatory textbooks or calculators, background algorithms continuously correlate published listings with the user's registered courses and wishlist items. For the student, the value is immediate awareness: they receive an instant notification the second a needed item is posted at an affordable price, preventing items from being snapped up before they even see them.
+* **AI Visual Price Estimation:**
+  When a seller uploads a photo of an item, computer vision evaluates the item category and visible wear to suggest a realistic, competitive price range based on historical sales across that specific faculty. This removes the hesitation of "How much should I ask for this?" and prevents overpriced listings, speeding up item turnover and ensuring buyers get a fair student deal.
+
+### How do the CAS features help me to generate value?
+
+Our Context-Aware System (CAS), **"The Campus Guardian,"** generates value by closing the logistical gap between agreeing to a deal online and completing it safely in the physical world. While traditional platforms leave users to figure out logistics on their own, our CAS actively protects both parties in real time.
+
+* **The Campus Guardian (Spatial & Temporal Context Awareness):**
+  The core value is context-driven safety and zero-friction coordination. By combining campus micro-location awareness with academic class schedules, the system intervenes when a transaction is agreed upon in the chat.
+  Instead of forcing students to reveal personal schedules or suggest random spots, the app identifies shared campus breaks (e.g., a mutual free hour between lectures) and proposes an equidistant, officially monitored on-campus exchange point (such as the Central Library lobby or the Student Center plaza). This eliminates the vulnerability of meeting strangers off-campus, protects student privacy by avoiding personal phone number exchanges, and turns a stressful logistical coordination into a safe 2-minute campus encounter.
+
+---
+
+## 4. Applications of UX/UI Aspects into the App
+
+The following 12 native mockups illustrate the concrete implementation of our design system, smart capabilities, and contextual features across the user journey:
+
+#### View 01: Institutional Authentication & Login
+* **Purpose & Value:** Enforces the closed-loop safety boundary by restricting access to active university community members.
+* **Key Components:** CampusSwap mascot emblem, institutional single sign-on (SSO) and email/password inputs, validation feedback container, and direct demo credential toggle.
+* **Prototype Mockup Asset:**
+  *(Insert mockup image: `View01_Login.png`)*
+
+#### View 02: Student Academic Onboarding Profile
+* **Purpose & Value:** Captures contextual parameters (faculty, enrolled degree, and current academic semester) to power automated recommendations.
+* **Key Components:** Searchable faculty drop-down, semester level chips (Semesters 1–10), and major specialization picker.
+* **Prototype Mockup Asset:**
+  *(Insert mockup image: `View02_Onboarding.png`)*
+
+#### View 03: Home & Academic Discovery Feed
+* **Purpose & Value:** Serves as the primary operational hub, highlighting timely semester opportunities and dynamic announcements.
+* **Key Components:** Search header with utility triggers (notifications/wishlist), "Weekly Deal" hero banner, horizontal single-select category chips (*All*, *Calculators*, *Textbooks*, *Lab Supplies*), and a curated "Hot Deals" carousel.
+* **Prototype Mockup Asset:**
+  *(Insert mockup image: `View03_Home.png`)*
+
+#### View 04: Course-Specific Recommendations (Smart Feed)
+* **Purpose & Value:** Leverages the user's enrolled semester data to surface exact textbook editions and equipment required for active classes.
+* **Key Components:** Course code pill headers (e.g., `MATE-1203 Differential Calculus`), smart matching confidence badges, and price variance tags relative to the campus bookstore.
+* **Prototype Mockup Asset:**
+  *(Insert mockup image: `View04_CourseMatches.png`)*
+
+#### View 05: Catalog Search Results Grid
+* **Purpose & Value:** High-efficiency exploration view supporting quick visual scanning and product comparisons.
+* **Key Components:** Two-column card grid, normalized 1:1 item photos, explicit condition badges (*Like New*, *Good*), aggregate seller rating indicators, and active result counts.
+* **Prototype Mockup Asset:**
+  *(Insert mockup image: `View05_SearchGrid.png`)*
+
+#### View 06: Advanced Filter & Sort Bottom Sheet
+* **Purpose & Value:** Allows multi-variable filtering without abandoning the active search canvas.
+* **Key Components:** Draggable modal surface, condition toggle chips, maximum price threshold slider, faculty taxonomy selector, and sort criteria (*Relevance*, *Price: Low to High*, *Seller Rating*).
+* **Prototype Mockup Asset:**
+  *(Insert mockup image: `View06_FilterSheet.png`)*
+
+#### View 07: Detailed Product View
+* **Purpose & Value:** Resolves buyer hesitation by presenting comprehensive item proof, academic applicability, and seller reputation in one place.
+* **Key Components:** Multi-photo preview carousel with pagination dots, course syllabus tag, verified seller credibility card, item description, and dual persistent action buttons (*Add to Cart* and *Chat with Seller*).
+* **Prototype Mockup Asset:**
+  *(Insert mockup image: `View07_ProductDetail.png`)*
+
+#### View 08: Item Publishing with AI Price Suggestion (Smart Feature)
+* **Purpose & Value:** Guides sellers through an effortless publication flow while using computer vision to recommend fair valuations[cite: 8].
+* **Key Components:** Multi-angle photo upload zone, automatic condition detection badge, AI suggested price recommendation card with historical reference range, and category/course pickers.
+* **Prototype Mockup Asset:**
+  *(Insert mockup image: `View08_AIPublish.png`)*
+
+#### View 09: Buyer-Seller In-App Chat
+* **Purpose & Value:** Protects student privacy by eliminating the need to share personal phone numbers or off-platform social links.
+* **Key Components:** Pinned transaction header showing the item photo and price, real-time message bubbles, secure media sharing button, and a dedicated *Propose Meeting Point* action trigger.
+* **Prototype Mockup Asset:**
+  *(Insert mockup image: `View09_Chat.png`)*
+
+#### View 10: Dynamic Safe Meeting Point Selection (CAS Feature)
+* **Purpose & Value:** Uses campus micro-location and schedules to eliminate logistic friction and guarantee physical safety[cite: 8].
+* **Key Components:** Interactive campus map view highlighting official safe exchange zones (library lobby, student center), distance indicators relative to both parties, and an "Accept Proposal" system card.
+* **Prototype Mockup Asset:**
+  *(Insert mockup image: `View10_CASMeetingPoint.png`)*
+
+#### View 11: Wishlist & Smart Match Notification Center
+* **Purpose & Value:** Keeps demand active by alerting students the moment rare or heavily discounted academic items enter the catalog.
+* **Key Components:** Active search subscription cards, trigger thresholds (e.g., "Alert me if Casio FX-991EX drops below $20"), and one-tap reservation CTAs.
+* **Prototype Mockup Asset:**
+  *(Insert mockup image: `View11_WishlistAlerts.png`)*
+
+#### View 12: Transaction Completion & Peer Rating View
+* **Purpose & Value:** Closes the exchange loop, ensuring mutual accountability and gathering data to strengthen community trust scores.
+* **Key Components:** Physical item condition verification checklist, 5-star rating matrix, structured feedback tag chips (*Punctual*, *Item as Described*, *Friendly*), and optional written review input.
+* **Prototype Mockup Asset:**
+  *(Insert mockup image: `View12_RatingFeedback.png`)*
