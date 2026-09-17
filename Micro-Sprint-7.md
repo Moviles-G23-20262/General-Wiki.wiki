@@ -35,6 +35,25 @@ Our value proposition is to provide university students with a verified, closed-
 
 This makes the solution especially valuable because it directly tackles the root causes of transaction abandonment: fear of fraud, wasted time scrolling through irrelevant listings, awkward price haggling, and personal safety risks. By combining smart algorithmic matching with context-aware meeting logistics, CampusSwap keeps valuable academic tools circulating affordably within the university ecosystem.
 
+
+### How do our Smart Features generate value?
+Smart features add value by removing cognitive and manual effort from the user experience, so they do not just digitize and make and action easier, they make decisions for the user that would, otherwise, require effort, research and comparison.
+* **Smart Valuation - AI Price Estimation:** For sellers pricing a used item is a guessing and researching game, it is hard because products with high prices never sells, the ones with low prices make them lose money. By analyzing a photo and comparing it against similar listings, the app removes the uncertainty of "Fow how much is this actually worth?", and directly address sellers frustration of failing to sell an item. 
+* **Smart Matching - Wishlist and Course-Based Notifications:** For buyers, the value is not just finding in a list, instead of manyally checking other places or whatsapp groups, the system proactively notifies her the moment a needed textbook for her course appears. This converts a reactive and anxiety driven search into a trust driven one, where the buyer can just wait until someone else is selling the item they are looking.
+* **Automatic Academic Categorization:** By tagging listings with filters or individual information, such as faculty, degree, or course, the app automatically guarantees a reliable view, voiding unfiltered listings from unrelated majors and courses.
+
+In fact, Smart features generate value by removing effort from the student to the app, so they have less searching and less price anxiety.
+
+
+### How do the CAS features generate value?
+Context aware services features generate value by making the app respond to the physical and situacional reality of each student, in this case, of campus life.
+* **Dynamic Location-Aware Metting Points:** Coordinating a handover between the 10 minute class breaks without exposing user's personal phone number is frustrating, so CampusSwap by using buyer's and seller0s real time locations, the app suggests a meeting point both can realistically reach in time, turning an awkward logistics negotiation into a one-tap confirmation.
+* **Offline Aware Draft Saving:** Because much of places in campus have poor connectivity, listings and messages risk being lost are high. By detecting connectivity state and caching drafts locally until a stable connection returns, the app protects the seller's effort, avoiding the possibility to lose the listing of items.
+* **Environmental Adaptation:** Since exchanges ofthen happen outdoors in high-glare conditions, the app can detect ambient light and adjust contrast/brightness for QR codes or confirmation screens, so a rushed, sunlit exchange between classes does not fail due to an unreadable screen.
+* **Battery or Resource Awareness:** Since students use their phones all day without regular charging access, CAS features that minimize background location polling or reduce sensor use when battery is low ensure the app does not itself become a source of friction, because users need the to accept the confirmation of the exchange and a dead phone during the meetup is a big risk for both of the users. 
+
+In this case, CAS features generate value by making the app context intelligent therefore, CampusSwap adapts to where the students is, how much time they have, how good their connection is and how visible their screen is.
+
 ---
 
 ## 2. Important Aspects of the UI/UX Design
