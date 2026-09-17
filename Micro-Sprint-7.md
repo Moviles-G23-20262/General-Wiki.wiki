@@ -155,16 +155,18 @@ The following 12 native mockups illustrate the concrete implementation of our de
   *(Insert mockup image: `View04_CourseMatches.png`)*
 
 #### View 05: Catalog Search Results Grid
-* **Purpose & Value:** High-efficiency exploration view supporting quick visual scanning and product comparisons.
-* **Key Components:** Two-column card grid, normalized 1:1 item photos, explicit condition badges (*Like New*, *Good*), aggregate seller rating indicators, and active result counts.
-* **Prototype Mockup Asset:**
-  *(Insert mockup image: `View05_SearchGrid.png`)*
+* **Purpose & Value:** High-efficiency exploration view supporting quick visual scanning and product comparison once a student has searched or is browsing a category.
+* **Key Components:** Back chevron, search input (shows a focused/active state with an accent-blue outline), filter trigger icon (outline when inactive, filled accent-blue when the filter panel is open — see View 06), live results counter ("6 items found"), two-column card grid with photo, title (two-line wrap), seller rating (star + review count in parentheses), condition badge, and price in accent lavender.
+* **States & Interactions:** Tapping the filter icon toggles View 06's panel open/closed without leaving the grid (icon fill state reflects panel state). The results counter updates live as filters are applied. Empty state (0 results) and loading state for the grid should be defined — not yet visible in the current build.
+* **Prototype Mockup Asset:** <img width="468" height="778" alt="image" src="https://github.com/user-attachments/assets/4904e2b3-e6ae-4382-9ec9-82e6c9507415" />
 
-#### View 06: Advanced Filter & Sort Bottom Sheet
-* **Purpose & Value:** Allows multi-variable filtering without abandoning the active search canvas.
-* **Key Components:** Draggable modal surface, condition toggle chips, maximum price threshold slider, faculty taxonomy selector, and sort criteria (*Relevance*, *Price: Low to High*, *Seller Rating*).
-* **Prototype Mockup Asset:**
-  *(Insert mockup image: `View06_FilterSheet.png`)*
+#### View 06: Category & Sort Filter Panel
+* **Purpose & Value:** Allows multi-variable filtering without abandoning the active search canvas — narrows results by category, condition, and price, then reorders them by sort criteria, all without a page reload.
+* **Key Components:** Inline expandable panel anchored below the search bar; **Category** chips (*All, Calculators, Textbooks, Lab Supplies, Supplies*); **Condition** chips (*All, New, Like New, Good, Fair*); **Max Price** slider with live label ("Max Price: P100"); **Sort by** chips (*Relevance, Price low, Price high, Rating*). Selected chips use the accent-blue filled pill; unselected chips are outlined.
+* **States & Interactions:** Panel expands/collapses via the funnel icon in View 05's header; the results grid remains visible and live-updates beneath the panel as filters change, so the student never loses context. Default state on open: Category = All, Condition = All, Max Price = slider max, Sort = Relevance.
+* **Open question for the team:** "Supplies" and "Lab Supplies" appear as separate category chips — confirm whether these are meant to be distinct or if it's a duplicate that should be merged.
+* **Prototype Mockup Asset:** <img width="372" height="500" alt="image" src="https://github.com/user-attachments/assets/dd7eed0b-8e90-4182-9c52-39ebc9b191f3" />
+
 
 #### View 07: Detailed Product View
 * **Purpose & Value:** Resolves buyer hesitation by presenting comprehensive item proof, academic applicability, and seller reputation in one place.
