@@ -201,13 +201,19 @@ The following 12 native mockups illustrate the concrete implementation of our de
 * **Purpose & Value:** Protects student privacy by eliminating the need to share personal phone numbers or off-platform social links.
 * **Key Components:** Pinned transaction header showing the item photo and price, real-time message bubbles, secure media sharing button, and a dedicated *Propose Meeting Point* action trigger.
 * **Prototype Mockup Asset:**
-  *(Insert mockup image: `View09_Chat.png`)*
+
+| Chat thread | Media sharing |
+|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/adea0bbc-d76a-45c5-a67d-90f947c957f4" width="250" alt="In-app chat with pinned transaction header"/> | <img src="https://github.com/user-attachments/assets/2f799b23-b15a-454e-8c85-9a358ba6ade0" width="250" alt="Secure media sharing inside the chat"/> |
 
 #### View 10: Dynamic Safe Meeting Point Selection (CAS Feature)
-* **Purpose & Value:** Uses campus micro-location and schedules to eliminate logistic friction and guarantee physical safety[cite: 8].
-* **Key Components:** Interactive campus map view highlighting official safe exchange zones (library lobby, student center), distance indicators relative to both parties, and an "Accept Proposal" system card.
+* **Purpose & Value:** Uses campus micro-location and class schedules to remove logistic friction and guarantee a safe physical exchange.
+* **Key Components:** Interactive campus map highlighting official safe exchange zones (library lobby, student center), distance indicators relative to both parties, and an "Accept Proposal" system card.
 * **Prototype Mockup Asset:**
-  *(Insert mockup image: `View10_CASMeetingPoint.png`)*
+
+| Map view | Zone detail | Accept proposal |
+|:---:|:---:|:---:|
+| <img src="https://github.com/user-attachments/assets/4600fbc1-cc5e-413d-b276-135091c0677d" width="230" alt="Campus map with safe exchange zones"/> | <img src="https://github.com/user-attachments/assets/875df41d-e534-4b07-b1ef-851d74e737db" width="230" alt="Detail of a selected meeting point"/> | <img src="https://github.com/user-attachments/assets/bcad912a-cd72-4454-b361-bdec10570f78" width="230" alt="System card to accept the proposed meeting point"/> |
 
 #### View 11: Wishlist & Smart Match Notification Center
 * **Purpose & Value:** Course materials on campus are a __first-served__ market, so students often have to refresh the feed to find what they need. View 11 solves this with two screens: **Wishlist** saves items for later, while **Alerts** lets students set requests based on the item, course, category, condition, and maximun price. The app then looks for matching lists automatically, saving time and avoiding items that are outside the students budget.
