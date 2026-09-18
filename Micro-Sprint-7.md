@@ -157,8 +157,7 @@ The following 12 native mockups illustrate the concrete implementation of our de
 #### View 02: Student Academic Onboarding Profile
 * **Purpose & Value:** Captures contextual parameters (faculty, enrolled degree, and current academic semester) to power automated recommendations.
 * **Key Components:** Searchable faculty drop-down, semester level chips (Semesters 1–10), and major specialization picker.
-* **Prototype Mockup Asset:**
-  *(Insert mockup image: `View02_Onboarding.png`)*
+* **Prototype Mockup Asset:** <img width="466" height="718" alt="ProfileUI" src="https://github.com/Moviles-G23-20262/General-Wiki/blob/main/View02_Profile.png" />
 
 #### View 03: Home & Academic Discovery Feed
 * **Purpose & Value:** Serves as the primary operational hub, highlighting timely semester opportunities and dynamic announcements.
