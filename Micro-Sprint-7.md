@@ -163,7 +163,8 @@ The following 12 native mockups illustrate the concrete implementation of our de
 * **Purpose & Value:** Serves as the primary operational hub, highlighting timely semester opportunities and dynamic announcements.
 * **Key Components:** Search header with utility triggers (notifications/wishlist), "Weekly Deal" hero banner, horizontal single-select category chips (*All*, *Calculators*, *Textbooks*, *Lab Supplies*), and a curated "Hot Deals" carousel.
 * **Prototype Mockup Asset:**
-  *(Insert mockup image: `View03_Home.png`)*
+<img width="430" height="932" alt="image" src="https://github.com/user-attachments/assets/735cdb94-c1d4-4094-ba40-1ae449b95e1b" />
+
 
 #### View 04: Course-Specific Recommendations (Smart Feed)
 * **Purpose & Value:** Leverages the user's enrolled semester data to surface exact textbook editions and equipment required for active classes.
@@ -189,13 +190,17 @@ The following 12 native mockups illustrate the concrete implementation of our de
 * **Purpose & Value:** Resolves buyer hesitation by presenting comprehensive item proof, academic applicability, and seller reputation in one place.
 * **Key Components:** Multi-photo preview carousel with pagination dots, course syllabus tag, verified seller credibility card, item description, and dual persistent action buttons (*Add to Cart* and *Chat with Seller*).
 * **Prototype Mockup Asset:**
-  *(Insert mockup image: `View07_ProductDetail.png`)*
+
+<img width="436" height="929" alt="image" src="https://github.com/user-attachments/assets/489990fa-ad1e-447e-96ba-4fbb0dc69513" />
+
 
 #### View 08: Item Publishing with AI Price Suggestion (Smart Feature)
 * **Purpose & Value:** Guides sellers through an effortless publication flow while using computer vision to recommend fair valuations[cite: 8].
 * **Key Components:** Multi-angle photo upload zone, automatic condition detection badge, AI suggested price recommendation card with historical reference range, and category/course pickers.
 * **Prototype Mockup Asset:**
-  *(Insert mockup image: `View08_AIPublish.png`)*
+
+<img width="350" height="928" alt="image" src="https://github.com/user-attachments/assets/75c37935-7b11-49b4-91dd-f384b8f30446" />
+
 
 #### View 09: Buyer-Seller In-App Chat
 * **Purpose & Value:** Protects student privacy by eliminating the need to share personal phone numbers or off-platform social links.
