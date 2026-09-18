@@ -210,13 +210,31 @@ The following 12 native mockups illustrate the concrete implementation of our de
   *(Insert mockup image: `View10_CASMeetingPoint.png`)*
 
 #### View 11: Wishlist & Smart Match Notification Center
-* **Purpose & Value:** Keeps demand active by alerting students the moment rare or heavily discounted academic items enter the catalog.
-* **Key Components:** Active search subscription cards, trigger thresholds (e.g., "Alert me if Casio FX-991EX drops below $20"), and one-tap reservation CTAs.
+* **Purpose & Value:** Course materials on campus are a __first-served__ market, so students often have to refresh the feed to find what they need. View 11 solves this with two screens: **Wishlist** saves items for later, while **Alerts** lets students set requests based on the item, course, category, condition, and maximun price. The app then looks for matching lists automatically, saving time and avoiding items that are outside the students budget.
+* **Key Components:** 
+  * Wishlist grid: two column card grid of saved listings (image, title, rating, condition badge, price) with a filled heart that saves and un-saves the item. Header shows the live count.
+  * Empty state: Heart icon, explanatory copy and a primary action that routes the student to Alerts.
+  * New matches(Alert): a card per listing that satisfies an active alert, showing posted N min ago, with condition, badges, price and a derived line: "79% below your X COP limit". A reserved button holds item and flips the card to "Reserved"
+  * Your alerts: One card per saved search with the treshold rendered in monospace (Alertme under X COP), an on/off switch, badges for the filters in force, the live match count and delete.
+  *Quiet hours: "Muted during your classes" with a clock icon.
+  * New alert form: keyword field ("Item or course code"), category, minimun condition, price slider and Instan/Dayly choices.
 * **Prototype Mockup Asset:**
-  *(Insert mockup image: `View11_WishlistAlerts.png`)*
+<img width="629" height="1240" alt="image" src="https://github.com/user-attachments/assets/b0c58474-cd3a-4eb4-a2ad-1688bb17141e" />
+<img width="615" height="1230" alt="image" src="https://github.com/user-attachments/assets/cd1f1353-244d-41fa-b1d5-1267421523b4" />
+
 
 #### View 12: Transaction Completion & Peer Rating View
-* **Purpose & Value:** Closes the exchange loop, ensuring mutual accountability and gathering data to strengthen community trust scores.
-* **Key Components:** Physical item condition verification checklist, 5-star rating matrix, structured feedback tag chips (*Punctual*, *Item as Described*, *Friendly*), and optional written review input.
+* **Purpose & Value:** A ptp campus marketplace has no escrow or returns, so trust depends on user ratings. View 12 guides students through the exchange, with inspection before payment and a rating after the meeting. It starts from the chat once both users confirm the meeting.
+* **Key Components:**
+  * Transaction summary card: thumbnail, title, price, the confirmed meeting point and time slot from View 10, and monospace transaction code.
+  * Step 1 x Check the item before you pay: four checkboxes: Matches the photos, Condition is Like New as listed, Everything included, Works as expected; an escape hatch ("Something is off? Report a problem"); and Confirm the condition you received pill row 
+  * Step 2 x Rate seller: five tappable stars with a live label (Poor -> Excellent), quick feedback tags (Punctual, Item as described, Friendly, Good communication, Fair price) and an optional 200-character review with a character counter.
+  * Blind ratings: Ratings stay hidden until you both rate
+  * Confirmation state: "Exchange closed", a summary of the score given, and the counterpart's card showing either "Hasn't rated you yet" or the revealed rating and tags once both sides have submitted.
 * **Prototype Mockup Asset:**
-  *(Insert mockup image: `View12_RatingFeedback.png`)*
+<img width="431" height="776" alt="image" src="https://github.com/user-attachments/assets/9317a15e-d811-46b0-b043-2d4a480dc0af" />
+<img width="478" height="775" alt="image" src="https://github.com/user-attachments/assets/c6dcbb03-0d97-4e25-88cb-5d71d17b51b6" />
+<img width="490" height="776" alt="image" src="https://github.com/user-attachments/assets/d383d341-cb79-49d9-a072-1c0b78ac8254" />
+<img width="472" height="777" alt="image" src="https://github.com/user-attachments/assets/59e968fc-d6b8-4443-8822-6a7d9d2c46e6" />
+
+
