@@ -152,12 +152,12 @@ The following 12 native mockups illustrate the concrete implementation of our de
 #### View 01: Institutional Authentication & Login
 * **Purpose & Value:** Enforces the closed-loop safety boundary by restricting access to active university community members.
 * **Key Components:** CampusSwap mascot emblem, institutional single sign-on (SSO) and email/password inputs, validation feedback container, and direct demo credential toggle.
-* **Prototype Mockup Asset:** <img width="466" height="718" alt="LoginUI" src="https://github.com/Moviles-G23-20262/General-Wiki/blob/main/View01_Login.png" />
+* **Prototype Mockup Asset:** <img width="436" height="718" alt="LoginUI" src="https://github.com/Moviles-G23-20262/General-Wiki/blob/main/View01_Login.png" />
 
 #### View 02: Student Academic Onboarding Profile
 * **Purpose & Value:** Captures contextual parameters (faculty, enrolled degree, and current academic semester) to power automated recommendations.
 * **Key Components:** Searchable faculty drop-down, semester level chips (Semesters 1–10), and major specialization picker.
-* **Prototype Mockup Asset:** <img width="466" height="718" alt="ProfileUI" src="https://github.com/Moviles-G23-20262/General-Wiki/blob/main/View02_Profile.png" />
+* **Prototype Mockup Asset:** <img width="436" height="718" alt="ProfileUI" src="https://github.com/Moviles-G23-20262/General-Wiki/blob/main/View02_Profile.png" />
 
 #### View 03: Home & Academic Discovery Feed
 * **Purpose & Value:** Serves as the primary operational hub, highlighting timely semester opportunities and dynamic announcements.
