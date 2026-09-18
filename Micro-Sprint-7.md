@@ -153,7 +153,7 @@ The following 12 native mockups illustrate the concrete implementation of our de
 * **Purpose & Value:** Enforces the closed-loop safety boundary by restricting access to active university community members.
 * **Key Components:** CampusSwap mascot emblem, institutional single sign-on (SSO) and email/password inputs, validation feedback container, and direct demo credential toggle.
 * **Prototype Mockup Asset:**
-<img width="266" height="618" alt="LoginUI" src="https://github.com/Moviles-G23-20262/General-Wiki/blob/main/View01_Login.png" />
+<img width="266" height="518" alt="LoginUI" src="https://github.com/Moviles-G23-20262/General-Wiki/blob/main/View01_Login.png" />
 
 #### View 02: Student Academic Onboarding Profile
 * **Purpose & Value:** Captures contextual parameters (faculty, enrolled degree, and current academic semester) to power automated recommendations.
