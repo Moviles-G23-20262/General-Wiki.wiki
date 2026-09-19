@@ -171,7 +171,7 @@ The following 12 native mockups illustrate the concrete implementation of our de
 * **Key Components:** Course code pill headers (e.g., `MATE-1203 Differential Calculus`), smart matching confidence badges, and price variance tags relative to the campus bookstore.
 * **Prototype Mockup Asset:**
   *(Insert mockup image: `View04_CourseMatches.png`)*
-<img width="430" height="932" alt="WhatsApp Image 2026-09-18 at 8 40 56 PM" src="https://github.com/user-attachments/assets/84e5e204-7a6c-48a5-86d6-0025cca46897" />
+<img width="430" height="800" alt="WhatsApp Image 2026-09-18 at 8 40 56 PM" src="https://github.com/user-attachments/assets/84e5e204-7a6c-48a5-86d6-0025cca46897" />
 
 
 #### View 05: Catalog Search Results Grid
