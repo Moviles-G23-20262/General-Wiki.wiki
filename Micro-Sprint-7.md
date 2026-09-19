@@ -244,7 +244,6 @@ The following 12 native mockups illustrate the concrete implementation of our de
   * Confirmation state: "Exchange closed", a summary of the score given, and the counterpart's card showing either "Hasn't rated you yet" or the revealed rating and tags once both sides have submitted.
 * **Prototype Mockup Asset:**
 <img width="431" height="776" alt="image" src="https://github.com/user-attachments/assets/9317a15e-d811-46b0-b043-2d4a480dc0af" />
-<img width="478" height="775" alt="image" src="https://github.com/user-attachments/assets/c6dcbb03-0d97-4e25-88cb-5d71d17b51b6" />
 <img width="490" height="776" alt="image" src="https://github.com/user-attachments/assets/d383d341-cb79-49d9-a072-1c0b78ac8254" />
 <img width="472" height="777" alt="image" src="https://github.com/user-attachments/assets/59e968fc-d6b8-4443-8822-6a7d9d2c46e6" />
 
