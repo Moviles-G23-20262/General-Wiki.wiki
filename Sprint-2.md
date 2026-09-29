@@ -34,3 +34,37 @@
 **Author:** Carla González Mina
 **Type:** _TBD_
 **Rationale:** Originally marked Not Possible in Sprint 1 because no location data existed on `Exchange`. This was resolved by extending the schema with a new `MeetingPoint` model (name, lat/lng, monitored flag) and a `meetingPointId` foreign key on `Exchange`, mirroring the same change on the upstream Prisma/NestJS backend. The endpoint groups completed exchanges by meeting point and by hour of day (converted from UTC to `America/Bogota` via a custom `CampusHour` SQL function), with an optional `?hour=` filter, giving the counts needed to build the requested heat map and see how usage shifts across the day. It degrades gracefully (`available: false`) if the `MeetingPoint` migration hasn't been applied yet in a given environment.
+
+
+# Features implemented this sprint, by author
+
+
+## Kotlin App
+
+| # | Feature | What it does | Files | Author |
+|:-:|---|---|---|---|
+| 1 | App shell, theme & typography | Compose project setup; 5-color light/dark palette; Fraunces/Outfit/JetBrains Mono variable fonts; app icon | `MainActivity`, `ui/theme/*` | Daniel Diab |
+| 2 | Shared component library | `ProductCard`, condition/rating badges, category chips, empty states, price formatting | `components/Badges`, `CategoryChip`, `EmptyState`, `Formatting`, `ProductCard`, `ProductImage`, `SectionHeader` | Daniel Diab |
+| 3 | Navigation & bottom bar | `NavHost` with per-tab back stacks; 5-destination bottom bar (Home, Search, Sell, Cart, Seller) | `navigation/BottomNavBar`, `CampusSwapApp`, `Destinations` | Daniel Diab |
+| 4 | Login | Email/password with validation, loading state, show/hide password, demo access | `screens/auth/LoginScreen` | Daniel Diab |
+| 5 | Home, Search, Product detail | Header with theme/notifications/wishlist, category carousels; search with filter panel; product detail with photo carousel and related items | `screens/home/HomeScreen`, `screens/search/SearchScreen`, `screens/product/ProductDetailScreen` | Daniel Diab |
+| 6 | Sell flow | 4-step listing flow (photos/info, course/condition, review, confirmation) with state kept across steps | `screens/sell/SellScreen` | Daniel Diab |
+| 7 | Profile / Seller | Avatar, verified badge, masked email, "No reviews yet" state, "My listings" | `screens/profile/ProfileScreen` | Daniel Diab |
+| 8 | Cart & wishlist (v1) | Cart with quantities/total/empty state; wishlist toggle; notifications inbox | `screens/cart/CartScreen`, `screens/home/WishlistScreen`, `NotificationsScreen` | Daniel Diab |
+| 9 | App state (v1) | Single `AppViewModel` holding cart, wishlist, notifications, listings | `data/AppViewModel`, `Models`, `SampleData` | Daniel Diab |
+| 10 | In-app chat | Chat thread with message states (sending → sent → delivered → read) | `screens/chat/ChatScreen` | Carla González Mina |
+| 11 | Meeting point coordination | Recommended on-campus meeting point and time-slot proposal, with accept/confirm flow | `screens/meeting/MeetingPointScreen` | Carla González Mina |
+| 12 | App state extended for chat/meetings | Chat threads, meeting proposals, canned replies added to the ViewModel | `data/AppViewModel`, `Models`, `SampleData` (chat/meeting additions) | Carla González Mina |
+| 13 | Design system refresh | New icon set and shared UI primitives used across the restyled screens | `components/CampusIcons`, `components/CampusUi` | Santiago Bernal |
+| 14 | Checkout & order confirmation | Checkout with service fee, order placement, confirmation screen | `screens/cart/CheckoutScreen`, order flow in `CampusSwapApp`/`AppViewModel` | Santiago Bernal |
+| 15 | Smart alerts (View 11) | Saved-search alerts by keyword/course/category/price/condition, with match notifications | `screens/home/AlertsScreen`, alert logic in `AppViewModel` | Santiago Bernal |
+| 16 | Exchange completion & rating (View 12) | Closing an exchange and mutual buyer/seller rating, revealed once both sides rate | `screens/rating/CompletionScreen`, rating logic in `AppViewModel` | Santiago Bernal |
+| 17 | Analytics layer | `Analytics` facade, disk-backed event queue with batching/retry, swappable `EventSink`, crash reporter, events wired into the ViewModel/navigation/search, unit tests | `analytics/*`, `CampusSwapApplication`, `src/test/.../EventQueueTest` | Daniel Diab |
+
+## Summary by person
+
+| Author | Features owned |
+|---|---|
+| **Daniel Diab** | App shell/theme, component library, navigation, login, home/search/product detail, sell flow, profile, cart v1/wishlist v1, initial app state, analytics layer |
+| **Carla González Mina** | In-app chat, meeting point coordination, chat/meeting app state |
+| **Santiago Bernal** | Design system refresh (icons/UI kit), checkout & order confirmation, smart alerts, exchange completion & rating |
