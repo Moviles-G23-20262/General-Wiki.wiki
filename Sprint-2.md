@@ -20,8 +20,11 @@
 **Rationale:** Evaluates friction during the buyer discovery journey and assesses whether search and comparison screens provide sufficient upfront information. The metric measures distinct items (`material_id`) viewed via `LISTING_VIEW` events before a user's first `CONTACT_SELLER` event (cutoff 1) and before an `Exchange.completedAt` transaction timestamp (cutoff 2). The endpoint processes event streams via a decoupled pure function (`calculate_buyer_journey_metrics`), computing aggregated statistics (mean, median, p75, total users, and total analyzed events) without locking analytical reads, as verified by a comprehensive unit test suite in `test_buyer_journey.py`.
 
 ### BQ 4. How many messages do a buyer and a seller exchange in the app chat before they agree on a meeting point, and how long does this conversation take?
+
 **Author:** Sabrina Noguera
+
 **Type:** 2
+
 **Rationale:** The Sprint 1 feasibility report marked this as Fully Possible because we have access to the buyer-seller conversations. Message data comes from the Messaging Service `messages` models, and the agreement moment comes from the Meeting Coordination Service with the `meetingPoint` confirmation timestamp. The endpoint groups messages by conversation and keeps only messages sent up to the meeting confirmation. For each conversation, it computes the message count and the time to agreement. It then returns the distribution of both metrics so they can be plotted directly as a histogram of messages per thread and a box plot of time to agreement. Conversations that never reach a confirmed meeting point are excluded from the metrics and reported separately as a count.
 
 ### BQ 5. At what time of the day and which days of the week do students publish and browse the most?
