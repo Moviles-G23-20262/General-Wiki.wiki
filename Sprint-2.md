@@ -43,6 +43,14 @@
 **Rationale:** Originally marked Not Possible in Sprint 1 because no location data existed on `Exchange`. This was resolved by extending the schema with a new `MeetingPoint` model (name, lat/lng, monitored flag) and a `meetingPointId` foreign key on `Exchange`, mirroring the same change on the upstream Prisma/NestJS backend. The endpoint groups completed exchanges by meeting point and by hour of day (converted from UTC to `America/Bogota` via a custom `CampusHour` SQL function), with an optional `?hour=` filter, giving the counts needed to build the requested heat map and see how usage shifts across the day. It degrades gracefully (`available: false`) if the `MeetingPoint` migration hasn't been applied yet in a given environment.
 
 
+### Design Pattern: Strategy Pattern (Listing Sorting & Ranking)
+* **Responsible Member:** Angie Camila Gutiérrez Trujillo
+* **Pattern Type:** Behavioral (GoF Strategy Pattern)
+* **Location in Code:** `lib/Domain/Strategies/sort_strategy.dart` consumed by `lib/Presentation/Screens/search_screen.dart`
+* **Architectural Rationale:** 
+  In the marketplace catalog search (View 05/06), sorting criteria vary dynamically based on buyer preference (price ascending, price descending, relevance, or newest publication). Implementing this logic via imperative conditional branches (`if-else` or `switch`) inside UI widgets violates the Open/Closed Principle (OCP) and tightly couples presentation state with business ordering rules. 
+  By introducing the `SortStrategy` abstraction in the Domain layer, sorting algorithms are encapsulated in independent classes (`PriceAscSortStrategy`, `PriceDescSortStrategy`, `RelevanceSortStrategy`, `NewestSortStrategy`). The presentation widget delegates sorting directly to the active strategy instance (`_filters.sort.sort(list)`), allowing new ranking heuristics (such as distance or seller rating) to be added without modifying the search screen codebase.
+
 # Features implemented this sprint, by author
 
 
