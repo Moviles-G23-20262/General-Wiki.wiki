@@ -4,12 +4,19 @@
 
 | BQ | Question | Author | Type | Endpoint |
 |----|----------|--------|------|----------|
+| 2 | How many listings does a buyer open before contacting a seller, and how many before completing an exchange? | Angie Gutiérrez | 2 | `GET /analytics/buyer-journey-funnel/` |
 | 5 | At what time of the day and which days of the week do students publish and browse the most? | Daniel Diab | 2 | `GET /analytics/activity-times/` |
 | 6 | Which categories of items generate the most listings and the most completed exchanges? | Andres Botero Ruiz | 3 | `GET /analytics/categories/` |
 | 7 | How many buyers save items in the wishlist, and how many of those saved items end in a purchase after a Smart Matching notification? | Santiago Bernal | 3 | `GET /analytics/wishlist-conversion/` |
 | 12 | Which specific campus locations are most frequently used for item exchanges, and how does this density shift during different hours of the day? | Carla González Mina | 3 | `GET /analytics/meeting-points/` |
 
 ## Detailed Breakdown
+
+### BQ 2. How many listings does a buyer open before contacting a seller, and how many before completing an exchange?
+
+**Author:** Angie Gutiérrez
+**Type:** 2
+**Rationale:** Evaluates friction during the buyer discovery journey and assesses whether search and comparison screens provide sufficient upfront information. The metric measures distinct items (`material_id`) viewed via `LISTING_VIEW` events prior to a user's first `CONTACT_SELLER` event (cutoff 1) and prior to an `Exchange.completedAt` transaction timestamp (cutoff 2). The endpoint processes event streams through a decoupled pure function (`calculate_buyer_journey_metrics`), computing aggregated statistics (mean, median, p75, total users, and total analyzed events) without locking analytical reads, verified with a comprehensive unit test suite in `test_buyer_journey.py`.
 
 ### BQ 5. At what time of the day and which days of the week do students publish and browse the most?
 
@@ -38,6 +45,15 @@
 
 # Features implemented this sprint, by author
 
+
+## Flutter App
+
+| # | Feature | What it does | Files | Author |
+|:-:|---|---|---|---|
+| 1 | Listing Sorting Strategy (Design Pattern) | GoF Strategy pattern implementation defining `SortStrategy` and concrete algorithms (`Relevance`, `PriceAsc`, `PriceDesc`, `Newest`) to dynamically reorder catalog items without conditional branching. | `lib/Domain/Strategies/sort_strategy.dart`, `lib/Presentation/Screens/search_screen.dart` | Angie Gutiérrez |
+| 2 | Catalog Search & Dynamic Filter Modal (Views 05 & 06) | Search grid with live keyword query and modal bottom sheet filter panel supporting `MaterialCategoryEnum`, `MaterialConditionEnum`, price slider, and runtime strategy switching. | `lib/Presentation/Screens/search_screen.dart` | Angie Gutiérrez |
+| 3 | Camera Sensor Integration | Native mobile camera invocation using `image_picker` with platform permissions and in-memory preview container. | `lib/Presentation/Screens/new_listing_smart_screen.dart`, `ios/Runner/Info.plist` | Angie Gutiérrez |
+| 4 | Smart AI Price Estimation (View 08) | Domain use case and smart valuation card estimating fair market price ranges (p25, p75, and recommended value) based on item category and condition. | `lib/Domain/use_cases/price_estimator_use_case.dart`, `lib/Presentation/Screens/new_listing_smart_screen.dart`, `lib/Presentation/State Management/app_state.dart` | Angie Gutiérrez |
 
 ## Kotlin App
 
