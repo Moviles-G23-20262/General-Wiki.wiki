@@ -5,6 +5,7 @@
 | BQ | Question | Author | Type | Endpoint |
 |----|----------|--------|------|----------|
 | 2 | How many listings does a buyer open before contacting a seller, and how many before completing an exchange? | Angie Gutiérrez | 2 | `GET /analytics/buyer-journey-funnel/` |
+| 4 | How many messages do a buyer and a seller exchange in the app chat before they agree on a meeting point, and how long does this conversation take? | Sabrina Noguera | 2 | `GET /analytics/chat-to-meeting-point/` |
 | 5 | At what time of the day and which days of the week do students publish and browse the most? | Daniel Diab | 2 | `GET /analytics/activity-times/` |
 | 6 | Which categories of items generate the most listings and the most completed exchanges? | Andres Botero Ruiz | 3 | `GET /analytics/categories/` |
 | 7 | How many buyers save items in the wishlist, and how many of those saved items end in a purchase after a Smart Matching notification? | Santiago Bernal | 3 | `GET /analytics/wishlist-conversion/` |
@@ -16,7 +17,12 @@
 
 **Author:** Angie Gutiérrez
 **Type:** 2
-**Rationale:** Evaluates friction during the buyer discovery journey and assesses whether search and comparison screens provide sufficient upfront information. The metric measures distinct items (`material_id`) viewed via `LISTING_VIEW` events prior to a user's first `CONTACT_SELLER` event (cutoff 1) and prior to an `Exchange.completedAt` transaction timestamp (cutoff 2). The endpoint processes event streams through a decoupled pure function (`calculate_buyer_journey_metrics`), computing aggregated statistics (mean, median, p75, total users, and total analyzed events) without locking analytical reads, verified with a comprehensive unit test suite in `test_buyer_journey.py`.
+**Rationale:** Evaluates friction during the buyer discovery journey and assesses whether search and comparison screens provide sufficient upfront information. The metric measures distinct items (`material_id`) viewed via `LISTING_VIEW` events before a user's first `CONTACT_SELLER` event (cutoff 1) and before an `Exchange.completedAt` transaction timestamp (cutoff 2). The endpoint processes event streams via a decoupled pure function (`calculate_buyer_journey_metrics`), computing aggregated statistics (mean, median, p75, total users, and total analyzed events) without locking analytical reads, as verified by a comprehensive unit test suite in `test_buyer_journey.py`.
+
+### BQ 4. How many messages do a buyer and a seller exchange in the app chat before they agree on a meeting point, and how long does this conversation take?
+**Author:** Sabrina Noguera
+**Type:** 2
+**Rationale:** The Sprint 1 feasibility report marked this as Fully Possible because we have access to the buyer-seller conversations. Message data comes from the Messaging Service `messages` models, and the agreement moment comes from the Meeting Coordination Service with the `meetingPoint` confirmation timestamp. The endpoint groups messages by conversation and keeps only messages sent up to the meeting confirmation. For each conversation, it computes the message count and the time to agreement. It then returns the distribution of both metrics so they can be plotted directly as a histogram of messages per thread and a box plot of time to agreement. Conversations that never reach a confirmed meeting point are excluded from the metrics and reported separately as a count.
 
 ### BQ 5. At what time of the day and which days of the week do students publish and browse the most?
 
@@ -63,7 +69,7 @@
 | 3 | Camera Sensor Integration | Native mobile camera invocation using `image_picker` with platform permissions and in-memory preview container. | `lib/Presentation/Screens/new_listing_smart_screen.dart`, `ios/Runner/Info.plist` | Angie Gutiérrez |
 | 4 | Smart AI Price Estimation (View 08) | Domain use case and smart valuation card estimating fair market price ranges (p25, p75, and recommended value) based on item category and condition. | `lib/Domain/use_cases/price_estimator_use_case.dart`, `lib/Presentation/Screens/new_listing_smart_screen.dart`, `lib/Presentation/State Management/app_state.dart` | Angie Gutiérrez |
 | 5 | Student Account Registration | User registration flow allowing verified Uniandes students to create a CampusSwap account using their institutional credentials and initialize their profile. | `lib/Presentation/Screens/register_screen.dart, lib/Services/auth_service.dart`| Sabrina Noguera |
-| 6 | GPS-Based Meeting Point Location | Uses the device GPS sensor to obtain the user's current location and calculate distances to available CampusSwap meeting points. | `lib/Services/location_service.dart`, `lib/Presentation/Screens/meeting_points_screen.dart` and platform permissions | Sabrina Noguera | 
+| 6 | GPS-Based Meeting Point Location | Uses the device's GPS sensor to obtain the user's current location and calculate distances to available CampusSwap meeting points. | `lib/Services/location_service.dart`, `lib/Presentation/Screens/meeting_points_screen.dart` and platform permissions | Sabrina Noguera | 
 | 7 | Context-Aware Meeting Point Recommendation | Dynamically identifies suitable meeting points based on the user's current location, time of day, and historical density of confirmed exchanges. | `lib/Domain/use_cases/meeting_point_recommendation_use_case.dart`, `lib/Presentation/Screens/meeting_points_screen.dart` | Sabrina Noguera |
 | 8 | Smart Meeting Point Ranking | Uses a scoring model combining distance, time suitability, and historical exchange activity to rank available meeting points. | `lib/Domain/use_cases/rank_meeting_points_use_case.dart`, `lib/Domain/models/meeting_point_score.dart` | Sabrina Noguera |
 | 9 | Conversation Agreement Insight (Type 2 / BQ4) | Uses BQ4 message-count and agreement-time metrics to provide feedback about the progress of an active conversation toward meeting confirmation. | `lib/Domain/use_cases/conversation_insight_use_case.dart`, `lib/Presentation/Screens/chat_screen.dart` | Sabrina Noguera |
