@@ -16,7 +16,9 @@
 ### BQ 2. How many listings does a buyer open before contacting a seller, and how many before completing an exchange?
 
 **Author:** Angie Gutiérrez
+
 **Type:** 2
+
 **Rationale:** Evaluates friction during the buyer discovery journey and assesses whether search and comparison screens provide sufficient upfront information. The metric measures distinct items (`material_id`) viewed via `LISTING_VIEW` events before a user's first `CONTACT_SELLER` event (cutoff 1) and before an `Exchange.completedAt` transaction timestamp (cutoff 2). The endpoint processes event streams via a decoupled pure function (`calculate_buyer_journey_metrics`), computing aggregated statistics (mean, median, p75, total users, and total analyzed events) without locking analytical reads, as verified by a comprehensive unit test suite in `test_buyer_journey.py`.
 
 ### BQ 4. How many messages do a buyer and a seller exchange in the app chat before they agree on a meeting point, and how long does this conversation take?
