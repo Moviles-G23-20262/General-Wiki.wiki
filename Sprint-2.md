@@ -108,7 +108,7 @@ The CampusSwap domain model represents the structural foundation of a closed-loo
 ### Architectural Tactics
 
 <img width="720" height="780" alt="TacticsDiagram" src="https://github.com/user-attachments/assets/8f8e347f-4a42-486a-963a-72db0763073c" />
-
+[Click here: Online Tactics Diagram](https://drive.google.com/file/d/1KCzKqOSlqAtRV_uudMWpdqtN-7ACxYtJ/view?usp=sharing)
 
 The architectural tactics of CampusSwap are categorized across four fundamental quality attributes, establishing concrete engineering trade-offs to meet reliability, security, scalability, and maintainability requirements within an academic environment:
 
