@@ -74,6 +74,24 @@
 
 **Layer 4 – Visualization:** The Firebase Crashlytics console shows the BQ1 crash map by screen, OS version and device model, at zero cost. Type 2 answers are shown to the user, the chat header's conversation-progress card turns the BQ4 aggregation into feedback ("Most chats agree after ~N messages"). The map screen uses the BQ12 density to size markers and drive the recommendation. A product-manager dashboard reads read-only SQL views of the same tables and covers heat maps by meeting points map, and days to sell distributions. Each module is fed only by the table that already owns its data, so no extra analytics database is needed. The dashboard is designed here but not built in this code.
 
+
+## Architectural Design
+
+### Class Diagram
+
+<img width="812" height="630" alt="ClassDiagram" src="https://github.com/user-attachments/assets/fca0e51d-cfad-413a-8065-d61d97d0e932" />
+
+[Click here: Online Class Diagram](https://drive.google.com/file/d/1M9t4eCQkRrI_1AXMn_twVg-W2ri01FOa/view?usp=sharing)
+
+The CampusSwap domain model represents the structural foundation of a closed-loop academic marketplace, enforcing strong transactional integrity, communication boundaries, and decoupled telemetry collection:
+
+* **Identity & Catalog Management:** `UserEntity` serves as the root aggregate for academic profiles and authentication within the campus boundary. A one-to-many relationship links `UserEntity` to `MaterialEntity` (`1` to `1..N`), ensuring that every published listing has an explicit, accountable student seller (`sellerId`).
+* **Transactional Exclusivity:** An item listed in `MaterialEntity` can transition to `ExchangeEntity` through a strict one-to-zero/one relationship (`1` to `0..1`). This multiplicity guarantees that physical academic goods cannot be double-sold. Furthermore, `ExchangeEntity` acts as an immutable transactional ledger capturing both `buyerId` and `sellerId` as foreign keys to `UserEntity`, locking in the agreed price, transaction completion timestamp, and physical GPS coordinates.
+* **Campus Safety & Meeting Points:** `MeetingPointEntity` models verified, monitored physical locations on campus. Its relationship to `ExchangeEntity` (`0..1` to `1..N`) is strictly optional, ensuring that transaction records remain historically valid even if specific campus safety zones are reconfigured or archived.
+* **Communication Subsystem:** Direct negotiations are encapsulated in `ChatRoomEntity`, joining a prospective buyer, the verified seller, and the specific listing under inquiry (`MaterialEntity`). The relationship between `ChatRoomEntity` and `MessageEntity` is modeled as a strict UML composition (`1` to `1..N`, represented by the solid diamond), dictating that individual messages cannot exist outside the lifecycle of their parent chat room and are automatically removed upon conversation termination.
+* **Wishlists & Targeted Alerts:** `WishlistItem` materializes a many-to-many relationship between users and listed items, allowing buyers to monitor item availability. `NotificationEntity` maintains a mandatory recipient link (`UserEntity`) and an optional reference to `MaterialEntity` (`0..1`), supporting both administrative broadcasts and contextual Smart Matching price drop notifications.
+* **Decoupled Analytical Telemetry:** `AnalyticsEvent` captures high-volume client telemetry streams (`LISTING_VIEW`, `CONTACT_SELLER`, `SEARCH`). Both `userId` and `materialId` are modeled as optional foreign keys (`0..1`), intentionally preventing referential database locks during peak campus usage and allowing privacy-preserving anonymous search tracking.
+
 # Features implemented this sprint, by author
 
 
