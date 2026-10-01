@@ -105,6 +105,33 @@ The CampusSwap domain model represents the structural foundation of a closed-loo
 
 - **Event-Driven Architecture:** The tracking of analytics and user behavior is designed around an Event-Driven Architecture. This architecture is needed so when users perform actions in the mobile application, the UI Emits Events via a local `logEvent()` is able to call to the client-side Analytics Service. The Analytics Service batches these events and sends them asynchronously over a secure HTTPS/TLS connection to the NestJS Ingest endpoint. The backend ingests the events and executes SQL Aggregation views inside PostgreSQL, transforming raw UI interaction streams into structured metrics for dashboards and business questions. Asynchronous event publishing ensures that behavioral analytics collection executes without blocking the main UI thread or delaying network responses.
 
+### Architectural Tactics
+
+<img width="720" height="780" alt="TacticsDiagram" src="https://github.com/user-attachments/assets/8f8e347f-4a42-486a-963a-72db0763073c" />
+
+
+The architectural tactics of CampusSwap are categorized across four fundamental quality attributes, establishing concrete engineering trade-offs to meet reliability, security, scalability, and maintainability requirements within an academic environment:
+
+* **Availability:**
+  * *Offline Event Queue:* To mitigate campus Wi-Fi blackouts and cellular dead zones across university buildings, mobile clients maintain an on-device persistent queue that serializes telemetry and analytics events to local storage, retrying transmission once network connectivity is re-established.
+  * *Graceful Degradation:* High-level domain services implement fail-safe fallbacks; for instance, the meeting points recommendation and analytics ingestion services degrade gracefully (serving localized heuristics or setting explicit status flags) when backend migrations or cloud dependencies become temporarily unreachable.
+  * *Safe Deduplication:* Client batches carry unique, deterministic UUIDs per recorded action, allowing the NestJS ingestion controller to process payloads via `skipDuplicates` operations without corrupting metrics upon repeated network retries.
+
+* **Security:**
+  * *Domain-Bound Auth:* Access and student account registration are strictly constrained to verified institutional credentials (`@uniandes.edu.co`), creating a closed trust perimeter for all marketplace and in-app communications.
+  * *Credential Hashing:* Passwords and sensitive secrets are never stored in plaintext within the domain model; `UserEntity` strictly persists cryptographic one-way hashes (`passwordHash`), mitigating credential exposure risks.
+  * *Data Minimization:* Physical sensor coordinates captured during exchange scheduling and browsing telemetry are truncated and rounded to 3 decimal places before persistence, preserving location utility for density mapping while eliminating granular student movement tracking.
+
+* **Performance:**
+  * *Event Batching:* Instead of generating immediate HTTP overhead per interaction, analytical events accumulate on the device until reaching a threshold of 10 items or a 30-second window, significantly reducing radio wake-ups, battery drain, and mobile data usage.
+  * *Client Price AI:* The smart pricing estimation use case (`PriceEstimatorUseCase`) executes directly on the client runtime using local parametric domain distributions, delivering sub-second price range suggestions (p25, p75) without introducing remote API latency.
+  * *Indexed Analytics:* High-throughput PostgreSQL tables such as `AnalyticsEvent` leverage composite database indices over `(userId, materialId, eventType, occurredAt)`, ensuring low-latency aggregations during heavy analytical querying.
+
+* **Modifiability:**
+  * *Strategy Pattern:* Catalog sorting and filtering algorithms are decoupled behind the polymorphic `SortStrategy` domain interface, enabling new ranking criteria (e.g., proximity, seller reputation) to be incorporated without modifying existing search screen widgets.
+  * *Nullable Telemetry Constraints:* By defining `userId` and `materialId` foreign keys as optional in `AnalyticsEvent`, the analytical pipeline allows schema modifications and anonymous telemetry tracking without introducing strict referential locks on transactional tables.
+  * *Pure Metrics Calc:* Core analytical calculations (such as `calculate_buyer_journey_metrics` in BQ2) are implemented as isolated, deterministic pure functions, enabling exhaustive unit testing and future pipeline refactoring without touching database access layers.
+
 # Features implemented this sprint, by author
 
 
