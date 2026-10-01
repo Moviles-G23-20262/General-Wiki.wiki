@@ -62,15 +62,6 @@
 **Rationale:** Originally marked Not Possible in Sprint 1 because no location data existed on `Exchange`. This was resolved by extending the schema with a new `MeetingPoint` model (name, lat/lng, monitored flag) and a `meetingPointId` foreign key on `Exchange`, mirroring the same change on the upstream Prisma/NestJS backend. The endpoint groups completed exchanges by meeting point and by hour of day (converted from UTC to `America/Bogota` via a custom `CampusHour` SQL function), with an optional `?hour=` filter, giving the counts needed to build the requested heat map and see how usage shifts across the day. It degrades gracefully (`available: false`) if the `MeetingPoint` migration hasn't been applied yet in a given environment.
 
 
-### Design Pattern: Strategy Pattern (Listing Sorting & Ranking)
-* **Responsible Member:** Angie Camila Gutiérrez Trujillo
-* **Pattern Type:** Behavioral (GoF Strategy Pattern)
-* **Location in Code:** `lib/Domain/Strategies/sort_strategy.dart` consumed by `lib/Presentation/Screens/search_screen.dart`
-* **Architectural Rationale:** 
-  In the marketplace catalog search (View 05/06), sorting criteria vary dynamically based on buyer preference (price ascending, price descending, relevance, or newest publication). Implementing this logic via imperative conditional branches (`if-else` or `switch`) inside UI widgets violates the Open/Closed Principle (OCP) and tightly couples presentation state with business ordering rules. 
-  By introducing the `SortStrategy` abstraction in the Domain layer, sorting algorithms are encapsulated in independent classes (`PriceAscSortStrategy`, `PriceDescSortStrategy`, `RelevanceSortStrategy`, `NewestSortStrategy`). The presentation widget delegates sorting directly to the active strategy instance (`_filters.sort.sort(list)`), allowing new ranking heuristics (such as distance or seller rating) to be added without modifying the search screen codebase.
-
-
 ## Analytics Pipeline
 <img width="842" height="1030" alt="Diagrama sin título drawio (1)" src="https://github.com/user-attachments/assets/97e67b57-ea0f-4a93-88ed-4e5da2e7a8a7" />
 
@@ -113,6 +104,16 @@ The CampusSwap domain model represents the structural foundation of a closed-loo
 - **Offline-First Architecture:** To ensure high resilience under variable university network conditions such as elevators, campus basements, or congested Wi-Fi zones in the university, the mobile client incorporates an Offline-First Architecture. Unsubmitted form data and media assets are preserved locally in Local drafts and caches to prevent user data loss. System requests and telemetry events are queued inside a client-side Offline queue. Once a network connection is re-established, the offline queue automatically synchronizes pending payloads with the NestJS API, which then safely persists them into the PostgreSQL database. This pattern provides an uninterrupted user experience regardless of transient network failures.
 
 - **Event-Driven Architecture:** The tracking of analytics and user behavior is designed around an Event-Driven Architecture. This architecture is needed so when users perform actions in the mobile application, the UI Emits Events via a local `logEvent()` is able to call to the client-side Analytics Service. The Analytics Service batches these events and sends them asynchronously over a secure HTTPS/TLS connection to the NestJS Ingest endpoint. The backend ingests the events and executes SQL Aggregation views inside PostgreSQL, transforming raw UI interaction streams into structured metrics for dashboards and business questions. Asynchronous event publishing ensures that behavioral analytics collection executes without blocking the main UI thread or delaying network responses.
+
+
+**Design Pattern: Strategy Pattern (Listing Sorting & Ranking)**
+* **Responsible Member:** Angie Gutiérrez 
+* **Pattern Type:** Behavioral (GoF Strategy Pattern)
+* **Location in Code:** `lib/Domain/Strategies/sort_strategy.dart` consumed by `lib/Presentation/Screens/search_screen.dart`
+* **Architectural Rationale:** 
+  In the marketplace catalog search (View 05/06), sorting criteria vary dynamically based on buyer preference (price ascending, price descending, relevance, or newest publication). Implementing this logic via imperative conditional branches (`if-else` or `switch`) inside UI widgets violates the Open/Closed Principle (OCP) and tightly couples presentation state with business ordering rules. 
+  By introducing the `SortStrategy` abstraction in the Domain layer, sorting algorithms are encapsulated in independent classes (`PriceAscSortStrategy`, `PriceDescSortStrategy`, `RelevanceSortStrategy`, `NewestSortStrategy`). The presentation widget delegates sorting directly to the active strategy instance (`_filters.sort.sort(list)`), allowing new ranking heuristics (such as distance or seller rating) to be added without modifying the search screen codebase.
+
 
 ### Architectural Tactics
 
