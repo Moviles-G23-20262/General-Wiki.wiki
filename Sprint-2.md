@@ -79,7 +79,8 @@
 
 ### Class Diagram
 
-<img width="812" height="630" alt="ClassDiagram" src="https://github.com/user-attachments/assets/fca0e51d-cfad-413a-8065-d61d97d0e932" />
+<img width="814" height="750" alt="ClassDiagram" src="https://github.com/user-attachments/assets/19afc278-b3ff-4852-9b8b-7ee48a34db1e" />
+
 
 [Click here: Online Class Diagram](https://drive.google.com/file/d/1M9t4eCQkRrI_1AXMn_twVg-W2ri01FOa/view?usp=sharing)
 
@@ -107,7 +108,8 @@ The CampusSwap domain model represents the structural foundation of a closed-loo
 
 ### Architectural Tactics
 
-<img width="720" height="780" alt="TacticsDiagram" src="https://github.com/user-attachments/assets/8f8e347f-4a42-486a-963a-72db0763073c" />
+<img width="712" height="837" alt="TacticsDiagram" src="https://github.com/user-attachments/assets/84356294-cc97-489e-8470-90777e37ea12" />
+
 
 [Click here: Online Tactics Diagram](https://drive.google.com/file/d/1KCzKqOSlqAtRV_uudMWpdqtN-7ACxYtJ/view?usp=sharing)
 
