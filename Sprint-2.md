@@ -63,15 +63,8 @@
 
 
 ## Analytics Pipeline
-<img width="842" height="1030" alt="Diagrama sin título drawio (1)" src="https://github.com/user-attachments/assets/97e67b57-ea0f-4a93-88ed-4e5da2e7a8a7" />
 
-**Layer 1 – Events:** The pipeline uses 10 event types, and each one answers a specific business question. LISTING_VIEW, SEARCH and CONTACT_SELLER track how many listings a buyer opens before contacting a seller, and when students browse (BQ2, BQ5). WISHLIST_ADD, WISHLIST_REMOVE, NOTIFICATION_SENT and NOTIFICATION_OPENED measure whether Smart Matching turns saved items into purchases (BQ7). The three meeting-point events cover the context-aware feature. MEETING_POINTS_VIEWED records the hour and the ranked list the user saw. MEETING_POINT_SELECTED records the rank position and score of the point chosen, which shows whether the ranking model matches what students pick. MEETING_CONFIRMED is written by the server when a chat reaches agreement, with the message count and time to agreement (BQ4, BQ12).
-
-**Layer 2 – Data Collection:** The Flutter AnalyticsService works on the device with four mechanisms. Event Batching sends events when 10 have accumulated or every 30 seconds, whichever comes first, to reduce battery and mobile data use. The Offline Queue persists pending events in local storage and retries on reconnect, consistent with campus Wi-Fi dead zones. Each event carries a client-generated UUID, so a retried batch never creates duplicates. Session Properties attach the user ID and platform to every event. Privacy is applied in GPS coordinates, which are rounded to three decimals before they are logged. The Crashlytics SDK runs alongside, collecting fatal and non-fatal errors by screen, OS version, and device model.
-
-**Layer 3 – Ingestion & Storage:** Batches travel over HTTPS/TLS to POST /analytics-events/batch, which accepts up to 100 events. The NestJS controller validates each event with class-validator and stores the batch with createMany and skipDuplicates, so retries are safe. Events land in the AnalyticsEvent table in PostgreSQL through Prisma, indexed by user, material, event type and timestamp, so aggregation queries stay fast. Because events sit next to Message, ChatRoom, Exchange and MeetingPoint, the key metrics are plain SQL joins, median messages and time until a meeting is confirmed, and confirmed exchanges per campus point and hour. Crashlytics keeps its own backend and needs no storage on our side.
-
-**Layer 4 – Visualization:** The Firebase Crashlytics console shows the BQ1 crash map by screen, OS version and device model, at zero cost. Type 2 answers are shown to the user; the chat header's conversation-progress card turns the BQ4 aggregation into feedback ("Most chats agree after ~N messages"). The map screen uses the BQ12 density to size markers and drive the recommendation. A product-manager dashboard reads read-only SQL views of the same tables and covers heat maps by meeting points map, and days to sell distributions. Each module is fed only by the table that already owns its data, so no extra analytics database is needed. The dashboard is designed here but not built in this code.
+<img width="2004" alt="analytics-pipeline drawio" src="https://github.com/user-attachments/assets/75f4cde8-f44a-493a-94ab-e88fa1fca25a" />
 
 
 ## Architectural Design
@@ -149,6 +142,8 @@ Security and scalability. Public API traffic should use TLS, while production da
 ### Architectural Patterns - Kotlin
 <img width="3067" alt="Diagrama en blanco (5)" src="https://github.com/user-attachments/assets/114e962d-7d56-49e0-973f-96c306b65252" />
 
+### Architectural Patterns - Flutter
+<img width="3067" alt="architecture-patterns2" src="https://github.com/user-attachments/assets/facc0ba3-14ba-49e4-b5cb-f9104ff9aca5" />
 
 CampusSwap Android implements seven design patterns.
 
@@ -160,16 +155,11 @@ CampusSwap Android implements seven design patterns.
 * **Strategy** in `MeetingPointRankingStrategy`: `TimeOfDayStrategySelector` picks `DaytimeStrategy` or `NightSafetyStrategy` (monitorized zones only after 6pm) without the ViewModel knowing wich one is active.
 * **Facade** in `Analytics.log()` hides the event queue, the on-disk store, and the swappable `EventSink` behind a single call used by every screen.
 
-
-
-
 ### Architectural Tactics
 
 <img width="712" height="837" alt="TacticsDiagram" src="https://github.com/user-attachments/assets/84356294-cc97-489e-8470-90777e37ea12" />
 
-
 [Click here: Online Tactics Diagram](https://drive.google.com/file/d/1KCzKqOSlqAtRV_uudMWpdqtN-7ACxYtJ/view?usp=sharing)
-
 
 The architectural tactics of CampusSwap are categorized across four fundamental quality attributes, establishing concrete engineering trade-offs to meet reliability, security, scalability, and maintainability requirements within an academic environment:
 
