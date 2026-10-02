@@ -101,6 +101,29 @@ Inside the system are the components that run on the phone: the App Cre (Jetpack
 
 Outside the system is the team's backend on Vercel: teh CampusSwap API (NestJS + Prisma) is the only writer to PostgresSQL, and the Analytics API (Django) reads the same database to answer the business questions. Google Play Services, the maps service, and Firebase Crashlytics are third-part providers with their own lifecycle. The dashboard is used only by the development teams to create ans inspect data, so it appears as a separate external tool.
 
+### Deployent Diagram
+
+<img width="814" height="750" alt="image" src="https://github.com/user-attachments/assets/49dd7380-7113-456c-b091-d652beb52adc" />
+
+The diagram shows two mobile devices, separate NestJS and Django application runtimes, a shared PostgreSQL database, and external services. The dashed boundary represents the intended backend hosting environment; the cloud provider and whether each service runs in a container or as a serverless function must be confirmed from the deployment configuration.
+
+Device execution environments. The Kotlin client runs on Android with Jetpack Compose, GPS access and a local analytics event queue. Its configured minimum is Android API 26. The Flutter client runs on a smartphone with GPS and camera access. These figures are planning targets, not measured or enforced minimum requirements.
+
+Backend nodes. The CampusSwap API runs NestJS on Node.js and uses Prisma for marketplace operations. The Analytics API runs Django on Python and queries the same PostgreSQL database. Django's ReadOnlyRouter prevents writes and migrations at the application layer; Prisma owns database migrations. A dedicated read-only database credential for Django is recommended but must be verified in the deployed environment.
+
+| Connection | Intended production protocol | Local development | Purpose |
+| --- | --- | --- | --- |
+| Mobile clients → CampusSwap API | HTTPS/REST over TLS, TCP 443 | Android emulator → `10.0.2.2:3000` over HTTP | Listings, chat messages, exchanges and meeting points |
+| Mobile clients → Analytics API | HTTPS/REST over TLS, TCP 443 | Android emulator → `10.0.2.2:8000` over HTTP | Business-question results, including meeting-point usage by hour |
+| NestJS → PostgreSQL | PostgreSQL over TCP 5432, secured with TLS | Local Docker PostgreSQL exposed on host port 5433 | Transactional reads and writes |
+| Django → PostgreSQL | PostgreSQL over TCP 5432, secured with TLS | Local Docker PostgreSQL exposed on host port 5433 | Analytical reads |
+| Development dashboard → CampusSwap API | HTTPS/REST over TLS, TCP 443 | `VITE_BACK_URL` defaults to `http://localhost:3000` | Administration and SQL console; omitted from the drawing for clarity |
+
+Implementation status. Chat currently uses HTTP endpoints; WebSockets should be labelled as planned unless a deployed gateway is verified. The drawing also includes POST /analytics-events/batch, external maps and Firebase Crashlytics as intended integrations. In the checked Kotlin and NestJS code, the analytics controller exposes POST /analytics-events, the Kotlin analytics layer still defaults to a local file sink, the campus map is drawn inside the app, and crash reporting uses a local reporter. These diagram labels should be updated when the integrations are completed. The Flutter implementation requires separate verification.
+
+Security and scalability. Public API traffic should use TLS, while production database connections should require TLS and restrict access to the application services. Secrets belong in environment variables. NestJS and Django can be scaled independently because they run as separate services, but they share PostgreSQL as a capacity limit. Connection pooling, indexes and monitoring must be verified before claiming production-scale performance.
+
+
 ### Architectural Styles
 <img width="1122" height="952" alt="Diagrama sin título drawio (2)" src="https://github.com/user-attachments/assets/82fcef88-1828-4dcf-9ece-13c0ae2941d5" />
 
