@@ -92,6 +92,15 @@ The CampusSwap domain model represents the structural foundation of a closed-loo
 * **Wishlists & Targeted Alerts:** `WishlistItem` materializes a many-to-many relationship between users and listed items, allowing buyers to monitor item availability. `NotificationEntity` maintains a mandatory recipient link (`UserEntity`) and an optional reference to `MaterialEntity` (`0..1`), supporting both administrative broadcasts and contextual Smart Matching price drop notifications.
 * **Decoupled Analytical Telemetry:** `AnalyticsEvent` captures high-volume client telemetry streams (`LISTING_VIEW`, `CONTACT_SELLER`, `SEARCH`). Both `userId` and `materialId` are modeled as optional foreign keys (`0..1`), intentionally preventing referential database locks during peak campus usage and allowing privacy-preserving anonymous search tracking.
 
+### Context Diagram
+<img width="976" alt="Context Diagram drawio" src="https://github.com/user-attachments/assets/e6258b55-8e38-44fe-8b2b-b4866f798673" />
+
+The context diagram shows CampusSwap from the perspective of its stakeholders and external dependencies. The three actors are Students, The Kotlin team, and Flutter team: students publish, find, buy, and rate academic materials, while both teams build independent mobile clients that consume the same backeend. Having two clients share one CampusSwap API avoids duplicating business riles and keeps data consistent across platforms.
+
+Inside the system are the components that run on the phone: the App Cre (Jetpack Compose in Kotlin, Flutter in Dart), the device hardware (GPS for exchange confirmation and context-aware meeting points, the camera for listing photos), a local event queue that keeps analytics events on disk until they can be sent, and an in-memory cache of the last data loaded from the server. They belong to the system because they work without connectivity.
+
+Outside the system is the team's backend on Vercel: teh CampusSwap API (NestJS + Prisma) is the only writer to PostgresSQL, and the Analytics API (Django) reads the same database to answer the business questions. Google Play Services, the maps service, and Firebase Crashlytics are third-part providers with their own lifecycle. The dashboard is used only by the development teams to create ans inspect data, so it appears as a separate external tool.
+
 ### Architectural Styles
 <img width="1122" height="952" alt="Diagrama sin título drawio (2)" src="https://github.com/user-attachments/assets/82fcef88-1828-4dcf-9ece-13c0ae2941d5" />
 
