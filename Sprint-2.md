@@ -33,7 +33,7 @@
 
 **Author:** Daniel Diab
 
-**Type:** _TBD_
+**Type:** 2
 
 **Rationale:** The Sprint 1 feasibility report marked this as Fully Possible: publishing activity comes straight from `Material.createdAt`, and browsing activity comes from `AnalyticsEvent.occurredAt` filtered to `LISTING_VIEW` and `SEARCH` events. The endpoint extracts the day of week and hour from both timestamps with Django's `ExtractWeekDay`/`ExtractHour` and groups by `(day_of_week, hour)`, returning two counted series (`publishing_activity`, `browsing_activity`) that can be plotted directly as a heatmap of app usage over the week.
 
@@ -41,7 +41,7 @@
 
 **Author:** Andres Botero Ruiz
 
-**Type:** _TBD_
+**Type:** 3
 
 **Rationale:** Marked Fully Possible since `Material.category` is a native enum field. The endpoint groups `Material` by `category` and annotates both the total listing count and the count of linked `Exchange` records per category, ranking categories by completed exchanges first and total listings second — directly answering which categories move the most inventory versus which just get listed.
 
@@ -49,7 +49,7 @@
 
 **Author:** Santiago Bernal
 
-**Type:** _TBD_
+**Type:** 3
 
 **Rationale:** Marked Fully Possible because `WishlistItem`, `Notification` (filtered to `type = SMART_MATCH`) and `Exchange` all key off the same `(user, material)` pair. The endpoint builds a lookup of the first Smart Match notification per pair and the purchase timestamp per pair, then classifies every wishlist item into "received a Smart Match", "purchased after that Smart Match", or "purchased without one," returning a conversion rate (`purchased_after_smart_match / items_with_smart_match`) that measures whether Smart Match notifications actually drive purchases.
 
@@ -57,22 +57,19 @@
 
 **Author:** Carla González Mina
 
-**Type:** _TBD_
+**Type:** 3
 
 **Rationale:** Originally marked Not Possible in Sprint 1 because no location data existed on `Exchange`. This was resolved by extending the schema with a new `MeetingPoint` model (name, lat/lng, monitored flag) and a `meetingPointId` foreign key on `Exchange`, mirroring the same change on the upstream Prisma/NestJS backend. The endpoint groups completed exchanges by meeting point and by hour of day (converted from UTC to `America/Bogota` via a custom `CampusHour` SQL function), with an optional `?hour=` filter, giving the counts needed to build the requested heat map and see how usage shifts across the day. It degrades gracefully (`available: false`) if the `MeetingPoint` migration hasn't been applied yet in a given environment.
-
 
 ## Analytics Pipeline
 
 <img width="2004" alt="analytics-pipeline drawio" src="https://github.com/user-attachments/assets/75f4cde8-f44a-493a-94ab-e88fa1fca25a" />
-
 
 ## Architectural Design
 
 ### Class Diagram
 
 <img width="814" height="750" alt="ClassDiagram" src="https://github.com/user-attachments/assets/19afc278-b3ff-4852-9b8b-7ee48a34db1e" />
-
 
 [Click here: Online Class Diagram](https://drive.google.com/file/d/1M9t4eCQkRrI_1AXMn_twVg-W2ri01FOa/view?usp=sharing)
 
