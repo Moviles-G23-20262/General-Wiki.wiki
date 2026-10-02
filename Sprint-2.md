@@ -142,11 +142,6 @@ Security and scalability. Public API traffic should use TLS, while production da
 ### Architectural Patterns - Kotlin
 <img width="3067" alt="Diagrama en blanco (5)" src="https://github.com/user-attachments/assets/114e962d-7d56-49e0-973f-96c306b65252" />
 
-### Architectural Patterns - Flutter
-<img width="3067" alt="architecture-patterns2" src="https://github.com/user-attachments/assets/facc0ba3-14ba-49e4-b5cb-f9104ff9aca5" />
-
-CampusSwap Android implements seven design patterns.
-
 * **MVVM** is the central structural pattern: Compose screens render the state exposed by `AppViewModel`, `MeetingPointViewModel`, and `ExchangeCheckInViewModel`, and never contain business logic.
 * **Singleton / Service Locator**: `AppContainer` is created once in `CampusSwapApplication` and provides the single instances of every API and repository, so the whole app shares the same Retrofit clients and caches.
 * **Adapter / Mapper** converts backend DTOs into domain models (`toAppNotification()`, `toProduct()`), keeping backend names such as `openedAt`, `SMART_MATCH`, or `LAB_EQUIPMENT` out of the UI.
@@ -154,6 +149,9 @@ CampusSwap Android implements seven design patterns.
 * **Repository** abstracts the data source: `NotificationRepository`, `UserRepository`, `MaterialRepository`, and `RatingRepository` depend on a `RemoteDataSource` interface implemented with Retrofit, so the ViewModel asks for domain objects without knowing whether they came from the network or from the cache of the last real data. When the request fails, the repository returns that cahced copy with `isLive = false` (graceful degradation).
 * **Strategy** in `MeetingPointRankingStrategy`: `TimeOfDayStrategySelector` picks `DaytimeStrategy` or `NightSafetyStrategy` (monitorized zones only after 6pm) without the ViewModel knowing wich one is active.
 * **Facade** in `Analytics.log()` hides the event queue, the on-disk store, and the swappable `EventSink` behind a single call used by every screen.
+
+### Architectural Patterns - Flutter
+<img width="3067" alt="architecture-patterns2" src="https://github.com/user-attachments/assets/facc0ba3-14ba-49e4-b5cb-f9104ff9aca5" />
 
 ### Architectural Tactics
 
