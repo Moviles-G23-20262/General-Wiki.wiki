@@ -123,6 +123,22 @@ Outside the system is the team's backend on Vercel: teh CampusSwap API (NestJS +
   In the marketplace catalog search (View 05/06), sorting criteria vary dynamically based on buyer preference (price ascending, price descending, relevance, or newest publication). Implementing this logic via imperative conditional branches (`if-else` or `switch`) inside UI widgets violates the Open/Closed Principle (OCP) and tightly couples presentation state with business ordering rules. 
   By introducing the `SortStrategy` abstraction in the Domain layer, sorting algorithms are encapsulated in independent classes (`PriceAscSortStrategy`, `PriceDescSortStrategy`, `RelevanceSortStrategy`, `NewestSortStrategy`). The presentation widget delegates sorting directly to the active strategy instance (`_filters.sort.sort(list)`), allowing new ranking heuristics (such as distance or seller rating) to be added without modifying the search screen codebase.
 
+### Architectural Patterns - Kotlin
+<img width="3067" alt="Diagrama en blanco (5)" src="https://github.com/user-attachments/assets/114e962d-7d56-49e0-973f-96c306b65252" />
+
+
+CampusSwap Android implements seven design patterns.
+
+* **MVVM** is the central structural pattern: Compose screens render the state exposed by `AppViewModel`, `MeetingPointViewModel`, and `ExchangeCheckInViewModel`, and never contain business logic.
+* **Singleton / Service Locator**: `AppContainer` is created once in `CampusSwapApplication` and provides the single instances of every API and repository, so the whole app shares the same Retrofit clients and caches.
+* **Adapter / Mapper** converts backend DTOs into domain models (`toAppNotification()`, `toProduct()`), keeping backend names such as `openedAt`, `SMART_MATCH`, or `LAB_EQUIPMENT` out of the UI.
+* **Observer** with `StateFlow` and Compose state (`mutableOf`, `mutableStateListOf`) means the UI recomposes automatically when the ViewModel state changes, with no manual refresh.
+* **Repository** abstracts the data source: `NotificationRepository`, `UserRepository`, `MaterialRepository`, and `RatingRepository` depend on a `RemoteDataSource` interface implemented with Retrofit, so the ViewModel asks for domain objects without knowing whether they came from the network or from the cache of the last real data. When the request fails, the repository returns that cahced copy with `isLive = false` (graceful degradation).
+* **Strategy** in `MeetingPointRankingStrategy`: `TimeOfDayStrategySelector` picks `DaytimeStrategy` or `NightSafetyStrategy` (monitorized zones only after 6pm) without the ViewModel knowing wich one is active.
+* **Facade** in `Analytics.log()` hides the event queue, the on-disk store, and the swappable `EventSink` behind a single call used by every screen.
+
+
+
 
 ### Architectural Tactics
 
