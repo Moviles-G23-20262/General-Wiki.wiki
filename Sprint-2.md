@@ -257,5 +257,5 @@ The architectural tactics of CampusSwap are categorized across four fundamental 
 | Author | Features owned |
 |---|---|
 | **Daniel Diab** | App shell/theme, component library, navigation, login, home/search/product detail, sell flow, profile, cart v1/wishlist v1, initial app state, analytics layer |
-| **Carla González Mina** | In-app chat, meeting point coordination, chat/meeting app state |
+| **Carla González Mina** | In-app chat, meeting point coordination, GPS exchange check-in (a), Campus Guardian context-aware suggestion (c), Strategy pattern for meeting point ranking, BQ12 (schema, Django endpoint, dashboard heat map), "Popular now" badge (b), session persistence contribution (e), meeting proposals through the backend contribution (f) |
 | **Santiago Bernal** | Design system refresh (icons/UI kit), checkout & order confirmation, smart alerts, exchange completion & rating |
