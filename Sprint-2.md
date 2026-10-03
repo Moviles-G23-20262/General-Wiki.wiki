@@ -146,30 +146,7 @@ Security and scalability. Public API traffic should use TLS, while production da
 * **Repository** abstracts the data source: `NotificationRepository`, `UserRepository`, `MaterialRepository`, and `RatingRepository` depend on a `RemoteDataSource` interface implemented with Retrofit, so the ViewModel asks for domain objects without knowing whether they came from the network or from the cache of the last real data. When the request fails, the repository returns that cahced copy with `isLive = false` (graceful degradation).
 * **Strategy** in `MeetingPointRankingStrategy`: `TimeOfDayStrategySelector` picks `DaytimeStrategy` or `NightSafetyStrategy` (monitorized zones only after 6pm) without the ViewModel knowing wich one is active.
 * **Facade** in `Analytics.log()` hides the event queue, the on-disk store, and the swappable `EventSink` behind a single call used by every screen.
-#### Strategy pattern, meeting point ranking by carlix
-
-```mermaid
-classDiagram
-  class MeetingPointRankingStrategy {
-    <<interface>>
-    +mode: RankingMode
-    +rank(zones, me, other) List~RankedZone~
-  }
-  class DaytimeStrategy
-  class NightSafetyStrategy
-  class RankingStrategySelector {
-    <<interface>>
-    +strategyFor(now: LocalTime) MeetingPointRankingStrategy
-  }
-  class TimeOfDayStrategySelector
-  class MeetingPointViewModel
-  MeetingPointRankingStrategy <|.. DaytimeStrategy
-  MeetingPointRankingStrategy <|.. NightSafetyStrategy
-  RankingStrategySelector <|.. TimeOfDayStrategySelector
-  TimeOfDayStrategySelector --> MeetingPointRankingStrategy
-  MeetingPointViewModel --> RankingStrategySelector
-  MeetingPointViewModel ..> MeetingPointRankingStrategy
-```
+#### Strategy pattern, meeting point ranking 
 
 * **Where:** `domain/MeetingPointRanking.kt` and `domain/RankingStrategySelector.kt`, used by `screens/meeting/MeetingPointViewModel.kt`.
 * **Why Strategy:** the rule for choosing a meeting point changes with the context. In daylight every public zone is acceptable; after 18:00 (it gets dark around that time all year in Bogotá) only zones monitored by campus security are suggested. Each rule is a class behind `MeetingPointRankingStrategy`, and `TimeOfDayStrategySelector` picks one for the current time. The ViewModel only knows the two interfaces, so adding a rule (for example an exam-week rule) does not touch the ViewModel.
