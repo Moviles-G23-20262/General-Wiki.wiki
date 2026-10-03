@@ -146,6 +146,43 @@ Security and scalability. Public API traffic should use TLS, while production da
 * **Repository** abstracts the data source: `NotificationRepository`, `UserRepository`, `MaterialRepository`, and `RatingRepository` depend on a `RemoteDataSource` interface implemented with Retrofit, so the ViewModel asks for domain objects without knowing whether they came from the network or from the cache of the last real data. When the request fails, the repository returns that cahced copy with `isLive = false` (graceful degradation).
 * **Strategy** in `MeetingPointRankingStrategy`: `TimeOfDayStrategySelector` picks `DaytimeStrategy` or `NightSafetyStrategy` (monitorized zones only after 6pm) without the ViewModel knowing wich one is active.
 * **Facade** in `Analytics.log()` hides the event queue, the on-disk store, and the swappable `EventSink` behind a single call used by every screen.
+#### Strategy pattern, meeting point ranking by carlix
+
+```mermaid
+classDiagram
+  class MeetingPointRankingStrategy {
+    <<interface>>
+    +mode: RankingMode
+    +rank(zones, me, other) List~RankedZone~
+  }
+  class DaytimeStrategy
+  class NightSafetyStrategy
+  class RankingStrategySelector {
+    <<interface>>
+    +strategyFor(now: LocalTime) MeetingPointRankingStrategy
+  }
+  class TimeOfDayStrategySelector
+  class MeetingPointViewModel
+  MeetingPointRankingStrategy <|.. DaytimeStrategy
+  MeetingPointRankingStrategy <|.. NightSafetyStrategy
+  RankingStrategySelector <|.. TimeOfDayStrategySelector
+  TimeOfDayStrategySelector --> MeetingPointRankingStrategy
+  MeetingPointViewModel --> RankingStrategySelector
+  MeetingPointViewModel ..> MeetingPointRankingStrategy
+```
+
+* **Where:** `domain/MeetingPointRanking.kt` and `domain/RankingStrategySelector.kt`, used by `screens/meeting/MeetingPointViewModel.kt`.
+* **Why Strategy:** the rule for choosing a meeting point changes with the context. In daylight every public zone is acceptable; after 18:00 (it gets dark around that time all year in Bogotá) only zones monitored by campus security are suggested. Each rule is a class behind `MeetingPointRankingStrategy`, and `TimeOfDayStrategySelector` picks one for the current time. The ViewModel only knows the two interfaces, so adding a rule (for example an exam-week rule) does not touch the ViewModel.
+* **Shared criterion:** both strategies minimise the longest walk of the two people (minimax) instead of the total, so neither person is sent across campus. A unit test shows the difference: the smallest total (1 min and 10 min) loses to the fairest option (6 min and 6 min).
+* **Tests:** `MeetingPointRankingStrategyTest`, `TimeOfDayStrategySelectorTest`, `WalkingTimeTest`.
+
+#### MVVM and Repository in the meeting and exchange flow (Carla González Mina)
+
+* **ViewModels:** `MeetingPointViewModel` (Campus Guardian suggestion) and `ExchangeCheckInViewModel` (GPS check-in) expose a `StateFlow`; the Compose screens only render that state.
+* **Repositories:** `MeetingPointRepository` (meeting points from the API, reusing the last loaded list offline), `MeetingPointPopularityRepository` (BQ12 top 3 for the current hour), `MeetingProposalRepository` (chat room, shared free times, proposals and answers), `ExchangeRepository` (completes the buyer's order with the measured location) and `AuthRepository`.
+* **Data sources behind interfaces:** `LocationDataSource` (one-shot fused location with a fresh fix), remote data sources implemented with Retrofit, and `SessionStore` (DataStore).
+* **Session:** `SessionManager` keeps the JWT; an OkHttp `AuthInterceptor` adds it only to requests for the CampusSwap API host and ends the session on a 401.
+
 
 ### Architectural Patterns - Flutter
 <img width="3067" alt="architecture-patterns2" src="https://github.com/user-attachments/assets/facc0ba3-14ba-49e4-b5cb-f9104ff9aca5" />
@@ -231,6 +268,12 @@ The architectural tactics of CampusSwap are categorized across four fundamental 
 | 15 | Smart alerts (View 11) | Saved-search alerts by keyword/course/category/price/condition, with match notifications | `screens/home/AlertsScreen`, alert logic in `AppViewModel` | Santiago Bernal |
 | 16 | Exchange completion & rating (View 12) | Closing an exchange and mutual buyer/seller rating, revealed once both sides rate | `screens/rating/CompletionScreen`, rating logic in `AppViewModel` | Santiago Bernal |
 | 17 | Analytics layer | `Analytics` facade, disk-backed event queue with batching/retry, swappable `EventSink`, crash reporter, events wired into the ViewModel/navigation/search, unit tests | `analytics/*`, `CampusSwapApplication`, `src/test/.../EventQueueTest` | Daniel Diab |
+| 18 | GPS exchange check-in (a · Sensor) | Before rating, the buyer confirms they are within 50 m of the agreed meeting point using a fresh fused-location fix (runtime permission with rationale; manual fallback when permission is denied, location is off or there is no fix). Confirming completes the buyer's order on the backend with the measured coordinates and logs `exchange_confirmed` with the method (gps or manual) | `data/location/*`, `domain/Proximity`, `data/ExchangeRepository`, `screens/rating/ExchangeCheckIn*` | Carla González Mina |
+| 19 | Campus Guardian suggestion (c · Context-aware) | Ranks the meeting points loaded from the API using the buyer's location, the other person's location and the time of day, and explains the choice in the context card | `screens/meeting/MeetingPointViewModel`, `MeetingPointScreen`, `data/MeetingPointRepository` | Carla González Mina |
+| 20 | Strategy for meeting point ranking (design pattern) | Daytime and night-safety strategies chosen by the time of day; minimax on walking time | `domain/MeetingPointRanking`, `domain/RankingStrategySelector`, `domain/WalkingTime` | Carla González Mina |
+| 21 | "Popular now" badge (b · Type 2 BQ, from BQ12) | Marks the three busiest meeting points for the current hour; hidden without breaking the screen when analytics is unreachable | `data/MeetingPointPopularityRepository`, `data/remote/AnalyticsApi` | Carla González Mina |
+| 22 | Session persistence and protected routes (e · Auth, contribution) | Real login against the API, JWT stored in DataStore and restored on launch, bearer token added to API calls, Chat and Meeting Point require a valid session, logout clears the token | `data/auth/*`, `data/remote/AuthInterceptor`, `navigation/CampusSwapApp`, `screens/auth/LoginScreen` | Carla González Mina |
+| 23 | Meeting proposals through the backend (f · Backend service, contribution) | Proposals use the shared free times computed by the API and are sent and answered through `/chatrooms` and `/meeting-proposals`; the chat polls the proposal every 5 s while open to update the View 9 card, and whoever receives a proposal can accept or decline it | `data/MeetingProposalRepository`, `data/remote/MeetingProposalApi`, `screens/chat/ChatScreen`, `screens/meeting/MeetingPointScreen` | Carla González Mina |
 
 ## Summary by person
 
