@@ -65,6 +65,8 @@
 
 <img width="2004" alt="analytics-pipeline drawio" src="https://github.com/user-attachments/assets/75f4cde8-f44a-493a-94ab-e88fa1fca25a" />
 
+In case the Teaching Assistant has astigmatism, [here you go](https://drive.google.com/file/d/18Q1BVhdCT9MJKDWbumP1PVNI8Ji_QxLx/view?usp=sharing)
+
 ## Architectural Design
 
 ### Class Diagram
@@ -163,6 +165,8 @@ Security and scalability. Public API traffic should use TLS, while production da
 
 ### Architectural Patterns - Flutter
 <img width="3067" alt="architecture-patterns2" src="https://github.com/user-attachments/assets/facc0ba3-14ba-49e4-b5cb-f9104ff9aca5" />
+
+In case the Teaching Assistant has astigmatism, [here you go](https://drive.google.com/file/d/1WEaPfFq9kYRw0rU-cFhn9SfqnUanY_bo/view?usp=sharing)
 
 ### Architectural Tactics
 
