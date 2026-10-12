@@ -30,6 +30,7 @@ Below is the structured roadmap for each weekly deliverable:
 * **[Micro Sprint 6 (MS6)](./Micro-Sprint-6)**
 * **[Micro Sprint 7 (MS7)](./Micro-Sprint-7)**
 * **[Sprint 2 Deliverable](./Sprint-2)**
+* **[Sprint 3 Deliverable](./Sprint-3)**
 
 ---
 
