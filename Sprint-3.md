@@ -434,6 +434,19 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 | Notifications | Network falling back to the session copy, then to the saved copy for the same user | In-memory copy + Room (`cached_responses`) | Notifications stay visible after a failed refresh or a restart, and are never shown to another user. | Carla González Mina, Daniel Diab |
 | Wishlist and smart alerts | Network falling back to the last response for the same user | Room (`cached_responses`) | The user can check what they saved and what they are waiting for, even offline. | Daniel Diab |
 
+## Flutter
+
+| Where | Strategy | Tool | Why | Author |
+|---|---|---|---|---|
+| Home listings and search | Network falling back to cache. Every successful response replaces the cache, so sold or removed listings disappear. | sqflite (`cached_responses`) | Listings change often, so the server is the source of truth. The cache only guarantees the feed and the search are never empty offline. | Sabrina Noguera. |
+| Photos (listings and chat) | Cache, then network, in two levels: memory, then disk, then download. | Flutter `ImageCache` (size set at start-up) + `cached_network_image` / `flutter_cache_manager` (limit of 200 files, 30 days) | Scrolling should not download or decode the same photo again. It saves mobile data, battery and memory, and photos seen before still show offline. | !!!!! |
+| Chat threads, inbox and counterpart name | Network falling back to the last response for the same user. | sqflite (`cached_responses`) | A conversation must be readable offline, but the server is the source of truth, so every load replaces the saved copy. | `<Author>` |
+| Meeting points | Network falling back to the session copy, then to the saved copy, then to bundled data. | In-memory copy + sqflite + `assets/campus_zones.json` | Safe campus zones rarely change, and the meeting flow must always offer a place. | Sabrina Noguera. |
+| Free times for a meeting | Network falling back to the last response, minus the times already past. | sqflite (`cached_responses`) | Lets the user propose a meeting offline without offering a time that is already over. | !!!!! |
+| Wishlist and notifications | Network falling back to the last response for the same user. | sqflite (`cached_responses`) | They stay visible after a failed refresh or a restart and are never shown to another user. | !!!! |
+| Signed-in profile | Network falling back to the last saved profile. | sqflite (`cached_responses`) + secure storage for the token | Lets the app open offline with a valid session. | !!!! |
+
+
 # Multi-Threading / Concurrency Strategies
 
 ## Kotlin App
@@ -452,6 +465,24 @@ Android allows real multi-threading. We use **Kotlin coroutines** with dispatche
 - **Batching.** Analytics events are sent in batches by size or time instead of one request per event.
 - **Reacting to memory pressure.** When the app goes to the background (`onTrimMemory`), half of the image memory cache is released; the disk copy stays.
 - **Thread-safe callbacks.** The `ConnectivityManager` callback runs on a system thread and only writes to a `StateFlow`, which is safe to read from the main thread.
+
+
+## Flutter App
+
+Dart runs your code in one thread per isolate (the UI isolate), with an event loop. `async`/`await` does not block that thread while it waits for the network or the disk, but heavy calculations do. So we use `Future`s for waiting work and isolate for CPU work, so the UI isolate only renders.
+
+- **`async`/`await` for I/O.** Network calls (`http`) and database calls (sqflite runs its queries on a native background thread) never block the UI.
+- **Isolates for CPU work** (`Isolate.run` / `compute`). Decoding and mapping large JSON lists (listings, long chat threads), encoding the saved responses to JSON, and resizing and compressing photos before they are uploaded or queued (max 1080 px). Without this, scrolling and typing would freeze on a mid-range phone.
+- **Parallel loading with `Future.wait`.** Listings and wishlist, and exchanges and notifications, already load at the same time (`MarketplaceState.load`, `AccountState.load`). Sprint 3 does the same for the photos of one listing (up to 3 uploads at once; `Future.wait` keeps their order).
+- **Single-flight sync.** The outbox flush has a lock (`Completer`), so the "connection returned", "app resumed" and "timer" triggers can never run two flushes at once and send an item twice.
+- **Debouncing with `Timer`.** The draft auto-save waits 400 ms after the user stops typing and cancels the previous pending write; the search box waits 300 ms.
+- **Periodic polling with `Timer.periodic`.** The open chat refreshes every 4 s and the inbox every 12 s (already in `ChatState`).
+- **Streams and listenables.** The connection state is a stream (`onConnectivityChanged`) that feeds a `ValueNotifier`. The outbox and the states are `ChangeNotifier`s, and the screens rebuild only what changed with `ListenableBuilder`.
+- **Dropping stale answers.** `MarketplaceState` and `AccountState` already use a `_generation` counter, so an answer that arrives after a logout is ignored. The new states reuse it.
+- **Background task (`workmanager`).** The sync runs outside the app lifecycle, in its own isolate, with a "network connected" constraint and OS-managed retries. That isolate has to build its own database connection, `ApiClient` and token. On iOS the system decides when background tasks run, so there the sync is guaranteed only when the app is open or comes to the foreground.
+- **Batching.** Analytics events are sent in batches by size or time instead of one request per event.
+- **Reacting to memory pressure.** `didHaveMemoryPressure` clears the in-memory image cache; the disk copy stays.
+
 
 # Local Storage Strategies
 
@@ -472,6 +503,23 @@ We chose Room for data that is structured, queried and observed (lists of listin
 
 The Room database went from version 3 to 4 with an explicit migration that creates `cached_responses` and `pending_actions`, so users who update the app keep their queued listings and messages.
 
+## Flutter App
+
+| Type | What is stored | Tool | Feature | Author |
+|---|---|---|---|---|
+| Local > Private > DB | Queued chat messages (`pending_messages`), queued listings (`pending_listings`) | sqflite (SQLite) | Offline chat, offline publishing | Sabrina Noguera. |
+| Local > Private > DB | Queued check-ins, ratings and meeting proposals (`pending_actions`, payload as JSON) | sqflite | Offline exchange steps | !!!!! |
+| Local > Private > DB | Last server response per user and screen: listings, chat threads, inbox, free times, meeting points, wishlist, notifications, profile (`cached_responses`) | sqflite + `dart:convert` | Offline browsing, search, chats and saved copies | !!!!! |
+| Local > Private > Preferences | Unfinished listing draft (`sell_draft`) | shared_preferences | Sell draft auto-save | !!!!! |
+| Local > Private > Preferences | Registration draft without passwords (`register_draft`) | shared_preferences | Account creation offline | Sabrina Noguera. |
+| Local > Private > Preferences | Rating draft (`rating_draft:<exchangeId>`) | shared_preferences | Rating offline | Andrés Botero. |
+| Local > Private > Preferences | `allow_mobile_data` option | shared_preferences | Optional data use | Sabrina Noguera. |
+| Local > Private > Preferences (encrypted) | Session token (JWT) | flutter_secure_storage (already used) | Persistent login | !!!! |
+| Local > Private > Files | Photos of listings being published offline (`pending_photos/`) | `path_provider` (documents folder) | Offline publishing with photos | !!!!! |
+| Local > Private > Files | Pending analytics events (`pending.jsonl`) | `path_provider` | Analytics pipeline. | !!!!! |
+| Local > Private > Cache | Downloaded photos, one file per URL | `cached_network_image` (cache folder) | Photos offline | !!!!! |
+
+We chose **sqflite** for data that is structured, queried, and has states (messages and pending actions with attempts and failure reasons). For saved copies of server answers, `cached_responses` keeps one JSON row per user and screen: they are always read whole, so a table per screen would add no value. **shared_preferences** is for small key-value data read whole: drafts and the data option. The token stays in **flutter_secure_storage** because it is a credential and is encrypted by the OS keystore, and drafts never contain passwords. **Files** are for photos (binary data does not belong in the database) and for an append-only log of events. Downloaded photos go to the cache folder because the OS may delete them when space is low and the app can always download them again, whereas queued photos go to the documents folder because they cannot be recovered.
 
 # Features implemented this sprint, by author
 
