@@ -162,6 +162,205 @@ Eventual connectivity means the app keeps working when the connection drops or c
 | **Stored data type** | Last server response of the wishlist, notifications and alerts as JSON, per user |
 | **Author** | Daniel Diab |
 
+
+
+## Flotter App
+
+In the Flutter app an offline situation reaches the code as a NetworkException thrown by ApiClient (no answer, DNS failure or the 20 s timeout). Until Sprint 2 every repository turned it into the message "Can't reach the server" and the user lost whatever was in progress. In Sprint 3 each core flow has an answer for it. Storage types follow the classification from the lectures (Local > Private > DB / Preferences / Files / Cache).
+
+###  EC1. Browsing listings without a connection
+
+| | |
+|---|---|
+| **Event description** | The user opens Home, or is already on it, and the phone has no internet or the server can't be reached. |
+| **System response** | Home shows the last listings downloaded instead of an empty screen. An amber banner says "You're offline. Showing listings saved 5 min ago." When the connection returns, the banner disappears and the feed refreshes on its own. If nothing was ever saved (first launch offline), the screen shows "Connect once to load listings" with a Retry button, not an endless spinner. |
+| **Possible anti-patterns** | Lost content (empty feed), Blocked application, Non-informative message. |
+| **Caching and retrieving strategy** | Network falling back to cache. |
+| **Storage type** | Local > Private > DB (sqflite, table cached_responses) |
+| **Stored data type** | One JSON row per user and screen (materials:<userId>) with the time it was saved. |
+| **Author** | Sabrina Noguera |
+
+###  EC2. Searching without a connection
+
+| | |
+|---|---|
+| **Event description** | The user types in the search box or applies filters and sorting while offline. |
+| **System response** | The search runs on the listings saved on the phone, so the filters and the SortStrategy keep working. A bar above the results says "Waiting for connection. Searching the listings saved on this phone." The empty state says whether it is empty because nothing matches or because nothing was saved. When the connection returns, the listings refresh and the results update by themselves. |
+| **Possible anti-patterns** | Non-informative message ("No items found" with no reason), Blocked application, Lost content. |
+| **Caching and retrieving strategy** | Network falling back to cache. |
+| **Storage type** | Local > Private > DB (sqflite, cached_responses) |
+| **Stored data type** | One JSON row per user and screen (materials:<userId>) with the time it was saved. (The listings JSON of EC1) |
+| **Author** | !!!!! |
+
+### EC3. Publishing a listing without a connection
+
+| | |
+|---|---|
+| **Event description** | The seller finishes the new-listing form and taps Publish while offline, or the connection drops while the photos are uploading. |
+| **System response** | The photos are copied to the app's own folder and the listing is saved on the phone. The confirmation says "Saved on your phone. We'll publish it as soon as you reconnect." The listing shows at the top of My Listings with the label "Waiting to publish" (it is not in the public feed yet). When there is a connection, the sync service uploads the photos (`POST /uploads`) and then creates the listing (`POST /materials`), and the real listing replaces the local one. Photos already uploaded in a failed attempt are not uploaded again. If the server refuses it, the listing shows the server's reason with Retry and Discard. |
+| **Possible anti-patterns** | Lost content form data and photos, Stuck progress notification, Blocked application |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Local > Private > DB (sqflite, table `pending_listings`) + Local > Private > Files (`pending_photos/`) |
+| **Stored data type** | One row per queued listing: client id, owner, title, description, course, price, condition, category, photo paths, already uploaded URLs, attempts, failure reason 
+| **Author** | Sabrina Noguera |
+
+### EC4. Leaving the new-listing form unfinished (when signal gets lost, or app closed)
+
+| | |
+|---|---|
+| **Event description** | While filling the form, the user loses signal, switches to another app or the OS kills the app. Today the form lives only in `TextEditingController`s and widget state, so everything is lost. |
+| **System response** | The form saves itself about 0.4 s after the user stops typing, including the chosen photos. When the user opens the form again, the draft is restored with the message "We restored the draft you left unfinished." Closing the form asks whether to keep or discard the draft. The draft is deleted once the listing is queued or published. |
+| **Possible anti-patterns** | Lost content such as text and photos |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Local > Private > Preferences (shared_preferences, key `sell_draft`) + Files for the photos |
+| **Stored data type** | The draft as one JSON string (title, description, course, price, condition, category, photo paths) |
+| **Author** | !!!!! |
+
+### EC5. Creating an account or logging in without a connection
+
+| | |
+|---|---|
+| **Event description** | A student fills the registration form, or logs in, and the phone has no connection. |
+| **System response** | A "Waiting for connection" bar is shown while offline. The button shows progress only while the request is in flight; if it fails, the message says "Can't reach the server. Check your connection and try again." and everything typed stays in the form. The registration data is also saved while typing, so if the app is closed the student returns to the form already filled. **Passwords are never written to disk**: the student only has to type them again. |
+| **Possible anti-patterns** | Lost content (lost text), Stuck progress notification, Non-informative message, storing credentials in plain text |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Local > Private > Preferences (shared_preferences, key `register_draft`) |
+| **Stored data type** | JSON with the non-sensitive fields (name, major, institutional email). Password and confirmation are excluded |
+| **Author** | Sabrina Noguera. |
+
+### EC6. Opening the app without a connection when a session is stored
+
+| | |
+|---|---|
+| **Event description** | The user opens the app with a valid token in secure storage, but there is no connection. Now, `restoreSession()` catches the `NetworkException` and returns `null`, which sends the user to the login screen. |
+| **System response** | The app enters offline mode with the last saved profile, shows the offline banner and the saved screens, and lets the user keep writing messages and listings into the outbox. When the connection returns, it validates the token (`GET /auth/me`). If the server answers 401, the session ends and the login screen asks for the password again; queued items stay saved under their owner and are only sent by that user. |
+| **Possible anti-patterns** | Blocked application (cannot get in without Wi-Fi), Lost content |
+| **Caching and retrieving strategy** | Network falling back to cache |
+| **Storage type** | Local > Private > Preferences (flutter_secure_storage, JWT, already used) + Local > Private > DB (`cached_responses`, key `me:<userId>`) |
+| **Stored data type** | The JWT, and the last user profile as JSON |
+| **Author** | !!!! |
+
+### EC7. Sending a chat message without a connection
+
+| | |
+|---|---|
+| **Event description** | The buyer or seller writes a message while offline, or the connection drops while sending. |
+| **System response** | Like WhatsApp: the message appears in the thread right away with a clock icon ("Waiting for connection") and a banner explains it will be sent when the connection returns. Messages wait in the outbox and are sent in order once the network is back (open room, then `POST /messages`). The icon changes to a tick when the server has it, and later to the existing read receipt. Queued messages survive an app restart. If the server refuses one, it shows "Not sent" with Retry and Delete, and the messages after it in that conversation wait, so they never arrive out of order. |
+| **Possible anti-patterns** | Lost content (lost message), Stuck progress notification, Non-informative message |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Local > Private > DB (sqflite, table `pending_messages`) |
+| **Stored data type** | One row per message: client id (UUID), owner, chat room, content, creation time, attempts, status, failure reason |
+| **Author** | Sabrina Noguera. |
+
+### EC8. Opening a conversation or the inbox without a connection
+
+| | |
+|---|---|
+| **Event description** | The user opens a chat or the conversations list while offline, even right after restarting the app. |
+| **System response** | The chat shows the conversation as it was the last time it loaded, and the banner says "You're offline. Showing this conversation as it was 10 min ago. New messages are sent when you reconnect." The inbox does the same. Messages still in the outbox appear after the saved ones. The saved copy never marks messages as read and never shows an old unread count. The 4 s and 12 s polling timers are paused while offline (this also saves battery) and restart when the connection returns. If nothing was ever saved for that chat, the screen shows an offline state instead of an infinite spinner. |
+| **Possible anti-patterns** | Lost content (empty chat), Stuck progress notification, Blocked application, Non-informative message |
+| **Caching and retrieving strategy** | Network falling back to cache |
+| **Storage type** | Local > Private > DB (sqflite, `cached_responses` and `pending_messages`) |
+| **Stored data type** | The last server response of each thread and of the inbox as JSON, keyed by user and chat room, with the time it was saved |
+| **Author** | Sabrina Noguera. |
+
+### EC9. Meeting points and free times without a connection
+
+| | |
+|---|---|
+| **Event description** | The user opens the meeting point screen and the zones or the shared free times can't be downloaded. |
+| **System response** | The app uses the zones loaded in this session or, after a restart, the saved copy, and only then the safe campus zones bundled with the app. The screen says "Offline: showing the campus zones saved on this phone." The GPS distance and walking-time ranking keep working, because the sensor and the calculation are on the phone. The OpenStreetMap background may not load offline, so the markers are drawn over a plain background and the zone list below stays usable. Free times come from the last saved copy without the slots that already passed, so the user can still choose a place and a time and propose the meeting (EC12). |
+| **Possible anti-patterns** | Lost content (blank map, no times), Blocked application |
+| **Caching and retrieving strategy** | Network falling back to cache, then to bundled data |
+| **Storage type** | Local > Private > DB (sqflite, `cached_responses`) + bundled app asset (`assets/campus_zones.json`) |
+| **Stored data type** | The zone list (shared by every account) and the free times of each chat (per user) as JSON |
+| **Author** | !!!!! |
+
+### EC10. Confirming the exchange at the meeting point without a connection
+
+| | |
+|---|---|
+| **Event description** | The buyer is at the meeting point, checks the item and taps confirm (with GPS), but the phone has no signal, which is common inside buildings. |
+| **System response** | The GPS check still runs on the phone. The confirmation, with the measured coordinates and the received condition, is saved, and the screen says "You're at the spot, but offline. The confirmation is saved on your phone and sent as soon as you reconnect." The rating step is unlocked right away. When there is a connection, the sync service calls `POST /exchanges/{id}/complete` and the screen changes to Confirmed on its own, even if the user left it. If the server refuses it (for example because the exchange was cancelled), the screen shows the reason once. |
+| **Possible anti-patterns** | Lost content (lost confirmation), Blocked application, Stuck progress notification |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Local > Private > DB (sqflite, table `pending_actions`) |
+| **Stored data type** | One row per action: kind `CHECK_IN`, exchange, owner, JSON payload (received condition, latitude, longitude), attempts, failure reason |
+| **Author** | !!!!! |
+
+### EC11. Writing and sending a rating without a connection
+
+| | |
+|---|---|
+| **Event description** | After the exchange the user is writing the rating (stars, tags, review) and the connection drops or the app closes, or taps Send rating while offline. |
+| **System response** | While writing, the stars, tags and review are saved as a draft and shown again when the screen reopens. If the user taps Send offline, the rating is saved on the phone and the screen says "You're offline. Your rating is saved on your phone and sent as soon as you reconnect." It is sent after the check-in of the same exchange, never before, because the server only accepts ratings for completed exchanges. When it is delivered the message changes to "Saved. It now counts toward their rating." |
+| **Possible anti-patterns** | Lost content (lost review text), Non-informative message |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Draft: Local > Private > Preferences (shared_preferences, `rating_draft:<exchangeId>`). Queued rating: Local > Private > DB (`pending_actions`) |
+| **Stored data type** | Draft JSON (stars, tags, review). One row with kind `RATING` and a JSON payload (rated user, stars, tags, review) |
+| **Author** | Andrés Botero. |
+
+### EC12. Proposing a meeting point without a connection
+
+| | |
+|---|---|
+| **Event description** | The user picks a meeting point and a free time and taps Propose while offline. |
+| **System response** | The proposal is saved and the user goes back to the chat, where it appears as their own message ("Meeting proposal: Library, Mon 5 Oct 12:00 – 13:00") with the clock icon. When there is a connection it is sent and replaced by the real proposal card. Before sending, the app checks that the time has not passed. If it has, the message says "Meeting proposal not sent: that time already passed before you got back online. Propose a new one." |
+| **Possible anti-patterns** | Lost content, Non-informative message, outdated data sent as if it were current |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Local > Private > DB (sqflite, `pending_actions`) |
+| **Stored data type** | One row with kind `PROPOSAL` and a JSON payload (zone, start and end time in ISO format) |
+| **Author** | !!!! |
+
+### EC13. Only mobile data is available (optional data use)
+
+| | |
+|---|---|
+| **Event description** | The phone has no Wi-Fi but has mobile data, and the user has not allowed the app to sync over mobile data. Many students have limited plans, and photos are the heaviest part of the app. |
+| **System response** | A bar says "Waiting for Wi-Fi. Turn on 'Use mobile data' in Profile to send now." Browsing and reading still work, because they are small requests. The outbox (messages, listings with photos, check-ins, ratings) waits for Wi-Fi unless the user turns the option on, or taps "Send now over mobile data" for a single sync. The option is off by default and is remembered. |
+| **Possible anti-patterns** | Non-informative message, Lost content (queued items that silently never leave), unexpected data use |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Local > Private > Preferences (shared_preferences, key `allow_mobile_data`) |
+| **Stored data type** | One boolean |
+| **Author** | Sabrina Noguera. |
+
+### EC14. Seeing photos without a connection
+
+| | |
+|---|---|
+| **Event description** | The user scrolls listings or opens a chat with photos while offline, including after closing the app. |
+| **System response** | Photos seen before load from the phone, with no spinner and no data use. A photo that was never downloaded shows the category placeholder instead of an empty box or an error. |
+| **Possible anti-patterns** | Lost content (empty images), Stuck progress notification |
+| **Caching and retrieving strategy** | Cache, then network |
+| **Storage type** | Local > Private > Cache (Flutter `ImageCache` in memory + `cached_network_image` files in the cache folder) |
+| **Stored data type** | Decoded images in memory and the original image bytes on disk, one file per URL |
+| **Author** | !!!!! |
+
+### EC15. Wishlist and notifications without a connection
+
+| | |
+|---|---|
+| **Event description** | The user opens the wishlist or the notifications while offline, even after restarting the app. |
+| **System response** | Each screen shows the copy saved the last time it loaded. Notifications say "You're offline. Showing the last notifications we loaded." Tapping the heart already updates instantly; if the server cannot save the change, it is undone and the screen says "We couldn't save that change. Check your connection and try again." Opening a notification offline is also undone, so the unread dot never lies. |
+| **Possible anti-patterns** | Lost content, Non-informative message, Inconsistent state (a change that looks saved but isn't) |
+| **Caching and retrieving strategy** | Network falling back to cache |
+| **Storage type** | Local > Private > DB (sqflite, `cached_responses`) |
+| **Stored data type** | The last server response of the wishlist and the notifications as JSON, per user |
+| **Author** | !!!! |
+
+### EC16. Analytics events while offline **(verify)**
+
+| | |
+|---|---|
+| **Event description** | The app records analytics events (screens, listings opened, searches, messages, meeting confirmed) while there is no connection or the app crashes. |
+| **System response** | Events are written to disk first and sent in batches of 10, or every 30 s. A batch that fails stays queued for the next attempt, so no data is lost. Each event keeps the time it really happened (not the time it was sent) and a client UUID, so a retried batch never creates duplicates. |
+| **Possible anti-patterns** | Lost content (lost data), duplicated data |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Local > Private > Files (`pending.jsonl`) |
+| **Stored data type** | One JSON line per event |
+| **Author** | !!!! |
+
+
 # Eventual Connectivity Strategies
 
 ## Kotlin App
@@ -178,6 +377,8 @@ Eventual connectivity means the app keeps working when the connection drops or c
 - **Server-side Smart Matching.** Alerts live on the server, which creates the `SMART_MATCH` notification when a matching listing is published. The match is not lost if the interested student's phone is offline or the app is closed at that moment; it shows up the next time notifications load.
 - **Per-user outbox.** Each queued row stores its owner. Only that user's session sends it, so another account logging in on the same phone never posts in someone else's name.
 - **Refresh on reconnect.** When the connection returns, Home, the wishlist, the alerts and the notifications reload and the outbox is flushed immediately.
+
+
 
 # Caching Strategies
 
@@ -231,6 +432,7 @@ We chose Room for data that is structured, queried and observed (lists of listin
 
 The Room database went from version 3 to 4 with an explicit migration that creates `cached_responses` and `pending_actions`, so users who update the app keep their queued listings and messages.
 
+
 # Features implemented this sprint, by author
 
 ## Kotlin App
@@ -256,6 +458,7 @@ The Room database went from version 3 to 4 with an explicit migration that creat
 | 17 | Server-side Smart Matching | Alerts are saved on the backend (`/smart-alerts`). When a listing is published, the backend sends one `SMART_MATCH` notification to each student whose alert it matches (never to the seller). The app no longer computes match notifications on the phone. | App: `data/alerts/*`, `screens/home/AlertsScreen`, `data/AppViewModel`. Backend: `src/smart-alerts/*`, `src/materials/materials.service`, Prisma model `SmartAlert` | Daniel Diab |
 | 18 | Meeting confirmation event (BQ4) | `MEETING_CONFIRMED` is reported once, when the proposal is accepted, with its `chatRoomId`, so the analytics backend can count the messages and time before the agreement. The backend enum was extended to accept it. | `screens/chat/ChatViewModel`, `analytics/BackendEventMapper`, backend `prisma/schema.prisma` | Daniel Diab |
 | 19 | Offline wishlist and notifications | Both lists are saved per user and shown after a restart without a connection; notifications also load in the background on log-in and reconnect, so the unread badge is up to date. | `data/wishlist/WishlistRepository`, `data/notifications/NotificationRepository`, `navigation/CampusSwapApp` | Daniel Diab |
+
 
 ## Summary by person
 
