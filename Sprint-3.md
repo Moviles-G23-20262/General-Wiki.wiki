@@ -348,13 +348,13 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 | **Stored data type** | The last server response of the wishlist and the notifications as JSON, per user |
 | **Author** | !!!! |
 
-### EC16. Analytics events while offline **(verify)**
+### EC16. Analytics events while offline
 
 | | |
 |---|---|
 | **Event description** | The app records analytics events (screens, listings opened, searches, messages, meeting confirmed) while there is no connection or the app crashes. |
 | **System response** | Events are written to disk first and sent in batches of 10, or every 30 s. A batch that fails stays queued for the next attempt, so no data is lost. Each event keeps the time it really happened (not the time it was sent) and a client UUID, so a retried batch never creates duplicates. |
-| **Possible anti-patterns** | Lost content (lost data), duplicated data |
+| **Possible anti-patterns** | Lost data and duplicated data |
 | **Caching and retrieving strategy** | N/A |
 | **Storage type** | Local > Private > Files (`pending.jsonl`) |
 | **Stored data type** | One JSON line per event |
@@ -378,6 +378,46 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 - **Per-user outbox.** Each queued row stores its owner. Only that user's session sends it, so another account logging in on the same phone never posts in someone else's name.
 - **Refresh on reconnect.** When the connection returns, Home, the wishlist, the alerts and the notifications reload and the outbox is flushed immediately.
 
+## Flutter App
+
+- **Network monitoring.** A `ConnectivityService` wraps `connectivity_plus` and exposes one state (`online`, `offline`, `waitingForWifi`) as a `ValueNotifier`. The interface type alone does not prove that the server is reachable, so a `NetworkException` from `ApiClient` also sets the state to `offline`, and the next successful request returns it to 'online'. Screens listen to it to show the banners, and the app uses it to react when the connection returns. 
+
+*Why:* one source of truth, so no screen guesses its own connection state.
+
+- **Online-first with cache fallback** (Home, search, chats, inbox, meeting points, free times, wishlist, notifications, profile). The app always asks the server first and saves every successful answer. If the request fails, it shows the last saved copy and says how old it is. Every load replaces the saved copy, so sold or removed listings disappear. Copies are saved per user. 
+
+*Why:* the server is the source of truth because listings and chats change often.
+
+- **Offline-first writes with an outbox** (publishing, chat, check-in, rating, meeting proposal). The action is first written to sqflite and shown in the UI immediately. Sending it is a separate step, so the user never waits on the network and never loses what they did.
+
+*Why:* these are the actions where losing the data costs the user the most.
+
+- **Sync service.** `OutboxSyncService` flushes the outbox when the connection returns, the app comes back to the foreground (`WidgetsBindingObserver`), a retry timer with exponential backoff fires while the app is open, or a `workmanager` task runs while the app is closed (Android). Only one flush runs at a time. 
+
+*Why:* the student usually reconnects when the app is not even open.
+
+- **Clear ending for every item.** Each queued item ends as sent, retry later (no network, 5xx error, expired session) or refused (4xx error, shown with the server's reason). Messages to the same conversation stop at the first failure, so they never arrive out of order.
+
+- **Ordered delivery with dependencies.** The outbox sends listings, then messages, then exchange actions, oldest first. A rating never goes before the check-in of the same exchange.
+
+- **Idempotent retries.** Every queued item has a client UUID that is sent with the request. If a request reached the server but the answer was lost, sending it again must not create a second message or listing.
+
+- **Draft auto-save with debounce.** The new-listing form, the registration form (without passwords) and the rating are saved about 0.4 s after the user stops typing, and are restored when the screen opens again. 
+
+*Why:* the OS can kill the app at any time and the form state lives only in memory.
+
+- **Validate before sending late.** A meeting proposal saved offline is checked again before it is sent. If its time has passed, it is refused on the phone with an explanation.
+
+- **Screens follow the outbox.** Screens listen to the outbox, so a check-in, a rating or a proposal changes from saved to confirmed by itself when the sync service delivers it.
+
+- **Optimistic updates with rollback** (wishlist, notifications). The change shows immediately. If the server does not confirm it, the change is undone, and the user is told why. This is already how `MarketplaceState.toggleFavorite` works.
+
+- **Per-user outbox.** Each queued row stores its owner. Only that user's session sends it, so another account on the same phone never posts in someone else's name, and logging out never deletes another user's pending work.
+
+- **Optional mobile data.** The sync service checks the `allow_mobile_data` option before it flushes. With it off and no Wi-Fi, items wait and the user is told why.
+- **Offline session start.** If the token is stored but the network is down at launch, the app opens with the saved profile instead of the login screen, and validates the token when the connection returns.
+
+- **Refresh on reconnect.** When the connection returns, Home, the wishlist, the notifications, and the open chat reload, then the outbox is flushed immediately.
 
 
 # Caching Strategies
