@@ -1,4 +1,4 @@
-In this sprint we made CampusSwap usable on unreliable campus Wi-Fi. Every core flow now has an answer for losing the connection, and we added local storage, caching, background synchronization and concurrency strategies to support it. We also completed features started in Sprint 2: the real backend chat, account registration and form validation.
+In this sprint we made CampusSwap usable on unreliable campus Wi-Fi. Every core flow now has an answer for losing the connection, from browsing and publishing to chatting, confirming the exchange and rating the other student. To support it we added local storage, caching, background synchronization and concurrency strategies. We also completed features started in Sprint 2: the real backend chat, account registration, form validation and server-side Smart Matching.
 
 # Eventual Connectivity Scenarios
 
@@ -58,25 +58,25 @@ Eventual connectivity means the app keeps working when the connection drops or c
 
 | | |
 |---|---|
-| **Event description** | The user opens a chat or the conversations inbox while offline. |
-| **System response** | Instead of an infinite spinner, the screen shows an offline state. Messages still waiting to be sent are shown from the outbox. The thread refreshes when the connection comes back. |
-| **Possible anti-patterns** | Stuck progress notification, Blocked application |
-| **Caching and retrieving strategy** | N/A |
-| **Storage type** | Local > Private > DB (outbox only) |
-| **Stored data type** | Pending messages |
-| **Author** | Carla González Mina |
+| **Event description** | The user opens a chat or the conversations inbox while offline, even right after restarting the app. |
+| **System response** | The chat shows the conversation as it was the last time it loaded, with the counterpart's name, and the banner says *"You're offline. Showing this conversation as it was 10 min ago. New messages are sent when you reconnect."* The inbox does the same (*"Showing your conversations as they were 10 min ago"*). Messages still waiting in the outbox appear after the saved ones. The saved copy never marks messages as read and never shows an old unread count. If nothing was ever saved for that chat, the screen shows an offline state instead of an infinite spinner. Everything refreshes on its own when the connection returns. |
+| **Possible anti-patterns** | Lost content (empty chat), Stuck progress notification, Blocked application, Non-informative message |
+| **Caching and retrieving strategy** | Network falling back to cache |
+| **Storage type** | Local > Private > DB (Room, tables `cached_responses` and `pending_messages`) |
+| **Stored data type** | The last server response of each thread, of the inbox and of the counterpart's name, as JSON, keyed by user and listing, with the time it was saved |
+| **Author** | Carla González Mina (offline state), Daniel Diab (saved threads and inbox) |
 
-### EC6. Meeting points without a connection
+### EC6. Meeting points and free times without a connection
 
 | | |
 |---|---|
-| **Event description** | The user opens the meeting point screen and the meeting points can't be downloaded. |
-| **System response** | The app uses the last meeting points it loaded, or the pre-mapped safe campus points bundled with the app, so the user can still pick a place. |
-| **Possible anti-patterns** | Lost content (blank map), Blocked application |
+| **Event description** | The user opens the meeting point screen and the meeting points or the shared free times can't be downloaded. |
+| **System response** | The app uses the meeting points loaded in this session or, after a restart, the copy saved on the phone, and only then the pre-mapped safe campus points bundled with the app. The screen says *"Offline: showing the campus zones saved on this phone."* The shared free times also come from the last saved copy, without the ones that already passed, so the user can still pick a place and a time and propose the meeting (see EC11). |
+| **Possible anti-patterns** | Lost content (blank map, no times), Blocked application |
 | **Caching and retrieving strategy** | Network falling back to cache, then to bundled data |
-| **Storage type** | Local > Private > Cache (memory) + bundled app data |
-| **Stored data type** | List of meeting points |
-| **Author** | Carla González Mina |
+| **Storage type** | Local > Private > DB (Room, `cached_responses`) + bundled app data |
+| **Stored data type** | List of meeting points (shared by every account) and the free times of each listing (per user) as JSON |
+| **Author** | Carla González Mina (bundled points and offline state), Daniel Diab (saved copy and free times) |
 
 ### EC7. Analytics events while offline
 
@@ -102,17 +102,82 @@ Eventual connectivity means the app keeps working when the connection drops or c
 | **Stored data type** | N/A |
 | **Author** | Daniel Diab |
 
+### EC9. Confirming the exchange at the meeting point without a connection
+
+| | |
+|---|---|
+| **Event description** | The buyer is at the meeting point and taps *"I'm here — confirm with GPS"* (or confirms by hand), but the phone has no signal, which is common inside buildings. |
+| **System response** | The GPS check still runs on the phone. The confirmation, with the measured coordinates, is saved and the screen says *"You're at the spot, but offline. The confirmation is saved on your phone and sent as soon as you reconnect."* The rating step is unlocked right away. When there is a connection, the background job places and completes the order on the server (`POST /exchanges/{id}/complete`) and the screen changes to *Confirmed* on its own, even if the user left it. If the server refuses it, the screen shows the server's reason once and lets the user try again. |
+| **Possible anti-patterns** | Lost content (lost confirmation), Blocked application, Stuck progress notification |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Local > Private > DB (Room, table `pending_actions`) |
+| **Stored data type** | One row per action: kind `CHECK_IN`, listing, owner, JSON payload (buyer, seller, price, meeting point, latitude, longitude), attempts, failure reason |
+| **Author** | Daniel Diab |
+
+### EC10. Rating the other student without a connection
+
+| | |
+|---|---|
+| **Event description** | After the exchange, the user writes the rating (stars, tags, review) and taps *Send rating* while offline. |
+| **System response** | The rating is saved on the phone and the screen says *"You're offline. Your rating is saved on your phone and sent as soon as you reconnect."* It is sent after the check-in of the same exchange, never before, because the server only accepts ratings for completed exchanges. If the app is restarted, the written rating is shown again from the saved copy. When it is delivered, the message changes to *"Saved — it now counts toward their rating."* |
+| **Possible anti-patterns** | Lost content (lost review text), Non-informative message |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Local > Private > DB (Room, table `pending_actions`) |
+| **Stored data type** | One row with kind `RATING` and a JSON payload (rated user, stars, tags, review, confirmed condition) |
+| **Author** | Daniel Diab |
+
+### EC11. Proposing a meeting point without a connection
+
+| | |
+|---|---|
+| **Event description** | The user picks a meeting point and a free time and taps *Propose* while offline. |
+| **System response** | The proposal is saved and the user goes back to the chat, where it appears as their own message (*"Meeting proposal: Library, Mon 5 Oct 12:00 – 13:00"*) with the cloud icon. When there is a connection it is sent (`POST /meeting-proposals`) and replaced by the real proposal card. Before sending, the app checks the time hasn't already passed. If it has, the message says *"Meeting proposal not sent: That time already passed before you got back online. Propose a new one."* |
+| **Possible anti-patterns** | Lost content, Non-informative message, outdated data sent as if it were current |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Local > Private > DB (Room, table `pending_actions`) |
+| **Stored data type** | One row with kind `PROPOSAL` and a JSON payload (meeting point, time slot with ISO start and end) |
+| **Author** | Daniel Diab |
+
+### EC12. Seeing photos without a connection
+
+| | |
+|---|---|
+| **Event description** | The user scrolls listings or opens a chat with photos while offline, including after closing the app. |
+| **System response** | Photos that were seen before load from the phone, with no spinner and no data use. A listing photo that was never downloaded shows the category placeholder instead of an empty box. |
+| **Possible anti-patterns** | Lost content (empty images), Stuck progress notification |
+| **Caching and retrieving strategy** | Cache, then network |
+| **Storage type** | Local > Private > Cache (memory `LruCache` + files in `cacheDir/images`) |
+| **Stored data type** | Decoded bitmaps in memory and the original image bytes on disk, one file per URL |
+| **Author** | Daniel Diab |
+
+### EC13. Wishlist, notifications and smart alerts without a connection
+
+| | |
+|---|---|
+| **Event description** | The user opens the wishlist, the notifications or the alerts screen while offline, even after restarting the app. |
+| **System response** | Each screen shows the copy saved the last time it loaded. Notifications say *"You're offline. Showing the last notifications we loaded."* Alerts say *"You're offline. These are the alerts saved on this phone; changes need a connection."* Changes to alerts show up immediately. If the server can't save one, it is undone and the screen says *"We couldn't save that change to your alerts. Check your connection and try again."* |
+| **Possible anti-patterns** | Lost content, Non-informative message, Inconsistent state (a change that looks saved but isn't) |
+| **Caching and retrieving strategy** | Network falling back to cache |
+| **Storage type** | Local > Private > DB (Room, `cached_responses`) |
+| **Stored data type** | Last server response of the wishlist, notifications and alerts as JSON, per user |
+| **Author** | Daniel Diab |
+
 # Eventual Connectivity Strategies
 
 ## Kotlin App
 
 - **Network monitoring.** `NetworkConnectivityObserver` listens to Android's `ConnectivityManager` default network and exposes `isOnline` as a `StateFlow`. The UI collects it to show offline banners in Home, Sell and Chat, and the app uses it to react when the connection comes back.
-- **Online-first with cache fallback (Home, meeting points).** The app always asks the server first. If that fails, it shows the last saved copy and says how old it is.
-- **Offline-first writes with an outbox (publishing, chat).** User actions are first written to Room and shown in the UI immediately. Sending them is a separate step, so the user never waits on the network or loses what they did.
+- **Online-first with cache fallback (Home, chats, inbox, meeting points, free times, wishlist, notifications, alerts).** The app always asks the server first and saves every successful answer. If the request fails, it shows the last saved copy and says how old it is. Copies are saved per user, so another account on the same phone never sees them.
+- **Offline-first writes with an outbox (publishing, chat, check-in, rating, meeting proposal).** User actions are first written to Room and shown in the UI immediately. Sending them is a separate step, so the user never waits on the network or loses what they did.
 - **Background synchronization with WorkManager.** `OutboxWorker` runs only with a `CONNECTED` network constraint. It retries with exponential backoff and survives app restarts and reboots, so queued items are sent even if the app is closed when the signal returns. The work is unique (`APPEND_OR_REPLACE`), so a sync that is already running is never duplicated.
 - **Clear ending for every item.** Each queued item ends as *sent* (removed), *retry later* (no network, 5xx, expired session) or *refused* (4xx, shown with the server's reason). Messages to the same conversation stop at the first failure, so they never arrive out of order.
+- **Ordered delivery.** The outbox sends listings, then messages, then exchange actions, oldest first, and stops at the first one that must wait. A rating never reaches the server before the check-in of the same exchange.
+- **Validate before sending late.** A meeting proposal saved offline is checked again before it is sent; if its time already passed, it is refused on the phone with an explanation instead of sending an outdated proposal.
+- **Screens follow the outbox.** Screens observe the outbox tables, so a check-in, a rating or a proposal changes from *saved* to *confirmed* by itself when the background job delivers it.
+- **Optimistic updates with rollback (smart alerts).** Creating, pausing or deleting an alert shows up immediately. If the server doesn't confirm it, the change is undone and the user is told why.
+- **Server-side Smart Matching.** Alerts live on the server, which creates the `SMART_MATCH` notification when a matching listing is published. The match is not lost if the interested student's phone is offline or the app is closed at that moment; it shows up the next time notifications load.
 - **Per-user outbox.** Each queued row stores its owner. Only that user's session sends it, so another account logging in on the same phone never posts in someone else's name.
-- **Refresh on reconnect.** When the connection returns, Home reloads its listings and the outbox is flushed immediately.
+- **Refresh on reconnect.** When the connection returns, Home, the wishlist, the alerts and the notifications reload and the outbox is flushed immediately.
 
 # Caching Strategies
 
@@ -121,9 +186,12 @@ Eventual connectivity means the app keeps working when the connection drops or c
 | Where | Strategy | Tool | Why | Author |
 |---|---|---|---|---|
 | Home listings | Network falling back to cache. Every successful response replaces the cache, so sold or removed listings disappear. | Room (`cached_materials`) | Listings change often, so the server is the source of truth. The cache only guarantees the feed is never empty offline and keeps the same order as the server. | Daniel Diab |
-| Chat photos | Cache first, then network. Each URL is downloaded once per session. | In-memory map of `ImageBitmap` (`RemoteImage`) | Scrolling a conversation shouldn't download the same photo again, which saves mobile data and battery. | Carla González Mina |
-| Meeting points | Network falling back to the last response, then to bundled data | In-memory repository cache + bundled points | Safe campus spots rarely change, and the meeting flow must always offer a place. | Carla González Mina |
-| Notifications | Network falling back to the last response for the same user | In-memory repository cache | Notifications stay visible after a failed refresh, and are never shown to another user. | Carla González Mina |
+| Photos (listings and chat) | Cache, then network, in two levels: memory, then disk, then download. | `LruCache` with 1/8 of the heap, sized by each bitmap's bytes, + disk cache of 50 MB in `cacheDir/images` that removes the least recently used files (`ImageCache`, `ImageDiskCache`) | Scrolling shouldn't download or decode the same photo again, which saves mobile data, battery and memory, and photos seen before still show offline. Photos are reduced to 1080 px before going into memory, and only bytes that decode as an image are saved to disk. | Daniel Diab |
+| Chat threads, inbox and counterpart name | Network falling back to the last response for the same user | Room (`cached_responses`) | A conversation must be readable offline, but the server is the source of truth, so every load replaces the saved copy. | Daniel Diab |
+| Meeting points | Network falling back to the session copy, then to the saved copy, then to bundled data | In-memory copy + Room (`cached_responses`) + bundled points | Safe campus spots rarely change, and the meeting flow must always offer a place. | Carla González Mina, Daniel Diab |
+| Free times for a meeting | Network falling back to the last response, minus the times already past | Room (`cached_responses`) | Lets the user propose a meeting offline without offering a time that is already over. | Daniel Diab |
+| Notifications | Network falling back to the session copy, then to the saved copy for the same user | In-memory copy + Room (`cached_responses`) | Notifications stay visible after a failed refresh or a restart, and are never shown to another user. | Carla González Mina, Daniel Diab |
+| Wishlist and smart alerts | Network falling back to the last response for the same user | Room (`cached_responses`) | The user can check what they saved and what they are waiting for, even offline. | Daniel Diab |
 
 # Multi-Threading / Concurrency Strategies
 
@@ -131,14 +199,17 @@ Eventual connectivity means the app keeps working when the connection drops or c
 
 Android allows real multi-threading. We use **Kotlin coroutines** with dispatchers so the main (UI) thread only renders, and any work that may block runs on another thread.
 
-- **`Dispatchers.Default` for CPU work.** Mapping server DTOs to Room entities and to UI models runs on Default (`MaterialRepository`), so large lists don't freeze scrolling.
-- **`Dispatchers.IO` for blocking I/O.** Image downloads and decoding (`RemoteImage`) and session persistence (`SessionManager` scope) run on IO.
+- **`Dispatchers.Default` for CPU work.** Mapping server DTOs to Room entities and to UI models (`MaterialRepository`), and turning saved responses to and from JSON (`ResponseCache`), run on Default, so large lists and long threads don't freeze scrolling.
+- **`Dispatchers.IO` for blocking I/O.** Image downloads, disk reads and decoding (`ImageCache`) and session persistence (`SessionManager` scope) run on IO.
+- **One download per image, shared by everyone who asks.** When several cards ask for the same photo at once, `ImageCache` keeps the download in progress in a `ConcurrentHashMap<String, Deferred>` and every caller awaits the same job. The job runs in the cache's own `SupervisorJob` scope, so a card that scrolls away doesn't cancel the download for the others.
+- **Thread-safe caches.** `LruCache` is safe across threads. The disk cache uses `@Synchronized` methods, and writes go to a temporary file that is then renamed, so a photo is never half-written if the app dies.
 - **Room's own executor.** All DAO calls are `suspend` functions or `Flow`s, so Room runs them off the main thread and the UI observes the outbox reactively.
 - **Reactive streams (`Flow` / `StateFlow`).** The network state, the outbox tables and the chat state are streams. The ViewModels collect them in `viewModelScope`, and Compose recomposes only what changed.
-- **Background worker (WorkManager + `CoroutineWorker`).** Outbox sync runs outside the UI lifecycle, in its own worker thread, with constraints and retries managed by the OS.
+- **Background worker (WorkManager + `CoroutineWorker`).** Outbox sync runs outside the UI lifecycle, in its own worker thread, with constraints and retries managed by the OS. It sends items one by one, in order, so actions that depend on each other never race.
 - **Debouncing with `collectLatest`.** Draft auto-save waits 400 ms after the user stops typing, and cancels the previous pending write, instead of writing to disk on every key.
 - **Periodic polling in a coroutine.** The open chat refreshes on a timer inside `viewModelScope`, and the job is cancelled when the screen closes.
 - **Batching.** Analytics events are sent in batches by size or time instead of one request per event.
+- **Reacting to memory pressure.** When the app goes to the background (`onTrimMemory`), half of the image memory cache is released; the disk copy stays.
 - **Thread-safe callbacks.** The `ConnectivityManager` callback runs on a system thread and only writes to a `StateFlow`, which is safe to read from the main thread.
 
 # Local Storage Strategies
@@ -148,11 +219,17 @@ Android allows real multi-threading. We use **Kotlin coroutines** with dispatche
 | Type | What is stored | Tool | Feature | Author |
 |---|---|---|---|---|
 | **Local > Private > DB** | Cached listings (`cached_materials`), queued listings (`pending_listings`), queued chat messages (`pending_messages`) | Room (SQLite) + KSP | Offline Home, offline publishing, offline chat | Daniel Diab |
+| **Local > Private > DB** | Queued check-ins, ratings and meeting proposals (`pending_actions`, payload as JSON) | Room (SQLite) | Offline exchange steps | Daniel Diab |
+| **Local > Private > DB** | Last server response per user and screen: chat threads, inbox, free times, meeting points, wishlist, notifications, alerts (`cached_responses`) | Room (SQLite) + Gson | Offline chats and saved copies | Daniel Diab |
 | **Local > Private > Preferences** | Session (JWT, user id, email, name) | Jetpack DataStore (`session`) | Persistent login | Carla González Mina |
 | **Local > Private > Preferences** | Unfinished listing draft as JSON | Jetpack DataStore (`sell_draft`) + Gson | Sell draft auto-save | Daniel Diab |
 | **Local > Private > Files** | Pending analytics events (`pending.jsonl`) | App-specific files | Analytics pipeline | Daniel Diab |
+| **Local > Private > Files** | Photos for listings being published offline (`listing-photos`) | App-specific files (`filesDir`) | Offline publishing with photos | Santiago Bernal |
+| **Local > Private > Cache** | Downloaded photos, one file per URL (SHA-256 name), max 50 MB | `cacheDir/images` | Photos offline | Daniel Diab |
 
-We chose Room for data that is structured, queried and observed (lists of listings and messages with states). DataStore is for small key-value data that is read whole: the session and a single draft. A file is for an append-only log of events.
+We chose Room for data that is structured, queried and observed (lists of listings, messages and pending actions with states). For saved copies of server answers, `cached_responses` keeps one JSON row per user and screen: they are always read whole, so a table per screen would add no value. DataStore is for small key-value data that is read whole: the session and a single draft. A file is for an append-only log of events. Downloaded photos go to `cacheDir`, because Android may delete them when space is low and the app can always download them again.
+
+The Room database went from version 3 to 4 with an explicit migration that creates `cached_responses` and `pending_actions`, so users who update the app keep their queued listings and messages.
 
 # Features implemented this sprint, by author
 
@@ -169,14 +246,21 @@ We chose Room for data that is structured, queried and observed (lists of listin
 | 7 | Sell draft auto-save | The draft is saved to DataStore while typing and restored when the form is opened again. | `data/local/DraftStore`, `screens/sell/SellScreen` | Daniel Diab |
 | 8 | Real chat with the backend | Replaces the simulated chat: messages and meeting proposals come from `/chatrooms` and `/messages`, the open thread refreshes by polling, and messages are sent through the offline outbox. | `data/ChatRepository`, `data/ChatRoomRepository`, `data/remote/ChatRoomsApi`, `data/remote/MessagesApi`, `screens/chat/ChatViewModel`, `screens/chat/ChatScreen` | Carla González Mina |
 | 9 | Conversations inbox | List of the user's conversations with the last message and unread count, so sellers can open and answer conversations. | `data/ConversationsRepository`, `screens/chat/ConversationsViewModel`, `screens/chat/MessagesScreen` | Carla González Mina |
-| 10 | Photos in the chat | Send a photo from the camera or the gallery; it is uploaded with `POST /uploads` and shown with an in-memory image cache. | `data/remote/UploadsApi`, `components/RemoteImage`, `screens/chat/ChatScreen`, `res/xml/file_paths.xml` | Carla González Mina |
+| 10 | Photos in the chat | Send a photo from the camera or the gallery; it is uploaded with `POST /uploads` and shown in the thread. | `data/remote/UploadsApi`, `components/RemoteImage`, `screens/chat/ChatScreen`, `res/xml/file_paths.xml` | Carla González Mina |
 | 11 | Campus map | The meeting point screen draws the real campus, with buildings, streets, paths and green areas. | `screens/meeting/CampusGeometry`, `screens/meeting/CampusMapProjection`, `res/raw/campus_buildings.json`, `screens/meeting/MeetingPointScreen` | Carla González Mina |
 | 12 | Shared meeting point | The other person is anchored to a meeting point both sides can see, and the screen explains the point that is on screen. | `data/location/CounterpartLocationSource`, `screens/meeting/MeetingPointViewModel`, `domain/MeetingPointRanking` | Carla González Mina |
 | 13 | Contact-seller event | The first chat message is reported to the backend as contacting the seller, completing the data for BQ2. | `analytics/AnalyticsEvent`, `analytics/BackendEventMapper`, `screens/chat/ChatViewModel` | Carla González Mina |
+| 14 | Offline chats and inbox | Every chat thread, the inbox and the counterpart's name are saved per user, and shown offline with their age; saved copies never mark messages as read. | `data/local/ResponseCache`, `data/ChatRepository`, `data/ConversationsRepository`, `screens/chat/*` | Daniel Diab |
+| 15 | Offline exchange steps | Check-in, rating and meeting proposal are queued in `pending_actions` and sent in order by the outbox; the screens change to *confirmed* by themselves when they are delivered. Free times are saved so a meeting can be proposed offline. | `data/sync/PendingActions`, `data/sync/OutboxSync`, `data/sync/OutboxRepository`, `screens/rating/*`, `screens/meeting/MeetingPointViewModel`, `data/MeetingProposalRepository` | Daniel Diab |
+| 16 | Two-level photo cache | Memory `LruCache` plus a 50 MB disk cache, one shared download per photo, 1080 px reduction and 10 s timeouts. Used by listings and chat photos. | `data/local/ImageCache`, `data/local/ImageDiskCache`, `components/RemoteImage`, `CampusSwapApplication` | Daniel Diab |
+| 17 | Server-side Smart Matching | Alerts are saved on the backend (`/smart-alerts`). When a listing is published, the backend sends one `SMART_MATCH` notification to each student whose alert it matches (never to the seller). The app no longer computes match notifications on the phone. | App: `data/alerts/*`, `screens/home/AlertsScreen`, `data/AppViewModel`. Backend: `src/smart-alerts/*`, `src/materials/materials.service`, Prisma model `SmartAlert` | Daniel Diab |
+| 18 | Meeting confirmation event (BQ4) | `MEETING_CONFIRMED` is reported once, when the proposal is accepted, with its `chatRoomId`, so the analytics backend can count the messages and time before the agreement. The backend enum was extended to accept it. | `screens/chat/ChatViewModel`, `analytics/BackendEventMapper`, backend `prisma/schema.prisma` | Daniel Diab |
+| 19 | Offline wishlist and notifications | Both lists are saved per user and shown after a restart without a connection; notifications also load in the background on log-in and reconnect, so the unread badge is up to date. | `data/wishlist/WishlistRepository`, `data/notifications/NotificationRepository`, `navigation/CampusSwapApp` | Daniel Diab |
 
 ## Summary by person
 
 | Author | Features owned |
 |---|---|
-| **Daniel Diab** | Account registration, input validation and limits, copy/paste blocking, filled bottom-bar icons, offline Home (Room cache, network monitor, banners), offline publishing (outbox and WorkManager), sell draft auto-save |
-| **Carla González Mina** | Real chat with the backend, conversations inbox, photos in the chat with image cache, campus map, shared meeting point, contact-seller analytics event |
+| **Daniel Diab** | Account registration, input validation and limits, copy/paste blocking, filled bottom-bar icons, offline Home (Room cache, network monitor, banners), offline publishing (outbox and WorkManager), sell draft auto-save, offline chats and inbox, offline exchange steps (check-in, rating, proposal), two-level photo cache, server-side Smart Matching (app and backend), meeting confirmation event, offline wishlist and notifications |
+| **Carla González Mina** | Real chat with the backend, conversations inbox, photos in the chat, campus map, shared meeting point, contact-seller analytics event |
+
