@@ -548,35 +548,49 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 | 19 | Offline wishlist and notifications | Both lists are saved per user and shown after a restart without a connection; notifications also load in the background on log-in and reconnect, so the unread badge is up to date. | `data/wishlist/WishlistRepository`, `data/notifications/NotificationRepository`, `navigation/CampusSwapApp` | Daniel Diab |
 
 
+## Summary by person Kotlin
+
+| Author | Features owned |
+|---|---|
+| **Daniel Diab** | Account registration, input validation and limits, copy/paste blocking, filled bottom-bar icons, offline Home (Room cache, network monitor, banners), offline publishing (outbox and WorkManager), sell draft auto-save, offline chats and inbox, offline exchange steps (check-in, rating, proposal), two-level photo cache, server-side Smart Matching (app and backend), meeting confirmation event, offline wishlist and notifications |
+| **Carla González Mina** | Real chat with the backend, conversations inbox, photos in the chat, campus map, shared meeting point, contact-seller analytics event |
+
+
+## Summary by person Flutter
+| # | Feature | Files | Author |
+|---|---|---|---|
+| 1 | Local database and response cache | `lib/Data/local/app_database.dart`, `lib/Data/local/response_cache.dart` | Sabrina Noguera |
+| 2 | LRU memory cache | `lib/core/cache/lru_cache.dart` | Sabrina Noguera |
+| 3 | Offline Home | `lib/Presentation/Screens/home_screen.dart`, `lib/Presentation/State Management/marketplace_state.dart` | Sabrina Noguera |
+| 4 | Outbox and sync service | `lib/Data/sync/outbox_store.dart`, `lib/Data/sync/outbox_sync_service.dart` | Sabrina Noguera |
+| 5 | Offline chat | `lib/Presentation/State Management/chat_state.dart`, `lib/Presentation/Screens/chat_view.dart` | Sabrina Noguera |
+| 6 | Saved chats and inbox | `lib/Presentation/Screens/messages_screen.dart` | Sabrina Noguera |
+| 7 | Sell draft and offline publishing | `lib/Presentation/Screens/new_listing_smart_screen.dart`, `lib/Data/local/pending_listing_store.dart`, `lib/core/isolates/photo_compressor.dart` | Sabrina Noguera |
+| 8 | Registration draft | `lib/Presentation/Screens/register_screen.dart` | Sabrina Noguera |
+| 9 | Photo cache | `lib/Presentation/Widgets/cached_photo.dart` | Sabrina Noguera |
+| 10 | BQ4 insight and `MEETING_CONFIRMED` | `lib/Presentation/Widgets/conversation_insight_card.dart` | Sabrina Noguera |
+
+
+
+PARA QUE ELIJAN SI QUIEREN FLUTTER
 ## Flutter App
 
 | # | Feature | What it does | Files | Author |
 |:-:|---|---|---|---|
 | 1 | Connectivity state and offline banners | Extends the existing connectivity state with the kind of connection, and shows the same offline banner in Home, chat, wishlist, and notifications (before, only Search had one); screens refresh when the connection returns. | `lib/Presentation/State Management/connectivity_state.dart`, `lib/Data/data_sources/connectivity_data_source.dart`, `lib/Presentation/Widgets/offline_banner.dart` | !!!!! |
 | 2 | Local database and response cache | sqflite database with `pending_messages`, `pending_listings`, `pending_actions` and `cached_responses`, and a cache that saves every server answer per user. | `lib/Data/local/app_database.dart`, `lib/Data/local/response_cache.dart` | !!!!! |
-| 3 | Offline Home and search | Home and search show the saved listings with the age of the copy, and a "Waiting for connection" message. | `lib/Presentation/State Management/marketplace_state.dart`, `lib/Presentation/Screens/home_screen.dart`, `lib/Presentation/Screens/search_screen.dart` | Sabrina Noguera. |
-| 4 | Offline publishing | Listings and photos are queued and published by the sync service, with "Waiting to publish" and "Not published" states. | `lib/Data/local/pending_listing_store.dart`, `lib/Presentation/Screens/new_listing_smart_screen.dart`, `lib/Presentation/ViewModels/smart_listing_view_model.dart` | Sabrina Noguera. |
-| 5 | Sell form draft | The form saves itself while typing and is restored. | `lib/Data/local/draft_store.dart`, `lib/Presentation/Screens/new_listing_smart_screen.dart` | Sabrina Noguera. |
+
 | 6 | Registration draft and offline messages | Registration data (without passwords) survives a closed app; login and registration explain the lack of connection. | `lib/Presentation/Screens/register_screen.dart`, `lib/Presentation/Screens/login_screen.dart` | !!!!! |
 | 7 | Offline session start | The app opens with the saved profile when there is no connection at launch. | `lib/Data/Repositories/auth_repository_impl.dart`, `lib/Domain/use_cases/restore_session_use_case.dart` | !!!!! |
-| 8 | Offline chat with outbox | Messages appear at once with a clock icon, wait in the outbox and are sent in order. | `lib/Data/local/pending_message_store.dart`, `lib/Presentation/State Management/chat_state.dart`, `lib/Presentation/Screens/chat_view.dart` | Sabrina Noguera. |
+
 | 9 | Offline chats and inbox | Threads and inbox are saved per user and shown offline with their age; the saved copy never marks messages as read. | `lib/Presentation/State Management/chat_state.dart`, `lib/Presentation/Screens/messages_screen.dart` | !!!!! |
 | 10 | Offline exchange steps | Check-in, rating and meeting proposal are queued in `pending_actions` and sent in order; the screens change to confirmed by themselves. | `lib/Data/sync/pending_actions.dart`, `lib/Presentation/Screens/complete_exchange_screen.dart`, `lib/Presentation/Screens/meeting_point_screen.dart` | `<Author>` |
 | 11 | Rating draft | Stars, tags and review are saved while the user writes. | `lib/Presentation/Screens/complete_exchange_screen.dart`, `lib/Data/local/draft_store.dart` | `<Author>` |
 | 12 | Offline meeting points and free times | Saved copy, then bundled campus zones; free times without the slots already past. | `lib/Data/Repositories/meetup_repositories_impl.dart`, `assets/campus_zones.json` | !!!!! |
 | 13 | Sync service | Flushes the outbox when the connection returns, when the app resumes, on a backoff timer and with `workmanager`; one flush at a time. | `lib/Data/sync/outbox_sync_service.dart`, `lib/main.dart` | !!!!! |
-| 14 | Optional mobile data | Profile setting that lets the sync use mobile data; off by default, with a "Send now" option. | `lib/Presentation/Screens/profile_screen.dart`, `lib/Data/data_sources/connectivity_data_source.dart` | Sabrina Noguera. |
+
 | 15 | Photo cache | Memory and disk cache for listing and chat photos, with a placeholder when a photo was never downloaded. | `lib/Presentation/Widgets/cached_photo.dart` (replaces the `Image.network` calls) | !!!!! |
 | 16 | Offline wishlist and notifications | Both lists are saved per user and shown after a restart without a connection. | `lib/Presentation/State Management/marketplace_state.dart`, `lib/Presentation/State Management/account_state.dart` | !!!!! |
 | 17 | Offline analytics queue | Events written to disk first, sent in batches, with the real event time and a UUID. | `lib/Data/Repositories/analytics_event_repository_impl.dart`, `lib/Domain/use_cases/track_event_use_case.dart` | !!!!! |
 
-
-
-
-## Summary by person
-
-| Author | Features owned |
-|---|---|
-| **Daniel Diab** | Account registration, input validation and limits, copy/paste blocking, filled bottom-bar icons, offline Home (Room cache, network monitor, banners), offline publishing (outbox and WorkManager), sell draft auto-save, offline chats and inbox, offline exchange steps (check-in, rating, proposal), two-level photo cache, server-side Smart Matching (app and backend), meeting confirmation event, offline wishlist and notifications |
-| **Carla González Mina** | Real chat with the backend, conversations inbox, photos in the chat, campus map, shared meeting point, contact-seller analytics event |
 
