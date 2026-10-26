@@ -599,16 +599,13 @@ PARA QUE ELIJAN SI QUIEREN FLUTTER
 |:-:|---|---|---|---|
 | 1 | Connectivity state and offline banners | Extends the existing connectivity state with the kind of connection, and shows the same offline banner in Home, chat, wishlist, and notifications (before, only Search had one); screens refresh when the connection returns. | `lib/Presentation/State Management/connectivity_state.dart`, `lib/Data/data_sources/connectivity_data_source.dart`, `lib/Presentation/Widgets/offline_banner.dart` | !!!!! |
 | 2 | Local database and response cache | sqflite database with `pending_messages`, `pending_listings`, `pending_actions` and `cached_responses`, and a cache that saves every server answer per user. | `lib/Data/local/app_database.dart`, `lib/Data/local/response_cache.dart` | !!!!! |
-
 | 6 | Registration draft and offline messages | Registration data (without passwords) survives a closed app; login and registration explain the lack of connection. | `lib/Presentation/Screens/register_screen.dart`, `lib/Presentation/Screens/login_screen.dart` | !!!!! |
 | 7 | Offline session start | The app opens with the saved profile when there is no connection at launch. | `lib/Data/Repositories/auth_repository_impl.dart`, `lib/Domain/use_cases/restore_session_use_case.dart` | !!!!! |
-
 | 9 | Offline chats and inbox | Threads and inbox are saved per user and shown offline with their age; the saved copy never marks messages as read. | `lib/Presentation/State Management/chat_state.dart`, `lib/Presentation/Screens/messages_screen.dart` | !!!!! |
 | 10 | Offline exchange steps | Check-in, rating and meeting proposal are queued in `pending_actions` and sent in order; the screens change to confirmed by themselves. | `lib/Data/sync/pending_actions.dart`, `lib/Presentation/Screens/complete_exchange_screen.dart`, `lib/Presentation/Screens/meeting_point_screen.dart` | `<Author>` |
 | 11 | Rating draft | Stars, tags and review are saved while the user writes. | `lib/Presentation/Screens/complete_exchange_screen.dart`, `lib/Data/local/draft_store.dart` | `<Author>` |
 | 12 | Offline meeting points and free times | Saved copy, then bundled campus zones; free times without the slots already past. | `lib/Data/Repositories/meetup_repositories_impl.dart`, `assets/campus_zones.json` | !!!!! |
 | 13 | Sync service | Flushes the outbox when the connection returns, when the app resumes, on a backoff timer and with `workmanager`; one flush at a time. | `lib/Data/sync/outbox_sync_service.dart`, `lib/main.dart` | !!!!! |
-
 | 15 | Photo cache | Memory and disk cache for listing and chat photos, with a placeholder when a photo was never downloaded. | `lib/Presentation/Widgets/cached_photo.dart` (replaces the `Image.network` calls) | !!!!! |
 | 16 | Offline wishlist and notifications | Both lists are saved per user and shown after a restart without a connection. | `lib/Presentation/State Management/marketplace_state.dart`, `lib/Presentation/State Management/account_state.dart` | !!!!! |
 | 17 | Offline analytics queue | Events written to disk first, sent in batches, with the real event time and a UUID. | `lib/Data/Repositories/analytics_event_repository_impl.dart`, `lib/Domain/use_cases/track_event_use_case.dart` | !!!!! |
