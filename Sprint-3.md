@@ -274,7 +274,7 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 | **Caching and retrieving strategy** | Network falling back to cache, then to bundled data |
 | **Storage type** | Local > Private > DB (sqflite, `cached_responses`) + bundled app asset (`assets/campus_zones.json`) |
 | **Stored data type** | The zone list (shared by every account) and the free times of each chat (per user) as JSON |
-| **Author** | !!!!! |
+| **Author** | Angie Gutiérrez |
 
 ### EC10. Confirming the exchange at the meeting point without a connection
 
@@ -441,8 +441,8 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 | Home listings and search | Network falling back to cache. Every successful response replaces the cache, so sold or removed listings disappear. | sqflite (`cached_responses`) | Listings change often, so the server is the source of truth. The cache only guarantees the feed and the search are never empty offline. | Sabrina Noguera. |
 | Photos (listings and chat) | Cache, then network, in two levels: memory, then disk, then download. | Flutter `ImageCache` (size set at start-up) + `cached_network_image` / `flutter_cache_manager` (limit of 200 files, 30 days) | Scrolling should not download or decode the same photo again. It saves mobile data, battery and memory, and photos seen before still show offline. | Sabrina Noguera |
 | Chat threads, inbox and counterpart name | Network falling back to the last response for the same user. | sqflite (`cached_responses`) | A conversation must be readable offline, but the server is the source of truth, so every load replaces the saved copy. | Sabrina Noguera |
-| Meeting points | Network falling back to the session copy, then to the saved copy, then to bundled data. | In-memory copy + sqflite + `assets/campus_zones.json` | Safe campus zones rarely change, and the meeting flow must always offer a place. | Sabrina Noguera. |
-| Free times for a meeting | Network falling back to the last response, minus the times already past. | sqflite (`cached_responses`) | Lets the user propose a meeting offline without offering a time that is already over. | !!!!! |
+| Meeting points | Network falling back to the session copy, then to the saved copy, then to bundled data. | In-memory copy + sqflite + `assets/campus_zones.json` | Safe campus zones rarely change, and the meeting flow must always offer a place. | Sabrina Noguera, Angie Gutiérrez |
+| Free times for a meeting | Network falling back to the last response, minus the times already past. | sqflite (`cached_responses`) | Lets the user propose a meeting offline without offering a time that is already over. | Angie Gutiérrez |
 | Wishlist and notifications | Network falling back to the last response for the same user. | sqflite (`cached_responses`) | They stay visible after a failed refresh or a restart and are never shown to another user. | Andrés Botero |
 | Signed-in profile | Network falling back to the last saved profile. | sqflite (`cached_responses`) + secure storage for the token | Lets the app open offline with a valid session. | Andrés Botero |
 
@@ -482,6 +482,7 @@ Dart runs your code in one thread per isolate (the UI isolate), with an event lo
 - **Background task (`workmanager`).** The sync runs outside the app lifecycle, in its own isolate, with a "network connected" constraint and OS-managed retries. That isolate has to build its own database connection, `ApiClient` and token. On iOS the system decides when background tasks run, so there the sync is guaranteed only when the app is open or comes to the foreground.
 - **Batching.** Analytics events are sent in batches by size or time instead of one request per event.
 - **Reacting to memory pressure.** `didHaveMemoryPressure` clears the in-memory image cache; the disk copy stays.
+- **Concurrency locks for file I/O (`AnalyticsQueueLock`).** The analytics pipeline uses an isolate to write events to `pending.jsonl` (`track()`) and another isolate to sync and delete the file (`syncNow()`). To prevent race conditions where an event is lost if written during a sync deletion, a mutex lock ensures only one process accesses the file at a time, without blocking the asynchronous network upload.
 
 
 # Local Storage Strategies
@@ -570,6 +571,8 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 | 16 | Offline wishlist and notifications | Both lists use network falling back to cache, saved per user in `cached_responses`, and show a "copy saved 2h ago" banner offline. They load apart from the listings and orders, so they show even when those fail. The copy is refreshed after a change. | `lib/model/repositories/impl/marketplace_repositories_impl.dart`, `lib/view_model/marketplace_view_model.dart`, `lib/view_model/account_view_model.dart`, `lib/view/widgets/saved_copy_banner.dart` | Andrés Botero | ✅ Implemented |
 | 17 | Average time to mark an item as sold (BQ 11) | What is the average time (in days) it takes for a newly listed academic item to be marked as sold? files | Sabrina Noguera | ❌ Not implemented  |
 | 18 | Offline analytics queue | Events are appended to `pending.jsonl` first and uploaded in batches, with their real time and a client UUID; the file being sent is swapped atomically, so new events keep being written. | `lib/model/services/analytics_sync_service.dart`, `lib/model/repositories/impl/analytics_event_repository_impl.dart`, `lib/model/use_cases/track_event_use_case.dart` | Angie Gutiérrez | ✅ Implemented |
+| 19 | Offline meeting points and free times | Saved copy, then bundled campus zones; free times without the slots already past. | `lib/model/repositories/impl/meetup_repositories_impl.dart`, `assets/campus_zones.json`, `lib/model/rules/free_slot_expiry.dart` | Angie Gutiérrez | ✅ Implemented |
+| 20 | Average ticket by condition (BQ13) | Endpoint joining Exchange and Material to calculate the global average ticket and grouped by condition. Displayed as a financial insight card in the Seller Hub. | `analytics/views.py`, `lib/view/widgets/average_ticket_card.dart`, `lib/view_model/average_ticket_view_model.dart` | Angie Gutiérrez | ✅ Implemented |
 
 
 
@@ -609,5 +612,4 @@ PARA QUE ELIJAN SI QUIEREN FLUTTER
 | # | Feature | What it does | Files | Author |
 |:-:|---|---|---|---|
 | 1 | Connectivity state and offline banners | Extends the existing connectivity state with the kind of connection, and shows the same offline banner in Home, chat, wishlist, and notifications (before, only Search had one); screens refresh when the connection returns. | `lib/Presentation/State Management/connectivity_state.dart`, `lib/Data/data_sources/connectivity_data_source.dart`, `lib/Presentation/Widgets/offline_banner.dart` | !!!!! |
-| 12 | Offline meeting points and free times | Saved copy, then bundled campus zones; free times without the slots already past. | `lib/Data/Repositories/meetup_repositories_impl.dart`, `assets/campus_zones.json` | !!!!! |
 
