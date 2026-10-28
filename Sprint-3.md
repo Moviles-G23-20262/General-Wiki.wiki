@@ -568,7 +568,8 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 | 14 | Offline session start | The profile is saved at every sign-in. Offline at launch, the app opens with it instead of the login screen and keeps the token; the token is checked when the connection returns or the app resumes, and a 401 signs out. Quick Unlock also works offline for the fingerprint account. | `lib/model/repositories/impl/auth_repository_impl.dart`, `lib/model/use_cases/restore_session_use_case.dart`, `lib/view_model/app_view_model.dart` | Andrés Botero | ✅ Implemented |
 | 15 | Offline exchange steps | Confirming the exchange, rating and proposing a meeting are queued in `pending_actions` (database version 2, through the `onUpgrade` hook) when there is no connection, and sent by the sync service in order per exchange. A refused step holds back the rest and shows its reason with Discard; a proposal whose time passed is refused on the phone. Screens follow the outbox and change to confirmed by themselves. | `lib/model/repositories/impl/pending_action_repository_impl.dart`, `lib/model/use_cases/pending_action_use_cases.dart`, `lib/model/services/outbox_sync_service.dart`, `lib/view_model/complete_exchange_view_model.dart`, `lib/view_model/meeting_planner_view_model.dart`, `lib/view_model/account_view_model.dart` | Andrés Botero | ✅ Implemented |
 | 16 | Offline wishlist and notifications | Both lists use network falling back to cache, saved per user in `cached_responses`, and show a "copy saved 2h ago" banner offline. They load apart from the listings and orders, so they show even when those fail. The copy is refreshed after a change. | `lib/model/repositories/impl/marketplace_repositories_impl.dart`, `lib/view_model/marketplace_view_model.dart`, `lib/view_model/account_view_model.dart`, `lib/view/widgets/saved_copy_banner.dart` | Andrés Botero | ✅ Implemented |
-
+| 17 | Average time to mark an item as sold (BQ 11) | What is the average time (in days) it takes for a newly listed academic item to be marked as sold?
+ | | Sabrina Noguera | ❌ Not implemented  |
 
 
 
@@ -597,7 +598,9 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 | 12 | Offline session start | `lib/model/repositories/impl/auth_repository_impl.dart` | Andrés Botero | ✅ Implemented |
 | 13 | Offline exchange steps | `lib/model/repositories/impl/pending_action_repository_impl.dart`, `lib/model/services/outbox_sync_service.dart` | Andrés Botero | ✅ Implemented |
 | 14 | Offline wishlist and notifications | `lib/model/repositories/impl/marketplace_repositories_impl.dart`, `lib/view/widgets/saved_copy_banner.dart` | Andrés Botero | ✅ Implemented |
-| 17 | Offline analytics queue | `lib/Data/Repositories/analytics_event_repository_impl.dart`, `lib/Domain/use_cases/track_event_use_case.dart` | Angie Gutiérrez | ✅ Implemented |
+| 15 | Offline analytics queue | `lib/Data/Repositories/analytics_event_repository_impl.dart`, `lib/Domain/use_cases/track_event_use_case.dart` | Angie Gutiérrez | ✅ Implemented |
+| 16 | Average time to mark an item as sold (BQ 11) | What is the average time (in days) it takes for a newly listed academic item to be marked as sold?
+ | | Sabrina Noguera | ❌ Not implemented  |
 
 
 
