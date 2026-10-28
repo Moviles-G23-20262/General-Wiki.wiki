@@ -589,7 +589,7 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 | 4 | Outbox and sync service | `lib/model/data_sources/local/outbox_store.dart`, `lib/model/services/outbox_sync_service.dart` | Sabrina Noguera | ✅ Implemented |
 | 5 | Offline chat | `lib/Presentation/State Management/chat_state.dart`, `lib/Presentation/Screens/chat_view.dart` | Sabrina Noguera | ❌ Not implemented |
 | 6 | Saved chats and inbox | `lib/Presentation/Screens/messages_screen.dart` | Sabrina Noguera | ❌ Not implemented |
-| 7 | Sell draft and offline publishing | `lib/Presentation/Screens/new_listing_smart_screen.dart`, `lib/Data/local/pending_listing_store.dart`, `lib/core/isolates/photo_compressor.dart` | Angie Gutiérrez | ✅ Implemented |
+| 7 | Sell draft and offline publishing | `lib/Presentation/Screens/new_listing_smart_screen.dart`, `lib/Data/local/pending_listing_store.dart`, `lib/core/isolates/photo_compressor.dart` | Sabrina Noguera | ✅ Implemented |
 | 8 | Registration draft | `lib/Presentation/Screens/register_screen.dart` | Sabrina Noguera | ❌ Not implemented |
 | 9 | Photo cache | `lib/Presentation/Widgets/cached_photo.dart` | Sabrina Noguera | ❌ Not implemented |
 | 10 | BQ4 insight and `MEETING_CONFIRMED` | `lib/Presentation/Widgets/conversation_insight_card.dart` | Sabrina Noguera | ✅ Implemented |
