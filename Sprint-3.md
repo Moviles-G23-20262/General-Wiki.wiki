@@ -592,7 +592,7 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 | 7 | Sell draft and offline publishing | `lib/Presentation/Screens/new_listing_smart_screen.dart`, `lib/Data/local/pending_listing_store.dart`, `lib/core/isolates/photo_compressor.dart` | Angie Gutiérrez | ✅ Implemented |
 | 8 | Registration draft | `lib/Presentation/Screens/register_screen.dart` | Sabrina Noguera | ❌ Not implemented |
 | 9 | Photo cache | `lib/Presentation/Widgets/cached_photo.dart` | Sabrina Noguera | ❌ Not implemented |
-| 10 | BQ4 insight and `MEETING_CONFIRMED` | `lib/Presentation/Widgets/conversation_insight_card.dart` | Angie Gutiérrez | ✅ Implemented |
+| 10 | BQ4 insight and `MEETING_CONFIRMED` | `lib/Presentation/Widgets/conversation_insight_card.dart` | Sabrina Noguera | ✅ Implemented |
 | 11 | Rating draft | `lib/view_model/complete_exchange_view_model.dart`, `lib/model/data_sources/local/draft_store.dart` | Andrés Botero | ✅ Implemented |
 | 12 | Offline session start | `lib/model/repositories/impl/auth_repository_impl.dart` | Andrés Botero | ✅ Implemented |
 | 13 | Offline exchange steps | `lib/model/repositories/impl/pending_action_repository_impl.dart`, `lib/model/services/outbox_sync_service.dart` | Andrés Botero | ✅ Implemented |
