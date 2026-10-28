@@ -164,7 +164,7 @@ Eventual connectivity means the app keeps working when the connection drops or c
 
 
 
-## Flotter App
+## Flutter App
 
 In the Flutter app an offline situation reaches the code as a NetworkException thrown by ApiClient (no answer, DNS failure or the 20 s timeout). Until Sprint 2 every repository turned it into the message "Can't reach the server" and the user lost whatever was in progress. In Sprint 3 each core flow has an answer for it. Storage types follow the classification from the lectures (Local > Private > DB / Preferences / Files / Cache).
 
@@ -202,7 +202,7 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 | **Caching and retrieving strategy** | N/A |
 | **Storage type** | Local > Private > DB (sqflite, table `pending_listings`) + Local > Private > Files (`pending_photos/`) |
 | **Stored data type** | One row per queued listing: client id, owner, title, description, course, price, condition, category, photo paths, already uploaded URLs, attempts, failure reason 
-| **Author** | Sabrina Noguera |
+| **Author** | Sabrina Noguera, Angie Gutiérrez |
 
 ### EC4. Leaving the new-listing form unfinished (when signal gets lost, or app closed)
 
@@ -214,7 +214,7 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 | **Caching and retrieving strategy** | N/A |
 | **Storage type** | Local > Private > Preferences (shared_preferences, key `sell_draft`) + Files for the photos |
 | **Stored data type** | The draft as one JSON string (title, description, course, price, condition, category, photo paths) |
-| **Author** | !!!!! |
+| **Author** | Angie Gutiérrez |
 
 ### EC5. Creating an account or logging in without a connection
 
@@ -358,7 +358,7 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 | **Caching and retrieving strategy** | N/A |
 | **Storage type** | Local > Private > Files (`pending.jsonl`) |
 | **Stored data type** | One JSON line per event |
-| **Author** | !!!! |
+| **Author** | Angie Gutiérrez |
 
 
 # Eventual Connectivity Strategies
@@ -510,13 +510,13 @@ The Room database went from version 3 to 4 with an explicit migration that creat
 | Local > Private > DB | Queued chat messages (`pending_messages`), queued listings (`pending_listings`) | sqflite (SQLite) | Offline chat, offline publishing | Sabrina Noguera. |
 | Local > Private > DB | Queued exchange confirmations, ratings and meeting proposals (`pending_actions`, added in database version 2, payload as JSON) | sqflite | Offline exchange steps | Andrés Botero |
 | Local > Private > DB | Last server response per user and screen: listings, chat threads, inbox, free times, meeting points, wishlist, notifications, profile (`cached_responses`) | sqflite + `dart:convert` | Offline browsing, search, chats and saved copies | !!!!! |
-| Local > Private > Preferences | Unfinished listing draft (`sell_draft`) | shared_preferences | Sell draft auto-save | !!!!! |
+| Local > Private > Preferences | Unfinished listing draft (`sell_draft`) | shared_preferences | Sell draft auto-save | Angie Gutiérrez |
 | Local > Private > Preferences | Registration draft without passwords (`register_draft`) | shared_preferences | Account creation offline | Sabrina Noguera. |
 | Local > Private > Preferences | Rating draft (`rating_draft:<userId>:<exchangeId>`) | shared_preferences | Rating offline | Andrés Botero. |
 | Local > Private > Preferences | `allow_mobile_data` option | shared_preferences | Optional data use | Sabrina Noguera. |
 | Local > Private > Preferences (encrypted) | Session token (JWT) | flutter_secure_storage (already used) | Persistent login | !!!! |
-| Local > Private > Files | Photos of listings being published offline (`pending_photos/`) | `path_provider` (documents folder) | Offline publishing with photos | !!!!! |
-| Local > Private > Files | Pending analytics events (`pending.jsonl`) | `path_provider` | Analytics pipeline. | !!!!! |
+| Local > Private > Files | Photos of listings being published offline (`pending_photos/`) | `path_provider` (documents folder) | Offline publishing with photos | Angie Gutiérrez |
+| Local > Private > Files | Pending analytics events (`pending.jsonl`) | `path_provider` | Analytics pipeline. | Angie Gutiérrez |
 | Local > Private > Cache | Downloaded photos, one file per URL | `cached_network_image` (cache folder) | Photos offline | !!!!! |
 
 We chose **sqflite** for data that is structured, queried, and has states (messages and pending actions with attempts and failure reasons). For saved copies of server answers, `cached_responses` keeps one JSON row per user and screen: they are always read whole, so a table per screen would add no value. **shared_preferences** is for small key-value data read whole: drafts and the data option. The token stays in **flutter_secure_storage** because it is a credential and is encrypted by the OS keystore, and drafts never contain passwords. **Files** are for photos (binary data does not belong in the database) and for an append-only log of events. Downloaded photos go to the cache folder because the OS may delete them when space is low and the app can always download them again, whereas queued photos go to the documents folder because they cannot be recovered.
@@ -558,11 +558,11 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 | 4 | Outbox and sync service | Messages and listings are written to the local database first and sent later. The sync service flushes when the connection returns, when the app resumes and on a retry timer with backoff, one flush at a time. Each item ends as sent, retry later or refused with the server's reason. Rows belong to one user. The flush is launched as a `Future` with `.then().catchError()` handlers. | `lib/model/data_sources/local/outbox_store.dart`, `lib/model/services/outbox_sync_service.dart`, `lib/model/data_sources/remote_outbox_sender.dart`, `lib/main.dart` | Sabrina Noguera | ✅ Implemented |
 | 5 | Offline chat | A message appears at once with a clock icon, waits in the outbox and is sent in order; it then shows a tick. A `Stream<int>` of pending messages feeds the chat. Polling is paused while offline. | `lib/Data/local/pending_message_store.dart`, `lib/Presentation/State Management/chat_state.dart`, `lib/Presentation/Screens/chat_view.dart` | Sabrina Noguera | ❌ Not implemented |
 | 6 | Saved chats and inbox | Each thread and the inbox are saved per user and shown offline with their age, followed by the messages still waiting to be sent. A saved copy never marks messages as read. | `lib/Presentation/State Management/chat_state.dart`, `lib/Presentation/Screens/messages_screen.dart`, `lib/Presentation/Screens/chat_view.dart` | Sabrina Noguera | ❌ Not implemented |
-| 7 | Sell draft auto-save | The new-listing form is saved to preferences 0.4 s after the user stops typing, and restored (with its photos) when the form is opened again. It is deleted once the listing is published or queued. | `lib/Data/local/draft_store.dart`, `lib/Presentation/Screens/new_listing_smart_screen.dart` | Sabrina Noguera | ❌ Not implemented |
-| 8 | Offline publishing | If publishing fails without a connection, the listing is saved in the local database and its photos in a local folder. The photos are compressed in an isolate (`Isolate.run`) and written to a temporary file that is then renamed. The listing shows as "Waiting to publish" in My Listings, and "Not published" with Discard if the server refuses it. | `lib/Data/local/pending_listing_store.dart`, `lib/core/isolates/photo_compressor.dart`, `lib/Presentation/Screens/new_listing_smart_screen.dart`, `lib/Presentation/ViewModels/smart_listing_view_model.dart`, `lib/Presentation/Screens/seller_hub_screen.dart` | Sabrina Noguera | ❌ Not implemented |
+| 7 | Sell draft auto-save | The new-listing form is saved to preferences 0.4 s after the user stops typing, and restored (with its photos) when the form is opened again. It is deleted once the listing is published or queued. | `lib/Data/local/draft_store.dart`, `lib/Presentation/Screens/new_listing_smart_screen.dart` | Angie Gutiérrez | ✅ Implemented |
+| 8 | Offline publishing | If publishing fails without a connection, the listing is saved in the local database and its photos in a local folder. The photos are compressed in an isolate (`Isolate.run`) and written to a temporary file that is then renamed. The listing shows as "Waiting to publish" in My Listings, and "Not published" with Discard if the server refuses it. | `lib/Data/local/pending_listing_store.dart`, `lib/core/isolates/photo_compressor.dart`, `lib/Presentation/Screens/new_listing_smart_screen.dart`, `lib/Presentation/ViewModels/smart_listing_view_model.dart`, `lib/Presentation/Screens/seller_hub_screen.dart` | Angie Gutiérrez | ✅ Implemented |
 | 9 | Registration draft and offline messages | Name, major and institutional email are saved while typing, so they survive a closed app. Passwords are never saved. Login and registration show "Waiting for connection" and keep everything typed. | `lib/Data/local/draft_store.dart`, `lib/Presentation/Screens/register_screen.dart`, `lib/Presentation/Screens/login_screen.dart` | Sabrina Noguera | ❌ Not implemented |
 | 10 | Photo cache | Listing and chat photos are cached in memory and on disk (200 files, 30 days) with `cached_network_image`, with a category placeholder when a photo was never downloaded. This replaces the `Image.network` calls. | `lib/Presentation/Widgets/cached_photo.dart`, `lib/Presentation/Screens/home_screen.dart`, `lib/Presentation/Screens/chat_view.dart`, `lib/Presentation/Screens/seller_hub_screen.dart` | Sabrina Noguera | ❌ Not implemented |
-| 11 | BQ4 conversation insight on real events | The back-end creates a `MEETING_CONFIRMED` event when a meeting proposal is accepted. Messages keep the time they were written (`clientCreatedAt`). The analytics service computes messages and time to agreement on demand, shown on the BQ4 dashboard page and as the insight card in the chat. | `back-end/src/meeting-proposals/meeting-proposals.service.ts`, `analytics-back-end/analytics/views.py`, `lib/Presentation/Widgets/conversation_insight_card.dart`, `lib/Presentation/State Management/chat_state.dart` | Sabrina Noguera | ❌ Not implemented |
+| 11 | BQ4 conversation insight on real events | The back-end creates a `MEETING_CONFIRMED` event when a meeting proposal is accepted. Messages keep the time they were written (`clientCreatedAt`). The analytics service computes messages and time to agreement on demand, shown on the BQ4 dashboard page and as the insight card in the chat. | `back-end/src/meeting-proposals/meeting-proposals.service.ts`, `analytics-back-end/analytics/views.py`, `lib/Presentation/Widgets/conversation_insight_card.dart`, `lib/Presentation/State Management/chat_state.dart` | Sabrina Noguera | ✅ Implemented |
 | 12 | Optional mobile data | The connection state also reports Wi-Fi or mobile data. A switch in Profile (off by default) lets the sync use mobile data; with it off and no Wi-Fi, the items wait and a bar says why, with a "Send now" option. | `lib/Data/data_sources/connectivity_data_source.dart`, `lib/Presentation/State Management/connectivity_state.dart`, `lib/Presentation/Screens/profile_screen.dart`, `lib/Data/sync/outbox_sync_service.dart` | Sabrina Noguera | ❌ Not implemented |
 | 13 | Rating draft | The complete-exchange screen saves the checklist, received condition, stars, tags and review 0.4 s after the last change (`Timer` debounce) and when the screen closes, and restores them when it reopens. Per user and exchange; deleted once the rating is sent or queued. The screen logic moved to `CompleteExchangeViewModel`. | `lib/model/data_sources/local/draft_store.dart`, `lib/model/repositories/impl/draft_repositories_impl.dart`, `lib/view_model/complete_exchange_view_model.dart`, `lib/view/screens/complete_exchange_screen.dart` | Andrés Botero | ✅ Implemented |
 | 14 | Offline session start | The profile is saved at every sign-in. Offline at launch, the app opens with it instead of the login screen and keeps the token; the token is checked when the connection returns or the app resumes, and a 401 signs out. Quick Unlock also works offline for the fingerprint account. | `lib/model/repositories/impl/auth_repository_impl.dart`, `lib/model/use_cases/restore_session_use_case.dart`, `lib/view_model/app_view_model.dart` | Andrés Botero | ✅ Implemented |
@@ -589,14 +589,15 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 | 4 | Outbox and sync service | `lib/model/data_sources/local/outbox_store.dart`, `lib/model/services/outbox_sync_service.dart` | Sabrina Noguera | ✅ Implemented |
 | 5 | Offline chat | `lib/Presentation/State Management/chat_state.dart`, `lib/Presentation/Screens/chat_view.dart` | Sabrina Noguera | ❌ Not implemented |
 | 6 | Saved chats and inbox | `lib/Presentation/Screens/messages_screen.dart` | Sabrina Noguera | ❌ Not implemented |
-| 7 | Sell draft and offline publishing | `lib/Presentation/Screens/new_listing_smart_screen.dart`, `lib/Data/local/pending_listing_store.dart`, `lib/core/isolates/photo_compressor.dart` | Sabrina Noguera | ❌ Not implemented |
+| 7 | Sell draft and offline publishing | `lib/Presentation/Screens/new_listing_smart_screen.dart`, `lib/Data/local/pending_listing_store.dart`, `lib/core/isolates/photo_compressor.dart` | Angie Gutiérrez | ✅ Implemented |
 | 8 | Registration draft | `lib/Presentation/Screens/register_screen.dart` | Sabrina Noguera | ❌ Not implemented |
 | 9 | Photo cache | `lib/Presentation/Widgets/cached_photo.dart` | Sabrina Noguera | ❌ Not implemented |
-| 10 | BQ4 insight and `MEETING_CONFIRMED` | `lib/Presentation/Widgets/conversation_insight_card.dart` | Sabrina Noguera | ❌ Not implemented |
+| 10 | BQ4 insight and `MEETING_CONFIRMED` | `lib/Presentation/Widgets/conversation_insight_card.dart` | Angie Gutiérrez | ✅ Implemented |
 | 11 | Rating draft | `lib/view_model/complete_exchange_view_model.dart`, `lib/model/data_sources/local/draft_store.dart` | Andrés Botero | ✅ Implemented |
 | 12 | Offline session start | `lib/model/repositories/impl/auth_repository_impl.dart` | Andrés Botero | ✅ Implemented |
 | 13 | Offline exchange steps | `lib/model/repositories/impl/pending_action_repository_impl.dart`, `lib/model/services/outbox_sync_service.dart` | Andrés Botero | ✅ Implemented |
 | 14 | Offline wishlist and notifications | `lib/model/repositories/impl/marketplace_repositories_impl.dart`, `lib/view/widgets/saved_copy_banner.dart` | Andrés Botero | ✅ Implemented |
+| 17 | Offline analytics queue | `lib/Data/Repositories/analytics_event_repository_impl.dart`, `lib/Domain/use_cases/track_event_use_case.dart` | Angie Gutiérrez | ✅ Implemented |
 
 
 
@@ -610,6 +611,4 @@ PARA QUE ELIJAN SI QUIEREN FLUTTER
 | 9 | Offline chats and inbox | Threads and inbox are saved per user and shown offline with their age; the saved copy never marks messages as read. | `lib/Presentation/State Management/chat_state.dart`, `lib/Presentation/Screens/messages_screen.dart` | !!!!! |
 | 12 | Offline meeting points and free times | Saved copy, then bundled campus zones; free times without the slots already past. | `lib/Data/Repositories/meetup_repositories_impl.dart`, `assets/campus_zones.json` | !!!!! |
 | 15 | Photo cache | Memory and disk cache for listing and chat photos, with a placeholder when a photo was never downloaded. | `lib/Presentation/Widgets/cached_photo.dart` (replaces the `Image.network` calls) | !!!!! |
-| 17 | Offline analytics queue | Events written to disk first, sent in batches, with the real event time and a UUID. | `lib/Data/Repositories/analytics_event_repository_impl.dart`, `lib/Domain/use_cases/track_event_use_case.dart` | !!!!! |
-
 
