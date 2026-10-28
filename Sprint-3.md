@@ -604,6 +604,7 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 | 15 | Offline analytics queue | `lib/model/services/analytics_sync_service.dart`, `lib/model/repositories/impl/analytics_event_repository_impl.dart`, `lib/model/use_cases/track_event_use_case.dart` | Angie Gutiérrez | ✅ Implemented |
 | 16 | Average time to mark an item as sold (BQ 11) | What is the average time (in days) it takes for a newly listed academic item to be marked as sold? - files | Sabrina Noguera | ❌ Not implemented  |
 | 17 | Average ticket by condition (BQ 14) | `analytics/views.py`, `lib/view/widgets/average_ticket_card.dart`, `lib/view_model/average_ticket_view_model.dart` | Angie Gutiérrez | ✅ Implemented |
+| 18 | Offline meeting points and free times | `lib/model/repositories/impl/meetup_repositories_impl.dart`, `assets/campus_zones.json`, `lib/model/rules/free_slot_expiry.dart` | Angie Gutiérrez | ✅ Implemented
 
 
 
