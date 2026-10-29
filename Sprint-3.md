@@ -602,16 +602,6 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 | 13 | Offline exchange steps | `lib/model/repositories/impl/pending_action_repository_impl.dart`, `lib/model/services/outbox_sync_service.dart` | Andrés Botero | ✅ Implemented |
 | 14 | Offline wishlist and notifications | `lib/model/repositories/impl/marketplace_repositories_impl.dart`, `lib/view/widgets/saved_copy_banner.dart` | Andrés Botero | ✅ Implemented |
 | 15 | Offline analytics queue | `lib/model/services/analytics_sync_service.dart`, `lib/model/repositories/impl/analytics_event_repository_impl.dart`, `lib/model/use_cases/track_event_use_case.dart` | Angie Gutiérrez | ✅ Implemented |
-| 16 | Average time to mark an item as sold (BQ 11) | What is the average time (in days) it takes for a newly listed academic item to be marked as sold? - files | Sabrina Noguera | ❌ Not implemented  |
+| 16 | Average time to mark an item as sold (BQ 11) | What is the average time (in days) it takes for a newly listed academic item to be marked as sold? - files | Sabrina Noguera | ✅ Implemented  |
 | 17 | Average ticket by condition (BQ 14) | `analytics/views.py`, `lib/view/widgets/average_ticket_card.dart`, `lib/view_model/average_ticket_view_model.dart` | Angie Gutiérrez | ✅ Implemented |
 | 18 | Offline meeting points and free times | `lib/model/repositories/impl/meetup_repositories_impl.dart`, `assets/campus_zones.json`, `lib/model/rules/free_slot_expiry.dart` | Angie Gutiérrez | ✅ Implemented
-
-
-
-PARA QUE ELIJAN SI QUIEREN FLUTTER
-## Flutter App
-
-| # | Feature | What it does | Files | Author |
-|:-:|---|---|---|---|
-| 1 | Connectivity state and offline banners | Extends the existing connectivity state with the kind of connection, and shows the same offline banner in Home, chat, wishlist, and notifications (before, only Search had one); screens refresh when the connection returns. | `lib/Presentation/State Management/connectivity_state.dart`, `lib/Data/data_sources/connectivity_data_source.dart`, `lib/Presentation/Widgets/offline_banner.dart` | !!!!! |
-
