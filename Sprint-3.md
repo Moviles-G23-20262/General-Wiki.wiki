@@ -645,7 +645,6 @@ The features delivered in Sprint 2 are still in the app; see [Sprint 2](./Sprint
 
 **Rationale:** A chat *falls through* when its exchange was cancelled, or when nobody wrote in it for 7 days and it has no completed or pending exchange. The endpoint reads the last 10 messages of each of those chats and counts the words and two-word phrases. Chats that ended in a completed exchange are read the same way and used as the comparison, so the dashboard highlights the words that are more common in failed chats than in successful ones. Photos, e-mails and numbers are dropped, connectors and greetings are ignored, and a word only appears when at least two different chats use it, so a name or a phone number from a single conversation never reaches the dashboard. Negations are kept inside phrases ("no puedo"), otherwise "mañana no puedo" would read "mañana puedo". Meeting proposal cards are skipped because the server writes them. To support this, `Message.type` and `Exchange.cancelledAt` were mirrored from the Prisma schema into the Django models. The dashboard page is `/dash-board/bq13/`. Since the app has no button to cancel an exchange yet, most failed chats currently come from abandoned conversations.
 
-# Implemented Business Questions (BQs)
 
 | BQ | Question | Author | Type | Endpoint |
 |----|----------|--------|------|----------|
