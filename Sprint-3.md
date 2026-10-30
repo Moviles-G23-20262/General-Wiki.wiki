@@ -174,6 +174,19 @@ Eventual connectivity means the app keeps working when the connection drops or c
 | **Stored data type** | The analytics answer for each hour of the day (meeting point id and number of completed exchanges) as JSON. It is saved as shared, not per user, because it has no personal data. |
 | **Author** | Carla González Mina |
 
+### EC15. Connection lost in the middle of placing an order
+
+| | |
+|---|---|
+| **Event description** | The user has several products in the cart and taps *Place order*. The app sends the products one by one, but the connection is lost after the server has already reserved at least one product. |
+| **System response** | Whatever the server successfully reserved remains ordered and appears in Seller Hub. Products that were not successfully sent **remain in the cart**, saved locally on the device even if the app is closed. The app does not display "Order Placed". Instead, it stays on the Checkout screen and shows *"Connection lost. Order #CSW-... has ... Still in your cart: ..."*. The app stops trying after the first failure instead of waiting for each product's timeout. Once the connection is restored, the user can place an order for the remaining products. |
+| **Before** | The entire cart was cleared, and the app displayed "Order Placed" even when some products had not been successfully ordered. |
+| **Possible anti-patterns** | Lost content (products disappearing from the cart), Non-informative message (telling the user the order was completed when it was not). |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Local > Private > Preferences (Jetpack DataStore `cart`, key `cart_<userId>`). |
+| **Stored data type** | The cart products that were not successfully sent, stored separately for each user. |
+| **Evidence** | The three tests in `OrderRepositoryTest`. For the wiki, you can include a screenshot showing the tests passing in Android Studio, along with a screenshot from the phone if available. |
+| **Author** | Santiago Bernal |
 
 ## Flutter App
 
