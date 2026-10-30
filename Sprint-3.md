@@ -52,7 +52,7 @@ Eventual connectivity means the app keeps working when the connection drops or c
 | **Caching and retrieving strategy** | N/A |
 | **Storage type** | Local > Private > DB (Room, table `pending_messages`) |
 | **Stored data type** | One row per message: local id, owner, listing, content (text or uploaded photo URL), attempts, failure reason |
-| **Author** | Daniel Diab (outbox and sync), Carla González Mina (real chat screen and photos) |
+| **Author** | Daniel Diab (outbox and sync), Carla González Mina (real chat screen, chat photos and the offline photo queue) |
 
 ### EC5. Opening a conversation without a connection
 
@@ -162,6 +162,17 @@ Eventual connectivity means the app keeps working when the connection drops or c
 | **Stored data type** | Last server response of the wishlist, notifications and alerts as JSON, per user |
 | **Author** | Daniel Diab |
 
+### EC14. "Popular now" badges without a connection
+
+| | |
+|---|---|
+| **Event description** | The user opens the meeting point screen while offline, so the "Popular now" badges (the three busiest meeting points for the current hour, from BQ12) can't be downloaded from the analytics service. |
+| **System response** | The badges come from the last answer saved on the phone for the same hour of the day, and the explanation card says *"Offline: "Popular now" uses the busiest points for this hour, saved 2 h ago."* If nothing was saved for that hour, the badges are hidden and the rest of the screen (map, ranking, proposal) works as usual. The next time the screen loads with a connection, the new answer replaces the saved one. |
+| **Possible anti-patterns** | Lost content (badges disappear), Non-informative message |
+| **Caching and retrieving strategy** | Network falling back to cache |
+| **Storage type** | Local > Private > DB (Room, table `cached_responses`) |
+| **Stored data type** | The analytics answer for each hour of the day (meeting point id, name, coordinates and number of completed exchanges) as JSON. It is saved as shared, not per user, because it has no personal data. |
+| **Author** | Carla González Mina |
 
 
 ## Flutter App
@@ -433,6 +444,7 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 | Free times for a meeting | Network falling back to the last response, minus the times already past | Room (`cached_responses`) | Lets the user propose a meeting offline without offering a time that is already over. | Daniel Diab |
 | Notifications | Network falling back to the session copy, then to the saved copy for the same user | In-memory copy + Room (`cached_responses`) | Notifications stay visible after a failed refresh or a restart, and are never shown to another user. | Carla González Mina, Daniel Diab |
 | Wishlist and smart alerts | Network falling back to the last response for the same user | Room (`cached_responses`) | The user can check what they saved and what they are waiting for, even offline. | Daniel Diab |
+| "Popular now" badges (BQ12) | Network falling back to the saved copy of the same hour | Room (`cached_responses`, shared key `meeting_point_usage:<hour>`) | Usage by hour comes from all past exchanges and changes slowly, so the saved answer for 2 p.m. is still a good guess at 2 p.m. on another day. It has no personal data, so it is shared by every account. | Carla González Mina |
 
 ## Flutter
 
@@ -456,6 +468,7 @@ Android allows real multi-threading. We use **Kotlin coroutines** with dispatche
 - **`Dispatchers.Default` for CPU work.** Mapping server DTOs to Room entities and to UI models (`MaterialRepository`), and turning saved responses to and from JSON (`ResponseCache`), run on Default, so large lists and long threads don't freeze scrolling.
 - **`Dispatchers.IO` for blocking I/O.** Image downloads, disk reads and decoding (`ImageCache`) and session persistence (`SessionManager` scope) run on IO.
 - **One download per image, shared by everyone who asks.** When several cards ask for the same photo at once, `ImageCache` keeps the download in progress in a `ConcurrentHashMap<String, Deferred>` and every caller awaits the same job. The job runs in the cache's own `SupervisorJob` scope, so a card that scrolls away doesn't cancel the download for the others.
+- **Single-flight chat room lookup (`Mutex` + `ConcurrentHashMap`).** The chat and the meeting proposal flow both need the room of a listing, and on a slow connection they can ask for it at the same time. `ChatRoomRepository.roomFor` runs inside `Mutex.withLock`, so the second caller waits and reuses the room the first one found or created, instead of sending a second `POST /chatrooms`. The listing → room map is a `ConcurrentHashMap` because several coroutines read it. *(Carla González Mina)*
 - **Thread-safe caches.** `LruCache` is safe across threads. The disk cache uses `@Synchronized` methods, and writes go to a temporary file that is then renamed, so a photo is never half-written if the app dies.
 - **Room's own executor.** All DAO calls are `suspend` functions or `Flow`s, so Room runs them off the main thread and the UI observes the outbox reactively.
 - **Reactive streams (`Flow` / `StateFlow`).** The network state, the outbox tables and the chat state are streams. The ViewModels collect them in `viewModelScope`, and Compose recomposes only what changed.
@@ -498,6 +511,7 @@ Dart runs your code in one thread per isolate (the UI isolate), with an event lo
 | **Local > Private > Preferences** | Unfinished listing draft as JSON | Jetpack DataStore (`sell_draft`) + Gson | Sell draft auto-save | Daniel Diab |
 | **Local > Private > Files** | Pending analytics events (`pending.jsonl`) | App-specific files | Analytics pipeline | Daniel Diab |
 | **Local > Private > Files** | Photos for listings being published offline (`listing-photos`) | App-specific files (`filesDir`) | Offline publishing with photos | Santiago Bernal |
+| **Local > Private > Files** | Shrunk chat photos waiting to be sent (max 1600 px, JPEG quality 85) | App-specific files (`filesDir/listing-photos`, through `ListingPhotoStore`) | Offline chat photos | Carla González Mina |
 | **Local > Private > Cache** | Downloaded photos, one file per URL (SHA-256 name), max 50 MB | `cacheDir/images` | Photos offline | Daniel Diab |
 
 We chose Room for data that is structured, queried and observed (lists of listings, messages and pending actions with states). For saved copies of server answers, `cached_responses` keeps one JSON row per user and screen: they are always read whole, so a table per screen would add no value. DataStore is for small key-value data that is read whole: the session and a single draft. A file is for an append-only log of events. Downloaded photos go to `cacheDir`, because Android may delete them when space is low and the app can always download them again.
@@ -524,6 +538,8 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 
 # Features implemented this sprint, by author
 
+The features delivered in Sprint 2 are still in the app; see [Sprint 2](./Sprint-2). The tables below list what was added or changed in Sprint 3.
+
 ## Kotlin App
 
 | # | Feature | What it does | Files | Author |
@@ -535,18 +551,22 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 | 5 | Offline Home | Room cache of listings, offline banner showing the age of the saved copy, automatic refresh on reconnect. | `data/local/CampusSwapDatabase`, `data/materials/MaterialRepository`, `data/connectivity/ConnectivityObserver`, `components/OfflineBanner`, `screens/home/HomeScreen` | Daniel Diab |
 | 6 | Offline publishing | Outbox in Room plus `OutboxWorker` (WorkManager) that sends listings with `POST /materials`; "Waiting to publish" and "Not published" states with Discard. | `data/sync/*`, `data/local/CampusSwapDatabase`, `data/materials/MaterialRemoteDataSource`, `screens/sell/SellScreen`, `screens/product/ProductDetailScreen`, `components/ProductCard` | Daniel Diab |
 | 7 | Sell draft auto-save | The draft is saved to DataStore while typing and restored when the form is opened again. | `data/local/DraftStore`, `screens/sell/SellScreen` | Daniel Diab |
-| 8 | Real chat with the backend | Replaces the simulated chat: messages and meeting proposals come from `/chatrooms` and `/messages`, the open thread refreshes by polling, and messages are sent through the offline outbox. | `data/ChatRepository`, `data/ChatRoomRepository`, `data/remote/ChatRoomsApi`, `data/remote/MessagesApi`, `screens/chat/ChatViewModel`, `screens/chat/ChatScreen` | Carla González Mina |
-| 9 | Conversations inbox | List of the user's conversations with the last message and unread count, so sellers can open and answer conversations. | `data/ConversationsRepository`, `screens/chat/ConversationsViewModel`, `screens/chat/MessagesScreen` | Carla González Mina |
-| 10 | Photos in the chat | Send a photo from the camera or the gallery; it is uploaded with `POST /uploads` and shown in the thread. | `data/remote/UploadsApi`, `components/RemoteImage`, `screens/chat/ChatScreen`, `res/xml/file_paths.xml` | Carla González Mina |
-| 11 | Campus map | The meeting point screen draws the real campus, with buildings, streets, paths and green areas. | `screens/meeting/CampusGeometry`, `screens/meeting/CampusMapProjection`, `res/raw/campus_buildings.json`, `screens/meeting/MeetingPointScreen` | Carla González Mina |
-| 12 | Shared meeting point | The other person is anchored to a meeting point both sides can see, and the screen explains the point that is on screen. | `data/location/CounterpartLocationSource`, `screens/meeting/MeetingPointViewModel`, `domain/MeetingPointRanking` | Carla González Mina |
-| 13 | Contact-seller event | The first chat message is reported to the backend as contacting the seller, completing the data for BQ2. | `analytics/AnalyticsEvent`, `analytics/BackendEventMapper`, `screens/chat/ChatViewModel` | Carla González Mina |
+| 8 | Real chat with the backend | Replaces the simulated chat: messages and meeting proposals come from `/chatrooms` and `/messages`, the open thread refreshes by polling, and messages are sent through the offline outbox. | `model/ChatRepository`, `model/ChatRoomRepository`, `model/remote/ChatRoomsApi`, `model/remote/MessagesApi`, `viewmodel/ChatViewModel`, `view/screens/chat/ChatScreen` | Carla González Mina |
+| 9 | Conversations inbox | List of the user's conversations with the last message and unread count, so sellers can open and answer conversations. | `model/ConversationsRepository`, `viewmodel/ConversationsViewModel`, `view/screens/chat/MessagesScreen` | Carla González Mina |
+| 10 | Photos in the chat | Send a photo from the camera or the gallery; it is uploaded with `POST /uploads` and shown in the thread. | `model/remote/UploadsApi`, `view/components/RemoteImage`, `view/screens/chat/ChatScreen`, `res/xml/file_paths.xml` | Carla González Mina |
+| 11 | Campus map | The meeting point screen draws the real campus, with buildings, streets, paths and green areas. | `view/screens/meeting/CampusGeometry`, `model/domain/CampusMapProjection`, `res/raw/campus_buildings.json`, `view/screens/meeting/MeetingPointScreen` | Carla González Mina |
+| 12 | Shared meeting point | The other person is anchored to a meeting point both sides can see, and the screen explains the point that is on screen. | `model/location/CounterpartLocationSource`, `viewmodel/MeetingPointViewModel`, `model/domain/MeetingPointRanking` | Carla González Mina |
+| 13 | Contact-seller event | The first chat message is reported to the backend as contacting the seller, completing the data for BQ2. | `model/analytics/AnalyticsEvent`, `model/analytics/BackendEventMapper`, `viewmodel/ChatViewModel` | Carla González Mina |
 | 14 | Offline chats and inbox | Every chat thread, the inbox and the counterpart's name are saved per user, and shown offline with their age; saved copies never mark messages as read. | `data/local/ResponseCache`, `data/ChatRepository`, `data/ConversationsRepository`, `screens/chat/*` | Daniel Diab |
 | 15 | Offline exchange steps | Check-in, rating and meeting proposal are queued in `pending_actions` and sent in order by the outbox; the screens change to *confirmed* by themselves when they are delivered. Free times are saved so a meeting can be proposed offline. | `data/sync/PendingActions`, `data/sync/OutboxSync`, `data/sync/OutboxRepository`, `screens/rating/*`, `screens/meeting/MeetingPointViewModel`, `data/MeetingProposalRepository` | Daniel Diab |
 | 16 | Two-level photo cache | Memory `LruCache` plus a 50 MB disk cache, one shared download per photo, 1080 px reduction and 10 s timeouts. Used by listings and chat photos. | `data/local/ImageCache`, `data/local/ImageDiskCache`, `components/RemoteImage`, `CampusSwapApplication` | Daniel Diab |
 | 17 | Server-side Smart Matching | Alerts are saved on the backend (`/smart-alerts`). When a listing is published, the backend sends one `SMART_MATCH` notification to each student whose alert it matches (never to the seller). The app no longer computes match notifications on the phone. | App: `data/alerts/*`, `screens/home/AlertsScreen`, `data/AppViewModel`. Backend: `src/smart-alerts/*`, `src/materials/materials.service`, Prisma model `SmartAlert` | Daniel Diab |
 | 18 | Meeting confirmation event (BQ4) | `MEETING_CONFIRMED` is reported once, when the proposal is accepted, with its `chatRoomId`, so the analytics backend can count the messages and time before the agreement. The backend enum was extended to accept it. | `screens/chat/ChatViewModel`, `analytics/BackendEventMapper`, backend `prisma/schema.prisma` | Daniel Diab |
 | 19 | Offline wishlist and notifications | Both lists are saved per user and shown after a restart without a connection; notifications also load in the background on log-in and reconnect, so the unread badge is up to date. | `data/wishlist/WishlistRepository`, `data/notifications/NotificationRepository`, `navigation/CampusSwapApp` | Daniel Diab |
+| 20 | One chat room per buyer | A seller with several interested buyers opens each buyer's own room, from the inbox and from Recent Sales. Replies, meeting proposals and queued messages reach the right person. | `model/ChatRepository`, `model/ChatRoomRepository`, `viewmodel/ChatViewModel`, `view/screens/chat/MessagesScreen`, `view/screens/profile/ProfileScreen` | Carla González Mina |
+| 21 | Chat photos shrunk and sent offline | Photos are shrunk to 1600 px before sending, so real camera photos are accepted by the server. Offline, a photo goes into the outbox pointing at the copy on the phone, shows in the thread right away and is uploaded on reconnect. | `model/local/ListingPhotoStore`, `model/sync/OutboxSync`, `viewmodel/ChatViewModel`, `view/screens/chat/ChatScreen` | Carla González Mina |
+| 22 | "Popular now" offline | The BQ12 badges use the answer saved for the same hour when the analytics service can't be reached, and the screen says how old it is (EC14). | `model/MeetingPointPopularityRepository`, `viewmodel/MeetingPointViewModel`, `view/screens/meeting/MeetingPointScreen` | Carla González Mina |
+| 23 | BQ13 endpoint and dashboard page | Word cloud of the chats that fell through, compared with the chats that ended in a sale (analytics back-end). | `analytics/views.py`, `analytics/models.py`, `analytics/templates/analytics/dashboard/bq13.html` | Carla González Mina |
 
 
 ## Flutter App
@@ -581,7 +601,7 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 | Author | Features owned |
 |---|---|
 | **Daniel Diab** | Account registration, input validation and limits, copy/paste blocking, filled bottom-bar icons, offline Home (Room cache, network monitor, banners), offline publishing (outbox and WorkManager), sell draft auto-save, offline chats and inbox, offline exchange steps (check-in, rating, proposal), two-level photo cache, server-side Smart Matching (app and backend), meeting confirmation event, offline wishlist and notifications |
-| **Carla González Mina** | Real chat with the backend, conversations inbox, photos in the chat, campus map, shared meeting point, contact-seller analytics event |
+| **Carla González Mina** | Real chat with the backend, conversations inbox, photos in the chat (shrunk and sent offline), one chat room per buyer, campus map, shared meeting point, contact-seller analytics event, "Popular now" offline, BQ13 (endpoint and dashboard page) |
 
 
 ## Summary by person Flutter
@@ -605,3 +625,18 @@ We chose **sqflite** for data that is structured, queried, and has states (messa
 | 16 | Average time to mark an item as sold (BQ 11) | What is the average time (in days) it takes for a newly listed academic item to be marked as sold? - files | Sabrina Noguera | ✅ Implemented  |
 | 17 | Average ticket by condition (BQ 14) | `analytics/views.py`, `lib/view/widgets/average_ticket_card.dart`, `lib/view_model/average_ticket_view_model.dart` | Angie Gutiérrez | ✅ Implemented |
 | 18 | Offline meeting points and free times | `lib/model/repositories/impl/meetup_repositories_impl.dart`, `assets/campus_zones.json`, `lib/model/rules/free_slot_expiry.dart` | Angie Gutiérrez | ✅ Implemented
+
+
+# Implemented Business Questions (BQs)
+
+| BQ | Question | Author | Type | Endpoint |
+|----|----------|--------|------|----------|
+| 13 | What are the most frequently used words and phrases (word cloud) in the in-app chat messages immediately before a transaction is cancelled or abandoned? | Carla González Mina | Type* | `GET /analytics/failed-chat-words/` |
+
+### BQ 13. What are the most frequently used words and phrases (word cloud) in the in-app chat messages immediately before a transaction is cancelled or abandoned?
+
+**Author:** Carla González Mina
+
+**Type:** Type* (listed as type 5 in Sprint 1). The answer is used both to decide what to change in the chat and meeting flow (Type 3) and to improve what the student sees while negotiating (Type 2), e.g. offering a price suggestion or the shared free times earlier in the chat.
+
+**Rationale:** A chat *falls through* when its exchange was cancelled, or when nobody wrote in it for 7 days and it has no completed or pending exchange. The endpoint reads the last 10 messages of each of those chats and counts the words and two-word phrases. Chats that ended in a completed exchange are read the same way and used as the comparison, so the dashboard highlights the words that are more common in failed chats than in successful ones. Photos, e-mails and numbers are dropped, connectors and greetings are ignored, and a word only appears when at least two different chats use it, so a name or a phone number from a single conversation never reaches the dashboard. Negations are kept inside phrases ("no puedo"), otherwise "mañana no puedo" would read "mañana puedo". Meeting proposal cards are skipped because the server writes them. To support this, `Message.type` and `Exchange.cancelledAt` were mirrored from the Prisma schema into the Django models. The dashboard page is `/dash-board/bq13/`. Since the app has no button to cancel an exchange yet, most failed chats currently come from abandoned conversations.
