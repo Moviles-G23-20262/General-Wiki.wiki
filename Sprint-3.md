@@ -178,36 +178,36 @@ Eventual connectivity means the app keeps working when the connection drops or c
 
 | | |
 |---|---|
-| **Event description** | [el usuario tiene varios productos en el carrito, toca Place order, la app los pide uno por uno y la conexión se cae después de que el servidor ya reservó al menos uno] |
-| **System response** | [lo reservado queda pedido y aparece en Seller Hub; lo no enviado se queda en el carrito guardado; no muestra "Order Placed", se queda en Checkout con el mensaje "Connection lost. Order #CSW-… has … Still in your cart: …"; deja de intentar tras la primera falla; con conexión se piden los que faltan. Antes: el carrito se vaciaba completo y decía "Order Placed"] |
-| **Possible anti-patterns** | [Lost content, Non-informative message] |
+| **Event description** | several items in cart · tap Place order · app sends one request per item · connection drops after the server already reserved at least one |
+| **System response** | reserved items stay ordered, shown in Seller Hub · items not sent stay in the saved cart · no "Order Placed" screen, user stays on Checkout · message: "Connection lost. Order #CSW-… has … Still in your cart: …" · stops after the first network failure (no timeout per item) · back online → place the remaining items · before: whole cart cleared + "Order Placed" |
+| **Possible anti-patterns** | Lost content, Non-informative message |
 | **Caching and retrieving strategy** | N/A |
 | **Storage type** | Local > Private > Preferences (Jetpack DataStore `cart`, key `cart_<userId>`) |
-| **Stored data type** | [los productos del carrito que no alcanzaron a enviarse, por usuario] |
+| **Stored data type** | cart items not sent to the server, per user |
 | **Author** | Santiago Bernal |
 
 ### EC16. Opening the Seller Hub without a connection or with a slow one
 
 | | |
 |---|---|
-| **Event description** | [el usuario abre Profile / Seller Hub (compras, ventas, reseñas recibidas) sin red, con el servidor caído o con conexión lenta, incluso después de cerrar la app] |
-| **System response** | [la copia guardada aparece al instante; con red el servidor la reemplaza sola, sin aviso; sin respuesta sale el aviso ámbar "You're offline. Showing your purchases and sales saved X ago."; el detalle de un intercambio abre normal (antes: "Exchange not found"); al volver la red el aviso desaparece] |
-| **Possible anti-patterns** | [Lost content, Blocked application, Non-informative message] |
+| **Event description** | open Profile / Seller Hub (purchases, sales, reviews received) · no connection, server down or slow connection · also after closing the app |
+| **System response** | saved copy shown immediately · with connection: server answer replaces it, no banner · no answer: amber banner "You're offline. Showing your purchases and sales saved X ago." · exchange detail opens (before: "Exchange not found") · connection back → banner disappears · difference: the copy is always shown first, not only when the network fails |
+| **Possible anti-patterns** | Lost content, Blocked application, Non-informative message |
 | **Caching and retrieving strategy** | Cache then network |
 | **Storage type** | Local > Private > DB (Room, `cached_responses`, keys `my-exchanges` and `ratings-received`, per user) |
-| **Stored data type** | [la última respuesta de GET /exchanges (compras y ventas) y de las reseñas recibidas, como JSON] |
+| **Stored data type** | last answer of `GET /exchanges` (purchases and sales) and of the reviews received, as JSON |
 | **Author** | Santiago Bernal |
 
 ### EC17. Coming back to the cart without a connection
 
 | | |
 |---|---|
-| **Event description** | [el usuario agrega productos al carrito, cierra la app y la abre sin conexión] |
-| **System response** | [el carrito conserva sus productos; se puede revisar y modificar sin red; el aviso offline explica que para pedir hace falta conexión y el botón de Checkout espera la conexión] |
-| **Possible anti-patterns** | [Lost content, Lost user input] |
+| **Event description** | items added to cart · app closed · app opened without a connection |
+| **System response** | cart keeps its items · can review and edit it offline · offline banner: placing the order needs a connection · Checkout button waits for the connection |
+| **Possible anti-patterns** | Lost content, Lost user input |
 | **Caching and retrieving strategy** | N/A |
 | **Storage type** | Local > Private > Preferences (Jetpack DataStore `cart`, key `cart_<userId>`) |
-| **Stored data type** | [los productos del carrito y su cantidad, por usuario] |
+| **Stored data type** | cart items and quantities, per user |
 | **Author** | Santiago Bernal (saved cart), Daniel Diab (offline banner and checkout button) |
 
 ## Flutter App
