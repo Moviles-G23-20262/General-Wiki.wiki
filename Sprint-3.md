@@ -644,3 +644,16 @@ The features delivered in Sprint 2 are still in the app; see [Sprint 2](./Sprint
 **Type:** Type* (listed as type 5 in Sprint 1). The answer is used both to decide what to change in the chat and meeting flow (Type 3) and to improve what the student sees while negotiating (Type 2), e.g. offering a price suggestion or the shared free times earlier in the chat.
 
 **Rationale:** A chat *falls through* when its exchange was cancelled, or when nobody wrote in it for 7 days and it has no completed or pending exchange. The endpoint reads the last 10 messages of each of those chats and counts the words and two-word phrases. Chats that ended in a completed exchange are read the same way and used as the comparison, so the dashboard highlights the words that are more common in failed chats than in successful ones. Photos, e-mails and numbers are dropped, connectors and greetings are ignored, and a word only appears when at least two different chats use it, so a name or a phone number from a single conversation never reaches the dashboard. Negations are kept inside phrases ("no puedo"), otherwise "mañana no puedo" would read "mañana puedo". Meeting proposal cards are skipped because the server writes them. To support this, `Message.type` and `Exchange.cancelledAt` were mirrored from the Prisma schema into the Django models. The dashboard page is `/dash-board/bq13/`. Since the app has no button to cancel an exchange yet, most failed chats currently come from abandoned conversations.
+
+
+| BQ | Question | Author | Type | Endpoint |
+|----|----------|--------|------|----------|
+| 7 | How many buyers save items in the wishlist, and how many of those saved items end in a purchase after a Smart Matching notification? | Daniel Diab | 3 | `<<fill: endpoint>>` |
+
+### BQ 7. How many buyers save items in the wishlist, and how many of those saved items end in a purchase after a Smart Matching notification?
+
+**Author:** Daniel Diab
+
+**Type:** 3 (as in the Sprint 1 deliverable). The answer decides whether the matching rules need to change.
+
+**Rationale:** It tells us if Smart Matching is really working or if it is just sending noise. The app records every step between saving an item and buying it: `wishlist_toggled` (backend `WISHLIST_ADD` / `WISHLIST_REMOVE`), `match_notified` (`NOTIFICATION_SENT`), `smart_match_shown`, `smart_match_opened`, `smart_match_reserved` and, when the buyer completes the exchange at the meeting point, `exchange_confirmed`. Events are written to disk first and sent in batches, so offline use does not lose them. `<<fill: how the backend counts a purchase after a notification, and the dashboard page>>`.
