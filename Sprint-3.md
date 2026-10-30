@@ -51,7 +51,7 @@ Eventual connectivity means the app keeps working when the connection drops or c
 | **Possible anti-patterns** | Lost content (lost message), Stuck progress notification, Non-informative message |
 | **Caching and retrieving strategy** | N/A |
 | **Storage type** | Local > Private > DB (Room, table `pending_messages`) |
-| **Stored data type** | One row per message: local id, owner, listing, content (text or uploaded photo URL), attempts, failure reason |
+| **Stored data type** | One row per message: local id, owner, listing, chat room, content (text, or the path of the shrunk photo on the phone until it is uploaded), attempts, failure reason |
 | **Author** | Daniel Diab (outbox and sync), Carla González Mina (real chat screen, chat photos and the offline photo queue) |
 
 ### EC5. Opening a conversation without a connection
@@ -63,7 +63,7 @@ Eventual connectivity means the app keeps working when the connection drops or c
 | **Possible anti-patterns** | Lost content (empty chat), Stuck progress notification, Blocked application, Non-informative message |
 | **Caching and retrieving strategy** | Network falling back to cache |
 | **Storage type** | Local > Private > DB (Room, tables `cached_responses` and `pending_messages`) |
-| **Stored data type** | The last server response of each thread, of the inbox and of the counterpart's name, as JSON, keyed by user and listing, with the time it was saved |
+| **Stored data type** | The last server response of each thread, of the inbox and of the counterpart's name, as JSON, keyed by user and conversation (the room opened from the inbox, or the listing when the chat was opened from it), with the time it was saved |
 | **Author** | Carla González Mina (offline state), Daniel Diab (saved threads and inbox) |
 
 ### EC6. Meeting points and free times without a connection
@@ -71,12 +71,12 @@ Eventual connectivity means the app keeps working when the connection drops or c
 | | |
 |---|---|
 | **Event description** | The user opens the meeting point screen and the meeting points or the shared free times can't be downloaded. |
-| **System response** | The app uses the meeting points loaded in this session or, after a restart, the copy saved on the phone, and only then the pre-mapped safe campus points bundled with the app. The screen says *"Offline: showing the campus zones saved on this phone."* The shared free times also come from the last saved copy, without the ones that already passed, so the user can still pick a place and a time and propose the meeting (see EC11). |
+| **System response** | The app uses the meeting points loaded in this session or, after a restart, the copy saved on the phone, and only then the pre-mapped safe campus points bundled with the app. The screen says *"Offline: showing the campus zones saved on this phone."* The shared free times also come from the last saved copy, without the ones that already passed, so the user can still pick a place and a time and propose the meeting (see EC11). The other student's position comes from the last meeting proposal saved for that conversation, so the Campus Guardian still counts their walk and keeps the agreed point as the best match. |
 | **Possible anti-patterns** | Lost content (blank map, no times), Blocked application |
 | **Caching and retrieving strategy** | Network falling back to cache, then to bundled data |
 | **Storage type** | Local > Private > DB (Room, `cached_responses`) + bundled app data |
-| **Stored data type** | List of meeting points (shared by every account) and the free times of each listing (per user) as JSON |
-| **Author** | Carla González Mina (bundled points and offline state), Daniel Diab (saved copy and free times) |
+| **Stored data type** | List of meeting points (shared by every account), the free times of each listing and the last meeting proposal of each conversation (per user) as JSON |
+| **Author** | Carla González Mina (bundled points, offline state and saved proposal), Daniel Diab (saved copy and free times) |
 
 ### EC7. Analytics events while offline
 
@@ -171,7 +171,7 @@ Eventual connectivity means the app keeps working when the connection drops or c
 | **Possible anti-patterns** | Lost content (badges disappear), Non-informative message |
 | **Caching and retrieving strategy** | Network falling back to cache |
 | **Storage type** | Local > Private > DB (Room, table `cached_responses`) |
-| **Stored data type** | The analytics answer for each hour of the day (meeting point id, name, coordinates and number of completed exchanges) as JSON. It is saved as shared, not per user, because it has no personal data. |
+| **Stored data type** | The analytics answer for each hour of the day (meeting point id and number of completed exchanges) as JSON. It is saved as shared, not per user, because it has no personal data. |
 | **Author** | Carla González Mina |
 
 
@@ -377,7 +377,7 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 ## Kotlin App
 
 - **Network monitoring.** `NetworkConnectivityObserver` listens to Android's `ConnectivityManager` default network and exposes `isOnline` as a `StateFlow`. The UI collects it to show offline banners in Home, Sell and Chat, and the app uses it to react when the connection comes back.
-- **Online-first with cache fallback (Home, chats, inbox, meeting points, free times, wishlist, notifications, alerts).** The app always asks the server first and saves every successful answer. If the request fails, it shows the last saved copy and says how old it is. Copies are saved per user, so another account on the same phone never sees them.
+- **Online-first with cache fallback (Home, chats, inbox, meeting points, free times, last meeting proposal, "Popular now", wishlist, notifications, alerts).** The app always asks the server first and saves every successful answer. If the request fails, it shows the last saved copy and says how old it is. Copies are saved per user, so another account on the same phone never sees them.
 - **Offline-first writes with an outbox (publishing, chat, check-in, rating, meeting proposal).** User actions are first written to Room and shown in the UI immediately. Sending them is a separate step, so the user never waits on the network or loses what they did.
 - **Background synchronization with WorkManager.** `OutboxWorker` runs only with a `CONNECTED` network constraint. It retries with exponential backoff and survives app restarts and reboots, so queued items are sent even if the app is closed when the signal returns. The work is unique (`APPEND_OR_REPLACE`), so a sync that is already running is never duplicated.
 - **Clear ending for every item.** Each queued item ends as *sent* (removed), *retry later* (no network, 5xx, expired session) or *refused* (4xx, shown with the server's reason). Messages to the same conversation stop at the first failure, so they never arrive out of order.
@@ -442,6 +442,7 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 | Chat threads, inbox and counterpart name | Network falling back to the last response for the same user | Room (`cached_responses`) | A conversation must be readable offline, but the server is the source of truth, so every load replaces the saved copy. | Daniel Diab |
 | Meeting points | Network falling back to the session copy, then to the saved copy, then to bundled data | In-memory copy + Room (`cached_responses`) + bundled points | Safe campus spots rarely change, and the meeting flow must always offer a place. | Carla González Mina, Daniel Diab |
 | Free times for a meeting | Network falling back to the last response, minus the times already past | Room (`cached_responses`) | Lets the user propose a meeting offline without offering a time that is already over. | Daniel Diab |
+| Last meeting proposal | Network falling back to the last response for the same user and conversation | Room (`cached_responses`, key `latest-proposal:<room or listing>`) | Offline, the Campus Guardian still knows where the other student will be. Saved per conversation, so one buyer's proposal is never used for another, and when the server no longer has a current proposal the old copy is not brought back. | Carla González Mina |
 | Notifications | Network falling back to the session copy, then to the saved copy for the same user | In-memory copy + Room (`cached_responses`) | Notifications stay visible after a failed refresh or a restart, and are never shown to another user. | Carla González Mina, Daniel Diab |
 | Wishlist and smart alerts | Network falling back to the last response for the same user | Room (`cached_responses`) | The user can check what they saved and what they are waiting for, even offline. | Daniel Diab |
 | "Popular now" badges (BQ12) | Network falling back to the saved copy of the same hour | Room (`cached_responses`, shared key `meeting_point_usage:<hour>`) | Usage by hour comes from all past exchanges and changes slowly, so the saved answer for 2 p.m. is still a good guess at 2 p.m. on another day. It has no personal data, so it is shared by every account. | Carla González Mina |
@@ -474,7 +475,8 @@ Android allows real multi-threading. We use **Kotlin coroutines** with dispatche
 - **Reactive streams (`Flow` / `StateFlow`).** The network state, the outbox tables and the chat state are streams. The ViewModels collect them in `viewModelScope`, and Compose recomposes only what changed.
 - **Background worker (WorkManager + `CoroutineWorker`).** Outbox sync runs outside the UI lifecycle, in its own worker thread, with constraints and retries managed by the OS. It sends items one by one, in order, so actions that depend on each other never race.
 - **Debouncing with `collectLatest`.** Draft auto-save waits 400 ms after the user stops typing, and cancels the previous pending write, instead of writing to disk on every key.
-- **Periodic polling in a coroutine.** The open chat refreshes on a timer inside `viewModelScope`, and the job is cancelled when the screen closes.
+- **Periodic polling in a coroutine.** `ChatViewModel` refreshes the open thread every 5 s and `ConversationsViewModel` the inbox every 10 s, each in a loop inside `viewModelScope`. The job is cancelled when the screen closes, so no request keeps running in the background. *(Carla González Mina)*
+- **Parallel loads in the meeting point screen.** `MeetingPointViewModel` loads the "Popular now" badges and the shared free times in parallel coroutines, and shows the ranking before the GPS fix arrives. A new refresh cancels the previous one, so an old answer never overwrites a newer one. *(Carla González Mina)*
 - **Batching.** Analytics events are sent in batches by size or time instead of one request per event.
 - **Reacting to memory pressure.** When the app goes to the background (`onTrimMemory`), half of the image memory cache is released; the disk copy stays.
 - **Thread-safe callbacks.** The `ConnectivityManager` callback runs on a system thread and only writes to a `StateFlow`, which is safe to read from the main thread.
@@ -507,6 +509,7 @@ Dart runs your code in one thread per isolate (the UI isolate), with an event lo
 | **Local > Private > DB** | Cached listings (`cached_materials`), queued listings (`pending_listings`), queued chat messages (`pending_messages`) | Room (SQLite) + KSP | Offline Home, offline publishing, offline chat | Daniel Diab |
 | **Local > Private > DB** | Queued check-ins, ratings and meeting proposals (`pending_actions`, payload as JSON) | Room (SQLite) | Offline exchange steps | Daniel Diab |
 | **Local > Private > DB** | Last server response per user and screen: chat threads, inbox, free times, meeting points, wishlist, notifications, alerts (`cached_responses`) | Room (SQLite) + Gson | Offline chats and saved copies | Daniel Diab |
+| **Local > Private > DB** | "Popular now" answer for each hour (shared by every account) and the last meeting proposal of each conversation (per user) (`cached_responses`) | Room (SQLite) + Gson | "Popular now" offline, Campus Guardian offline | Carla González Mina |
 | **Local > Private > Preferences** | Session (JWT, user id, email, name) | Jetpack DataStore (`session`) | Persistent login | Carla González Mina |
 | **Local > Private > Preferences** | Unfinished listing draft as JSON | Jetpack DataStore (`sell_draft`) + Gson | Sell draft auto-save | Daniel Diab |
 | **Local > Private > Files** | Pending analytics events (`pending.jsonl`) | App-specific files | Analytics pipeline | Daniel Diab |
@@ -516,7 +519,7 @@ Dart runs your code in one thread per isolate (the UI isolate), with an event lo
 
 We chose Room for data that is structured, queried and observed (lists of listings, messages and pending actions with states). For saved copies of server answers, `cached_responses` keeps one JSON row per user and screen: they are always read whole, so a table per screen would add no value. DataStore is for small key-value data that is read whole: the session and a single draft. A file is for an append-only log of events. Downloaded photos go to `cacheDir`, because Android may delete them when space is low and the app can always download them again.
 
-The Room database went from version 3 to 4 with an explicit migration that creates `cached_responses` and `pending_actions`, so users who update the app keep their queued listings and messages.
+The Room database went from version 3 to 4 with an explicit migration that creates `cached_responses` and `pending_actions`, so users who update the app keep their queued listings and messages. Version 5 adds the `roomId` column to `pending_messages`, also with an explicit migration, so a message queued offline goes to the buyer's own room.
 
 ## Flutter App
 
@@ -567,6 +570,7 @@ The features delivered in Sprint 2 are still in the app; see [Sprint 2](./Sprint
 | 21 | Chat photos shrunk and sent offline | Photos are shrunk to 1600 px before sending, so real camera photos are accepted by the server. Offline, a photo goes into the outbox pointing at the copy on the phone, shows in the thread right away and is uploaded on reconnect. | `model/local/ListingPhotoStore`, `model/sync/OutboxSync`, `viewmodel/ChatViewModel`, `view/screens/chat/ChatScreen` | Carla González Mina |
 | 22 | "Popular now" offline | The BQ12 badges use the answer saved for the same hour when the analytics service can't be reached, and the screen says how old it is (EC14). | `model/MeetingPointPopularityRepository`, `viewmodel/MeetingPointViewModel`, `view/screens/meeting/MeetingPointScreen` | Carla González Mina |
 | 23 | BQ13 endpoint and dashboard page | Word cloud of the chats that fell through, compared with the chats that ended in a sale (analytics back-end). | `analytics/views.py`, `analytics/models.py`, `analytics/templates/analytics/dashboard/bq13.html` | Carla González Mina |
+| 24 | Campus Guardian and buyer chats after an offline restart | The last meeting proposal is saved per conversation, so offline the other student stays on the map; a buyer who opened the chat from the listing still sees the saved conversation after restarting offline. | `model/MeetingProposalRepository`, `model/ChatRoomRepository`, `model/ChatRepository` | Carla González Mina |
 
 
 ## Flutter App
@@ -601,7 +605,7 @@ The features delivered in Sprint 2 are still in the app; see [Sprint 2](./Sprint
 | Author | Features owned |
 |---|---|
 | **Daniel Diab** | Account registration, input validation and limits, copy/paste blocking, filled bottom-bar icons, offline Home (Room cache, network monitor, banners), offline publishing (outbox and WorkManager), sell draft auto-save, offline chats and inbox, offline exchange steps (check-in, rating, proposal), two-level photo cache, server-side Smart Matching (app and backend), meeting confirmation event, offline wishlist and notifications |
-| **Carla González Mina** | Real chat with the backend, conversations inbox, photos in the chat (shrunk and sent offline), one chat room per buyer, campus map, shared meeting point, contact-seller analytics event, "Popular now" offline, BQ13 (endpoint and dashboard page) |
+| **Carla González Mina** | Real chat with the backend, conversations inbox, photos in the chat (shrunk and sent offline), one chat room per buyer, campus map, shared meeting point, contact-seller analytics event, "Popular now" offline, Campus Guardian and buyer chats after an offline restart, BQ13 (endpoint and dashboard page) |
 
 
 ## Summary by person Flutter
