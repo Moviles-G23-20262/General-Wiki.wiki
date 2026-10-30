@@ -178,36 +178,36 @@ Eventual connectivity means the app keeps working when the connection drops or c
 
 | | |
 |---|---|
-| **Event description** | several items in cart · tap Place order · app sends one request per item · connection drops after the server already reserved at least one |
-| **System response** | reserved items stay ordered, shown in Seller Hub · items not sent stay in the saved cart · no "Order Placed" screen, user stays on Checkout · message: "Connection lost. Order #CSW-… has … Still in your cart: …" · stops after the first network failure (no timeout per item) · back online → place the remaining items · before: whole cart cleared + "Order Placed" |
-| **Possible anti-patterns** | Lost content, Non-informative message |
+| **Event description** | The user has several items in the cart and taps *Place order*. The app sends one request per item, and the connection drops after the server has already reserved at least one of them. |
+| **System response** | The items the server reserved stay ordered and appear in the Seller Hub. The items that were never sent stay in the cart, which is saved on the phone. The app does not show "Order Placed"; the user stays on Checkout with the message *"Connection lost. Order #CSW-1002 has Arduino UNO. Still in your cart: Calculus book."* After the first network failure the app stops sending, instead of waiting for a timeout on every item. When the connection returns, the user places the remaining items. Before this change, the whole cart was cleared and the app said the order was complete. |
+| **Possible anti-patterns** | Lost content (items disappear from the cart), Non-informative message (saying the order is complete when it is not) |
 | **Caching and retrieving strategy** | N/A |
 | **Storage type** | Local > Private > Preferences (Jetpack DataStore `cart`, key `cart_<userId>`) |
-| **Stored data type** | cart items not sent to the server, per user |
+| **Stored data type** | The cart items that did not reach the server |
 | **Author** | Santiago Bernal |
 
-### EC16. Opening the Seller Hub without a connection or with a slow one
+### EC16. Opening the Seller Hub without a connection
 
 | | |
 |---|---|
-| **Event description** | open Profile / Seller Hub (purchases, sales, reviews received) · no connection, server down or slow connection · also after closing the app |
-| **System response** | saved copy shown immediately · with connection: server answer replaces it, no banner · no answer: amber banner "You're offline. Showing your purchases and sales saved X ago." · exchange detail opens (before: "Exchange not found") · connection back → banner disappears · difference: the copy is always shown first, not only when the network fails |
-| **Possible anti-patterns** | Lost content, Blocked application, Non-informative message |
+| **Event description** | The user opens Profile (Seller Hub) to see their purchases, sales and received reviews while offline, with the server down or on a slow connection, after closing the app. |
+| **System response** | The copy saved on the phone appears immediately. In the same load the app asks the server, and its answer replaces the copy without any banner. If the server never answers, an amber banner says *"You're offline. Showing your purchases and sales saved 1 min ago."* Opening an exchange from the list works offline (before, it showed "Exchange not found"). When the connection returns, the banner disappears by itself. Unlike the other saved copies, this one is always shown first, not only when the network fails, so the screen never waits on the network. |
+| **Possible anti-patterns** | Lost content, Blocked application (waiting for the network to show data the phone already has), Non-informative message |
 | **Caching and retrieving strategy** | Cache then network |
 | **Storage type** | Local > Private > DB (Room, `cached_responses`, keys `my-exchanges` and `ratings-received`, per user) |
-| **Stored data type** | last answer of `GET /exchanges` (purchases and sales) and of the reviews received, as JSON |
+| **Stored data type** | The last answer of `GET /exchanges` (purchases and sales) and of the received reviews, as JSON |
 | **Author** | Santiago Bernal |
 
 ### EC17. Coming back to the cart without a connection
 
 | | |
 |---|---|
-| **Event description** | items added to cart · app closed · app opened without a connection |
-| **System response** | cart keeps its items · can review and edit it offline · offline banner: placing the order needs a connection · Checkout button waits for the connection |
+| **Event description** | The user adds items to the cart, closes the app and opens it again without a connection. |
+| **System response** | The cart still has its items and can be reviewed and edited offline. An offline banner explains that placing the order needs a connection, and the Checkout button waits until the connection returns. |
 | **Possible anti-patterns** | Lost content, Lost user input |
 | **Caching and retrieving strategy** | N/A |
 | **Storage type** | Local > Private > Preferences (Jetpack DataStore `cart`, key `cart_<userId>`) |
-| **Stored data type** | cart items and quantities, per user |
+| **Stored data type** | The cart items and their quantities, per user |
 | **Author** | Santiago Bernal (saved cart), Daniel Diab (offline banner and checkout button) |
 
 ## Flutter App
@@ -423,6 +423,9 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 - **Server-side Smart Matching.** Alerts live on the server, which creates the `SMART_MATCH` notification when a matching listing is published. The match is not lost if the interested student's phone is offline or the app is closed at that moment; it shows up the next time notifications load.
 - **Per-user outbox.** Each queued row stores its owner. Only that user's session sends it, so another account logging in on the same phone never posts in someone else's name.
 - **Refresh on reconnect.** When the connection returns, Home, the wishlist, the alerts and the notifications reload and the outbox is flushed immediately.
+- **Partial order when the connection drops mid-request (checkout).** The app sends one request per cart item. At the first network failure it stops, keeps the reserved items as ordered and leaves the items that were not sent in the cart, and the user stays on Checkout with a message that lists both. The user never believes everything was bought when it was not, and never loses cart items.
+- **Cache then network (Seller Hub: purchases, sales and received reviews).** The saved copy is always shown first, and the same load asks the server and replaces it. The offline banner appears only if the server never answered. A new load cancels the previous one, and logging out cancels it too, so an old answer never overwrites a newer one or shows another account's data. The screen opens instantly even on slow campus Wi-Fi.
+- **Saved cart per user.** The cart is saved on the phone every time it changes (with a 300 ms debounce) and restored on log-in, even offline. Each account has its own cart (`cart_<userId>`). Building a cart takes time, and closing the app or losing the signal must not empty it.
 
 ## Flutter App
 
