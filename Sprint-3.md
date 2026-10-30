@@ -178,15 +178,37 @@ Eventual connectivity means the app keeps working when the connection drops or c
 
 | | |
 |---|---|
-| **Event description** | The user has several products in the cart and taps *Place order*. The app sends the products one by one, but the connection is lost after the server has already reserved at least one product. |
-| **System response** | Whatever the server successfully reserved remains ordered and appears in Seller Hub. Products that were not successfully sent **remain in the cart**, saved locally on the device even if the app is closed. The app does not display "Order Placed". Instead, it stays on the Checkout screen and shows *"Connection lost. Order #CSW-... has ... Still in your cart: ..."*. The app stops trying after the first failure instead of waiting for each product's timeout. Once the connection is restored, the user can place an order for the remaining products. |
-| **Before** | The entire cart was cleared, and the app displayed "Order Placed" even when some products had not been successfully ordered. |
-| **Possible anti-patterns** | Lost content (products disappearing from the cart), Non-informative message (telling the user the order was completed when it was not). |
+| **Event description** | [el usuario tiene varios productos en el carrito, toca Place order, la app los pide uno por uno y la conexión se cae después de que el servidor ya reservó al menos uno] |
+| **System response** | [lo reservado queda pedido y aparece en Seller Hub; lo no enviado se queda en el carrito guardado; no muestra "Order Placed", se queda en Checkout con el mensaje "Connection lost. Order #CSW-… has … Still in your cart: …"; deja de intentar tras la primera falla; con conexión se piden los que faltan. Antes: el carrito se vaciaba completo y decía "Order Placed"] |
+| **Possible anti-patterns** | [Lost content, Non-informative message] |
 | **Caching and retrieving strategy** | N/A |
-| **Storage type** | Local > Private > Preferences (Jetpack DataStore `cart`, key `cart_<userId>`). |
-| **Stored data type** | The cart products that were not successfully sent, stored separately for each user. |
-| **Evidence** | The three tests in `OrderRepositoryTest`. For the wiki, you can include a screenshot showing the tests passing in Android Studio, along with a screenshot from the phone if available. |
+| **Storage type** | Local > Private > Preferences (Jetpack DataStore `cart`, key `cart_<userId>`) |
+| **Stored data type** | [los productos del carrito que no alcanzaron a enviarse, por usuario] |
 | **Author** | Santiago Bernal |
+
+### EC16. Opening the Seller Hub without a connection or with a slow one
+
+| | |
+|---|---|
+| **Event description** | [el usuario abre Profile / Seller Hub (compras, ventas, reseñas recibidas) sin red, con el servidor caído o con conexión lenta, incluso después de cerrar la app] |
+| **System response** | [la copia guardada aparece al instante; con red el servidor la reemplaza sola, sin aviso; sin respuesta sale el aviso ámbar "You're offline. Showing your purchases and sales saved X ago."; el detalle de un intercambio abre normal (antes: "Exchange not found"); al volver la red el aviso desaparece] |
+| **Possible anti-patterns** | [Lost content, Blocked application, Non-informative message] |
+| **Caching and retrieving strategy** | Cache then network |
+| **Storage type** | Local > Private > DB (Room, `cached_responses`, keys `my-exchanges` and `ratings-received`, per user) |
+| **Stored data type** | [la última respuesta de GET /exchanges (compras y ventas) y de las reseñas recibidas, como JSON] |
+| **Author** | Santiago Bernal |
+
+### EC17. Coming back to the cart without a connection
+
+| | |
+|---|---|
+| **Event description** | [el usuario agrega productos al carrito, cierra la app y la abre sin conexión] |
+| **System response** | [el carrito conserva sus productos; se puede revisar y modificar sin red; el aviso offline explica que para pedir hace falta conexión y el botón de Checkout espera la conexión] |
+| **Possible anti-patterns** | [Lost content, Lost user input] |
+| **Caching and retrieving strategy** | N/A |
+| **Storage type** | Local > Private > Preferences (Jetpack DataStore `cart`, key `cart_<userId>`) |
+| **Stored data type** | [los productos del carrito y su cantidad, por usuario] |
+| **Author** | Santiago Bernal (saved cart), Daniel Diab (offline banner and checkout button) |
 
 ## Flutter App
 
