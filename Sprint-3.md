@@ -484,6 +484,8 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 | Notifications | Network falling back to the session copy, then to the saved copy for the same user | In-memory copy + Room (`cached_responses`) | Notifications stay visible after a failed refresh or a restart, and are never shown to another user. | Carla González Mina, Daniel Diab |
 | Wishlist and smart alerts | Network falling back to the last response for the same user | Room (`cached_responses`) | The user can check what they saved and what they are waiting for, even offline. | Daniel Diab |
 | "Popular now" badges (BQ12) | Network falling back to the saved copy of the same hour | Room (`cached_responses`, shared key `meeting_point_usage:<hour>`) | Usage by hour comes from all past exchanges and changes slowly, so the saved answer for 2 p.m. is still a good guess at 2 p.m. on another day. It has no personal data, so it is shared by every account. | Carla González Mina |
+| Purchases and sales (Seller Hub) | Cache then network: the saved copy is shown first and, in the same load, the server answer replaces it. The offline banner appears only if the server never answered. | Room (`cached_responses`, key `my-exchanges`, per user) | The Seller Hub is opened often to check orders and the data the phone already has is almost always still right, so showing it first makes the screen open instantly even on slow Wi-Fi, while the server stays the source of truth. A screen that already shows data never goes back to an older copy. | Santiago Bernal |
+| Received reviews | Network falling back to the last response for the same user | Room (`cached_responses`, key `ratings-received`) | The user's reputation is still visible offline, and any new review replaces the saved copy as soon as there is a connection. | Santiago Bernal |
 
 ## Flutter
 
@@ -518,6 +520,8 @@ Android allows real multi-threading. We use **Kotlin coroutines** with dispatche
 - **Batching.** Analytics events are sent in batches by size or time instead of one request per event.
 - **Reacting to memory pressure.** When the app goes to the background (`onTrimMemory`), half of the image memory cache is released; the disk copy stays.
 - **Thread-safe callbacks.** The `ConnectivityManager` callback runs on a system thread and only writes to a `StateFlow`, which is safe to read from the main thread.
+- **Parallel photo upload with structured concurrency (`async` / `awaitAll`).** When a listing with several photos is published, `ListingPhotoUploader.uploadAll` starts one `async` upload per photo inside a `coroutineScope` and waits for all of them with `awaitAll`. The photos upload at the same time instead of one after another, and the URLs come back in the order the seller chose. If one upload fails, `coroutineScope` cancels the others and the outbox retries the whole listing later, so a listing is never published with missing photos. Reading and copying the photos on the phone (`ListingPhotoStore`) runs on `Dispatchers.IO`. *(Santiago Bernal)*
+- **One load at a time for the Seller Hub.** Purchases and sales come from a `Flow` that emits twice (saved copy, then server answer), collected in `viewModelScope`. Each new load cancels the previous `Job`, and logging out cancels it too, so a late answer from an old request never overwrites newer data or shows the previous account's orders. *(Santiago Bernal)*
 
 
 ## Flutter App
@@ -554,6 +558,8 @@ Dart runs your code in one thread per isolate (the UI isolate), with an event lo
 | **Local > Private > Files** | Photos for listings being published offline (`listing-photos`) | App-specific files (`filesDir`) | Offline publishing with photos | Santiago Bernal |
 | **Local > Private > Files** | Shrunk chat photos waiting to be sent (max 1600 px, JPEG quality 85) | App-specific files (`filesDir/listing-photos`, through `ListingPhotoStore`) | Offline chat photos | Carla González Mina |
 | **Local > Private > Cache** | Downloaded photos, one file per URL (SHA-256 name), max 50 MB | `cacheDir/images` | Photos offline | Daniel Diab |
+| **Local > Private > Preferences** | Cart items and quantities as JSON, one key per user (`cart_<userId>`) | Jetpack DataStore (`cart`) + Gson | Saved cart, items kept when the connection drops mid-order | Santiago Bernal |
+| **Local > Private > DB** | Last purchases and sales (`my-exchanges`) and received reviews (`ratings-received`), per user (`cached_responses`) | Room (SQLite) + Gson | Seller Hub offline and cache then network | Santiago Bernal |
 
 We chose Room for data that is structured, queried and observed (lists of listings, messages and pending actions with states). For saved copies of server answers, `cached_responses` keeps one JSON row per user and screen: they are always read whole, so a table per screen would add no value. DataStore is for small key-value data that is read whole: the session and a single draft. A file is for an append-only log of events. Downloaded photos go to `cacheDir`, because Android may delete them when space is low and the app can always download them again.
 
@@ -609,6 +615,18 @@ The features delivered in Sprint 2 are still in the app; see [Sprint 2](./Sprint
 | 22 | "Popular now" offline | The BQ12 badges use the answer saved for the same hour when the analytics service can't be reached, and the screen says how old it is (EC14). | `model/MeetingPointPopularityRepository`, `viewmodel/MeetingPointViewModel`, `view/screens/meeting/MeetingPointScreen` | Carla González Mina |
 | 23 | BQ13 endpoint and dashboard page | Word cloud of the chats that fell through, compared with the chats that ended in a sale (analytics back-end). | `analytics/views.py`, `analytics/models.py`, `analytics/templates/analytics/dashboard/bq13.html` | Carla González Mina |
 | 24 | Campus Guardian and buyer chats after an offline restart | The last meeting proposal is saved per conversation, so offline the other student stays on the map; a buyer who opened the chat from the listing still sees the saved conversation after restarting offline. | `model/MeetingProposalRepository`, `model/ChatRoomRepository`, `model/ChatRepository` | Carla González Mina |
+| 25 | Real orders and checkout | Checkout creates one real order per item with `POST /exchanges/orders`, which reserves the listing on the server. Items reserved by someone else, removed, or that are the user's own listing are reported instead of failing the whole order. | `model/orders/OrderRepository`, `model/orders/OrdersRemoteDataSource`, `viewmodel/AppViewModel`, `views/screens/cart/CheckoutScreen` | Santiago Bernal |
+| 26 | Real Seller Hub | Purchases and sales come from `GET /exchanges`, with the buyer's name, the status (reserved or sold) and the date, instead of local sample data. | `model/orders/OrderRepository`, `views/screens/profile/ProfileScreen` | Santiago Bernal |
+| 27 | Wishlist on the backend | Saving and removing items from the wishlist uses `/wishlist`, so the wishlist follows the account on any phone. | `model/wishlist/WishlistRepository`, `model/wishlist/WishlistRemoteDataSource` | Santiago Bernal |
+| 28 | Real ratings | The rating of a completed exchange is sent to `/ratings`, and the reviews the user received are loaded from the server. | `model/ratings/RatingRepository`, `model/ratings/RatingRemoteDataSource`, `views/screens/rating/CompletionScreen` | Santiago Bernal |
+| 29 | Listing photos | Photos from the camera or the gallery are copied to the phone and uploaded with `POST /uploads` when the listing is published, also through the outbox when it was published offline. | `model/local/ListingPhotoStore`, `model/sync/ListingPhotoUploader`, `views/screens/sell/SellScreen` | Santiago Bernal |
+| 30 | Offline Seller Hub with cache then network | Purchases and sales are saved per user and shown immediately, then replaced by the server answer; received reviews are also saved. Opening an exchange no longer shows "Exchange not found" offline (EC16). | `model/orders/OrderRepository`, `model/ratings/RatingRepository`, `viewmodel/AppViewModel`, `views/screens/profile/ProfileScreen` | Santiago Bernal |
+| 31 | Saved cart per user | The cart is saved on the phone every time it changes and restored on log-in, even offline (EC17). | `model/local/CartStore`, `viewmodel/AppViewModel` | Santiago Bernal |
+| 32 | Order kept consistent when the connection drops | If the connection drops in the middle of an order, the reserved items stay ordered and the rest stay in the cart, with a message that lists both (EC15). Covered by unit tests. | `model/orders/OrderRepository`, `viewmodel/AppViewModel`, `test/.../model/orders/OrderRepositoryTest` | Santiago Bernal |
+| 33 | Parallel photo upload | The photos of a listing upload at the same time with `async` / `awaitAll`, keeping their order. | `model/sync/ListingPhotoUploader` | Santiago Bernal |
+| 34 | Real posting time in alerts | "Posted X ago" in smart alerts uses the listing's real creation date. | `views/screens/home/AlertsScreen` | Santiago Bernal |
+| 35 | MVVM structure (Sprint 2 feedback) | Login and registration logic moved to a new `AuthViewModel`; packages renamed so they follow the MVVM layers: `views` (screens, components, themes), `viewmodel` and `model`. | `viewmodel/AuthViewModel`, `views/screens/auth/*`, `views/`, `views/themes/` | Santiago Bernal |
+| 36 | BQ14 endpoint and dashboard page | Sentiment and keywords of the written reviews (analytics back-end). | `analytics/views.py`, `analytics/urls.py`, `analytics/templates/analytics/dashboard/bq14.html` | Santiago Bernal |
 
 
 ## Flutter App
@@ -644,6 +662,7 @@ The features delivered in Sprint 2 are still in the app; see [Sprint 2](./Sprint
 |---|---|
 | **Daniel Diab** | Account registration, input validation and limits, copy/paste blocking, filled bottom-bar icons, offline Home (Room cache, network monitor, banners), offline publishing (outbox and WorkManager), sell draft auto-save, offline chats and inbox, offline exchange steps (check-in, rating, proposal), two-level photo cache, server-side Smart Matching (app and backend), meeting confirmation event, offline wishlist and notifications |
 | **Carla González Mina** | Real chat with the backend, conversations inbox, photos in the chat (shrunk and sent offline), one chat room per buyer, campus map, shared meeting point, contact-seller analytics event, "Popular now" offline, Campus Guardian and buyer chats after an offline restart, BQ13 (endpoint and dashboard page) |
+| **Santiago Bernal** | Real orders and checkout, real Seller Hub, wishlist on the backend, real ratings, listing photos, offline Seller Hub with cache then network, saved cart, order kept consistent when the connection drops, parallel photo upload, real posting time in alerts, MVVM structure (Sprint 2 feedback), BQ14 (endpoint and dashboard page) |
 
 
 ## Summary by person Flutter
@@ -705,3 +724,14 @@ The features delivered in Sprint 2 are still in the app; see [Sprint 2](./Sprint
 
 **Rationale:** Two listings are the same item when they share the model, or, without a model, the same title and edition in the same category. Text is normalised first, so "Cálculo de Stewart, 8va." and "calculo de stewart 8va" count as the same. Only items published at least twice are compared. For each one the endpoint returns the minimum, median and maximum price and the spread. It also divides every price by the median of its item, so 0.8 means 20 % cheaper than usual, and groups that ratio by condition and by faculty to show the effect of each. Listings with no price are ignored. The dashboard page is `/dash-board/bq9/`.
 
+| BQ | Question | Author | Type | Endpoint |
+|----|----------|--------|------|----------|
+| 14 | What is the emotional sentiment (positive, neutral, negative) and the most common keywords found in the written reviews left for buyers and sellers? | Santiago Bernal | 5 | `GET /analytics/review-sentiment/` |
+
+### BQ 14. What is the emotional sentiment and the most common keywords in the written reviews left for buyers and sellers?
+
+**Author:** Santiago Bernal
+
+**Type:** 5, as listed in Sprint 1. It reads free text written by students, so it needs cleaning and classification steps that the other questions do not.
+
+**Rationale:** Stars alone do not say *why* students trust or distrust each other. The endpoint reads every rating and classifies each written review with a word lexicon in English and Spanish: text is turned to lower case and accents are removed, each positive word adds 1 and each negative word subtracts 1, and a negation right before a word flips it ("not good" counts as negative). A score above 0 is positive, below 0 negative, and 0 neutral. For each sentiment it returns how many reviews there are, their average stars and the ten most common words (ignoring connectors and words shorter than three letters), together with the most used rating tags. It also measures how often the text agrees with the stars (4–5 positive, 3 neutral, 1–2 negative), which shows reviews whose words say something different from their stars. Ratings with only stars and tags are counted but not classified. The dashboard page is `/dash-board/bq14/`.
