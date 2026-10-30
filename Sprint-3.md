@@ -735,3 +735,15 @@ The features delivered in Sprint 2 are still in the app; see [Sprint 2](./Sprint
 **Type:** 5, as listed in Sprint 1. It reads free text written by students, so it needs cleaning and classification steps that the other questions do not.
 
 **Rationale:** Stars alone do not say *why* students trust or distrust each other. The endpoint reads every rating and classifies each written review with a word lexicon in English and Spanish: text is turned to lower case and accents are removed, each positive word adds 1 and each negative word subtracts 1, and a negation right before a word flips it ("not good" counts as negative). A score above 0 is positive, below 0 negative, and 0 neutral. For each sentiment it returns how many reviews there are, their average stars and the ten most common words (ignoring connectors and words shorter than three letters), together with the most used rating tags. It also measures how often the text agrees with the stars (4–5 positive, 3 neutral, 1–2 negative), which shows reviews whose words say something different from their stars. Ratings with only stars and tags are counted but not classified. The dashboard page is `/dash-board/bq14/`.
+
+| BQ | Question | Author | Type | Endpoint |
+|----|----------|--------|------|----------|
+| 3 | Which photos do sellers upload most (number of photos, angles, close-ups of damage), and how does that relate to the number of buyers who contact them? | Andrés Botero | 2 | `GET /analytics/photos-vs-contacts/` |
+
+### BQ 3. Which photos do sellers upload most, and how does that relate to the number of buyers who contact them?
+
+**Author:** Andrés Botero
+
+**Type:** 2. If listings with more photos are contacted more, the app can guide sellers with a photo checklist ("add at least 3 photos") while they publish.
+
+**Rationale:** A listing's photos are the length of its `imageUrls`, and a *contact* is a buyer who opened a chat about it (`ChatRoom`), counted once per buyer and listing however many messages they send. The endpoint groups every listing into 0, 1, 2 and 3 or more photos (the threshold Sprint 1 asked about) and returns, per group, the number of listings, the average and median contacts, and the share of listings contacted at least once. It also returns the *lift* (average contacts of listings with 3+ photos divided by those with fewer, null until both groups exist), Pearson's correlation between photos and contacts, and one point per photos-and-contacts pair for the bubble chart. Older listings have had more time to be contacted, so each group also reports its average age in days and the dashboard warns when the groups differ by a week or more. Dates stored by Prisma without a time zone are read as UTC. The part about angles and close-ups of damage is not answered: nothing labels what a photo shows, so it needs an image-labelling step first. The dashboard page is `/dash-board/bq3/`.
