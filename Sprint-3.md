@@ -646,6 +646,7 @@ The features delivered in Sprint 2 are still in the app; see [Sprint 2](./Sprint
 | 19 | Offline meeting points and free times | Saved copy, then bundled campus zones; free times without the slots already past. | `lib/model/repositories/impl/meetup_repositories_impl.dart`, `assets/campus_zones.json`, `lib/model/rules/free_slot_expiry.dart` | Angie Gutiérrez | ✅ Implemented |
 | 20 | Average ticket by condition (BQ13) | Endpoint joining Exchange and Material to calculate the global average ticket and grouped by condition. Displayed as a financial insight card in the Seller Hub. | `analytics/views.py`, `lib/view/widgets/average_ticket_card.dart`, `lib/view_model/average_ticket_view_model.dart` | Angie Gutiérrez | ✅ Implemented |
 | 21 | Photos vs. buyer contacts (BQ 3) | Endpoint `GET /analytics/photos-vs-contacts/` and dashboard page `/dash-board/bq3/` (analytics back-end). Groups listings by 0, 1, 2 and 3+ photos and returns, per group, the average and median buyers who opened a chat, the share contacted at least once and the average age; plus the 3+ photos lift, Pearson's correlation and a bubble chart of every listing. | `analytics/views.py`, `analytics/urls.py`, `analytics/templates/analytics/dashboard/bq3.html`, `analytics/test_photos_vs_contacts.py` | Andrés Botero | ✅ Implemented |
+| 22 | Large JSON answers decoded in a background isolate | Server answers of 50 KB or more (all the listings, a long chat) are decoded with `Isolate.run` instead of on the UI thread, and lists of 100 or more items (listings, chats, messages, wishlist, notifications) are turned into entities there too, so scrolling and typing never freeze while they arrive. Small answers stay on the UI thread, since starting an isolate also costs time. The saved offline copy keeps the raw JSON and is mapped the same way. | `lib/model/services/background_json.dart`, `lib/app/network/api_client.dart`, `lib/model/data_sources/marketplace_remote_data_source.dart`, `lib/model/repositories/impl/marketplace_repositories_impl.dart` | Andrés Botero | ✅ Implemented |
 
 
 
@@ -680,6 +681,7 @@ The features delivered in Sprint 2 are still in the app; see [Sprint 2](./Sprint
 | 17 | Average ticket by condition (BQ 14) | `analytics/views.py`, `lib/view/widgets/average_ticket_card.dart`, `lib/view_model/average_ticket_view_model.dart` | Angie Gutiérrez | ✅ Implemented |
 | 18 | Offline meeting points and free times | `lib/model/repositories/impl/meetup_repositories_impl.dart`, `assets/campus_zones.json`, `lib/model/rules/free_slot_expiry.dart` | Angie Gutiérrez | ✅ Implemented
 | 19 | Photos vs. buyer contacts (BQ 3) | `analytics/views.py`, `analytics/urls.py`, `analytics/templates/analytics/dashboard/bq3.html`, `analytics/test_photos_vs_contacts.py` | Andrés Botero | ✅ Implemented |
+| 20 | Large JSON answers decoded in a background isolate | `lib/model/services/background_json.dart`, `lib/app/network/api_client.dart` | Andrés Botero | ✅ Implemented |
 
 
 # Implemented Business Questions (BQs)
