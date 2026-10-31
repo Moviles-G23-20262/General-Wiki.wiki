@@ -653,6 +653,7 @@ The features delivered in Sprint 2 are still in the app; see [Sprint 2](./Sprint
 | 18 | Offline analytics queue | Events are appended to `pending.jsonl` first and uploaded in batches, with their real time and a client UUID; the file being sent is swapped atomically, so new events keep being written. | `lib/model/services/analytics_sync_service.dart`, `lib/model/repositories/impl/analytics_event_repository_impl.dart`, `lib/model/use_cases/track_event_use_case.dart` | Angie Gutiérrez | ✅ Implemented |
 | 19 | Offline meeting points and free times | Saved copy, then bundled campus zones; free times without the slots already past. | `lib/model/repositories/impl/meetup_repositories_impl.dart`, `assets/campus_zones.json`, `lib/model/rules/free_slot_expiry.dart` | Angie Gutiérrez | ✅ Implemented |
 | 20 | Average ticket by condition (BQ13) | Endpoint joining Exchange and Material to calculate the global average ticket and grouped by condition. Displayed as a financial insight card in the Seller Hub. | `analytics/views.py`, `lib/view/widgets/average_ticket_card.dart`, `lib/view_model/average_ticket_view_model.dart` | Angie Gutiérrez | ✅ Implemented |
+| 21 | Photos vs. buyer contacts (BQ 3) | Endpoint `GET /analytics/photos-vs-contacts/` and dashboard page `/dash-board/bq3/` (analytics back-end). Groups listings by 0, 1, 2 and 3+ photos and returns, per group, the average and median buyers who opened a chat, the share contacted at least once and the average age; plus the 3+ photos lift, Pearson's correlation and a bubble chart of every listing. | `analytics/views.py`, `analytics/urls.py`, `analytics/templates/analytics/dashboard/bq3.html`, `analytics/test_photos_vs_contacts.py` | Andrés Botero | ✅ Implemented |
 
 
 
@@ -686,6 +687,7 @@ The features delivered in Sprint 2 are still in the app; see [Sprint 2](./Sprint
 | 16 | Average time to mark an item as sold (BQ 11) | What is the average time (in days) it takes for a newly listed academic item to be marked as sold? - files | Sabrina Noguera | ✅ Implemented  |
 | 17 | Average ticket by condition (BQ 14) | `analytics/views.py`, `lib/view/widgets/average_ticket_card.dart`, `lib/view_model/average_ticket_view_model.dart` | Angie Gutiérrez | ✅ Implemented |
 | 18 | Offline meeting points and free times | `lib/model/repositories/impl/meetup_repositories_impl.dart`, `assets/campus_zones.json`, `lib/model/rules/free_slot_expiry.dart` | Angie Gutiérrez | ✅ Implemented
+| 19 | Photos vs. buyer contacts (BQ 3) | `analytics/views.py`, `analytics/urls.py`, `analytics/templates/analytics/dashboard/bq3.html`, `analytics/test_photos_vs_contacts.py` | Andrés Botero | ✅ Implemented |
 
 
 # Implemented Business Questions (BQs)
