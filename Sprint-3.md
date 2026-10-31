@@ -226,17 +226,6 @@ In the Flutter app an offline situation reaches the code as a NetworkException t
 | **Stored data type** | One JSON row per user and screen (materials:<userId>) with the time it was saved. |
 | **Author** | Sabrina Noguera |
 
-###  EC2. Searching without a connection
-
-| | |
-|---|---|
-| **Event description** | The user types in the search box or applies filters and sorting while offline. |
-| **System response** | The search runs on the listings saved on the phone, so the filters and the SortStrategy keep working. A bar above the results says "Waiting for connection. Searching the listings saved on this phone." The empty state says whether it is empty because nothing matches or because nothing was saved. When the connection returns, the listings refresh and the results update by themselves. |
-| **Possible anti-patterns** | Non-informative message ("No items found" with no reason), Blocked application, Lost content. |
-| **Caching and retrieving strategy** | Network falling back to cache. |
-| **Storage type** | Local > Private > DB (sqflite, cached_responses) |
-| **Stored data type** | One JSON row per user and screen (materials:<userId>) with the time it was saved. (The listings JSON of EC1) |
-| **Author** | !!!!! |
 
 ### EC3. Publishing a listing without a connection
 
@@ -571,12 +560,10 @@ The Room database went from version 3 to 4 with an explicit migration that creat
 |---|---|---|---|---|
 | Local > Private > DB | Queued chat messages (`pending_messages`), queued listings (`pending_listings`) | sqflite (SQLite) | Offline chat, offline publishing | Sabrina Noguera (messages), Angie Gutiérrez (listings) |
 | Local > Private > DB | Queued exchange confirmations, ratings and meeting proposals (`pending_actions`, added in database version 2, payload as JSON) | sqflite | Offline exchange steps | Andrés Botero |
-| Local > Private > DB | Last server response per user and screen: listings, chat threads, inbox, free times, meeting points, wishlist, notifications, profile (`cached_responses`) | sqflite + `dart:convert` | Offline browsing, search, chats and saved copies | !!!!! |
 | Local > Private > Preferences | Unfinished listing draft (`sell_draft`) | shared_preferences | Sell draft auto-save | Angie Gutiérrez |
 | Local > Private > Preferences | Registration draft without passwords (`register_draft`) | shared_preferences | Account creation offline | Sabrina Noguera. |
 | Local > Private > Preferences | Rating draft (`rating_draft:<userId>:<exchangeId>`) | shared_preferences | Rating offline | Andrés Botero. |
 | Local > Private > Preferences | `allow_mobile_data` option | shared_preferences | Optional data use | Sabrina Noguera. |
-| Local > Private > Preferences (encrypted) | Session token (JWT) | flutter_secure_storage (already used) | Persistent login | !!!! |
 | Local > Private > Files | Photos of listings being published offline (`pending_photos/`) | `path_provider` (documents folder) | Offline publishing with photos | Angie Gutiérrez |
 | Local > Private > Files | Pending analytics events (`pending.jsonl`) | `path_provider` | Analytics pipeline. | Angie Gutiérrez |
 | Local > Private > Cache | Downloaded photos, one file per URL | `cached_network_image` (cache folder) | Photos offline | Sabrina Noguera |
