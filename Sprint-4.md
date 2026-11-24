@@ -189,6 +189,8 @@ Sprint 2 and Sprint 3 features are still in the app. Full tables: [Sprint 2](./S
 | 6 | Faster Home and Search (MO4, MO6), text-cleaning rules prepared once (MO5) | See Micro-Optimizations | views/screens/home/HomeScreen, views/screens/search/SearchScreen, views/screens/product/ProductDetailScreen, viewmodel/AppViewModel, model/domain/InputValidation | Daniel Diab |
 | 7 | UI/UX review fixes (FIX1–FIX5, UX1–UX7) | See the table below | See the table below | Daniel Diab |
 | 8 | Major picker in registration | Choose the major from the list of Uniandes programs | model/domain/UniandesMajors, views/screens/auth/RegisterScreen | Santiago Bernal |
+| 9 | Seller profile (new view) | "See New Views" + the 4 strategies: parallel requests, in memory LRU cache, seller_profiles Room table, and offline support | New Views files + AppContainer, model/local/CampusSwapDatabase | Santiago Bernal |
+| 10 | Lighter photos, alert matching off the main thread, and Seller hub reloads without unnecessary redraws (MO7, MO8, MO9) | "See Micro-Optimizations"|model/local/ListingPhotoStore, model/domain/AlertMatching, viewmodel/AppViewModel, views/screens/home/AlertsScreen| Santiago Bernal |
 
 **Sprint 4: bugs and UX problems we found in our own review, and how we fixed them**
 
