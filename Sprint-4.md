@@ -35,9 +35,9 @@ CampusSwap is a peer-to-peer marketplace where university students buy, sell and
 | MO4 | Home, Search and related lists rebuilt only when something changes | CPU profiler (System Trace) + Layout Inspector | Time spent building the lists and number of recompositions | Daniel Diab |
 | MO5 | Text-cleaning rules prepared once | Memory Profiler (allocations) | Objects created while typing | Daniel Diab |
 | MO6 | Featured sellers calculated only when the catalogue changes | CPU profiler (System Trace) | Number of calculations and total time | Daniel Diab |
-| MO7 | Listing photos are decoded directly to their final size, releasing each bitmap afterward | Memeory profiler (live native memory) + CPU profiler (system trace) | Native memory increase when uploading 5 gallery photos; execution time of 'ListingPhotoStore.shrink' | Santiago Bernal|
-| MO8 | Alert matches are claculated once per change and executed on a background thread | CPU profiler (System trace) | Total execution time and thread used by the 'Alerts.match' section with a fixed scenario | Santiago Bernal|
-| MO9 | Seller hub does not clear and repopulate its lists when the server returns unchanged data | CPU profiler (system trace) | 'SellerHub.replaceLists' section and 'Compose:recompose' execution time across 5 (pull-to-refresh) operations | Santiago Bernal|
+| MO7 | Listing photos are decoded directly to their final size, releasing each bitmap afterward | Memory profiler (live native memory) + CPU profiler (System Trace) | Native memory increase when adding 5 gallery photos; execution time of `ListingPhotoStore.shrink` | Santiago Bernal |
+| MO8 | Alert matches are calculated once per change and executed on a background thread | CPU profiler (System Trace) | Total execution time and thread used by the `Alerts.match` section with a fixed scenario | Santiago Bernal |
+| MO9 | Seller Hub does not clear and repopulate its lists when the server returns unchanged data | CPU profiler (System Trace) | `SellerHub.replaceLists` section and `Compose:recompose` execution time across 5 pull-to-refresh operations | Santiago Bernal |
 
 ### MO1. Poll chats and the inbox only while they are on screen and online
 
