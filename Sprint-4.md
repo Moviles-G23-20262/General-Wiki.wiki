@@ -35,6 +35,9 @@ CampusSwap is a peer-to-peer marketplace where university students buy, sell and
 | MO4 | Home, Search and related lists rebuilt only when something changes | CPU profiler (System Trace) + Layout Inspector | Time spent building the lists and number of recompositions | Daniel Diab |
 | MO5 | Text-cleaning rules prepared once | Memory Profiler (allocations) | Objects created while typing | Daniel Diab |
 | MO6 | Featured sellers calculated only when the catalogue changes | CPU profiler (System Trace) | Number of calculations and total time | Daniel Diab |
+| MO7 | Listing photos are decoded directly to their final size, releasing each bitmap afterward | Memeory profiler (live native memory) + CPU profiler (system trace) | Native memory increase when uploading 5 gallery photos; execution time of 'ListingPhotoStore.shrink' | Santiago Bernal|
+| MO8 | Alert matches are claculated once per change and executed on a background thread | CPU profiler (System trace) | Total execution time and thread used by the 'Alerts.match' section with a fixed scenario | Santiago Bernal|
+| MO9 | Seller hub does not clear and repopulate its lists when the server returns unchanged data | CPU profiler (system trace) | 'SellerHub.replaceLists' section and 'Compose:recompose' execution time across 5 (pull-to-refresh) operations | Santiago Bernal|
 
 ### MO1. Poll chats and the inbox only while they are on screen and online
 
@@ -86,6 +89,31 @@ A unit test checks the rhythm: 4 requests in 30 s online, 1 request in 5 minutes
 
 **How we measured it.** CPU profiler (System Trace): number of calculations and total time while switching the theme 10 times on Home. Before, one calculation per redraw; after, none unless the listings change.
 
+### MO7. Decode listing photos straight to their final size
+
+**Problem.** When adding a photo from the camera or gallery, `ListingPhotoStore.shrink` resized it to a maximum of 1600 px on the longest side in two steps. It first decoded the image using `inSampleSize` to 1600–3200 px (e.g., 4000×3000 → 2000×1500, ≈12 MB) and then created a second bitmap at 1600×1200 (≈7.7 MB). Both bitmaps remained in memory simultaneously, using approximately 20 MB per photo while waiting for the garbage collector.
+
+**What we changed.** The decoder now produces the final size directly using `inSampleSize` + `inDensity`/`inTargetDensity`, creating only one bitmap. A second bitmap is created only when rotation is required (EXIF); in that case, the first bitmap is immediately released using `recycle()`. The final bitmap is also released after compression. The output remains the same 1600 px JPEG at quality 85.
+
+**How we measured it.** Samsung SM-S931B. We opened the app, navigated to Sell, and added the same 5 gallery photos one at a time in the same order. Memory Profiler (View Live Telemetry) was used to measure Native memory before the first photo and at the peak after the fifth. System Trace was used to measure the total execution time of `ListingPhotoStore.shrink`.
+
+### MO8. Calculate alert matches off the main thread, only when the underlying data changes
+
+**Problem.** `alertMatches` was a getter that iterated through all active alerts and the entire catalogue (`filter` + `flatMap` + `distinctBy` + `sortedBy`) every time it was accessed, always on the main thread. Home (banner), Notifications, Wishlist, and Alerts accessed it during every recomposition. In the trace, the only caller was `Compose:recompose`, meaning matches were recalculated because the UI was redrawn, not because the underlying data had changed. Each Alerts card also performed another full iteration to count its matches (`matches.count { … }`).
+
+**What we changed.** Added `findAlertMatches` (`model/domain/AlertMatching`), which produces the same result in a single pass per alert without creating intermediate lists, with 3 unit tests (`AlertMatchingTest`). `AppViewModel` now calculates matches using `snapshotFlow` + `collectLatest` on `Dispatchers.Default`, only when alerts, the catalogue, the user, or reservations change. A new change cancels any previous calculation still in progress. The match count for each alert is also calculated together with the matches (`matchCountByAlert`).
+
+**How we measured it.** Samsung SM-S931B, System Trace, `Alerts.match` section, Bottom Up (total time across all calls). The before measurement was taken with only the `trace("Alerts.match")` marker added to the old getter, and the after measurement with the same marker inside the new background calculation. The test scenario used 3 active alerts ("Stewart", "Casio", and the Textbooks category): open Alerts, disable and enable each alert (6 taps), open and close the form twice, and navigate through Home → Notifications → Wishlist → Alerts.
+
+### MO9. Avoid unnecessary Seller Hub list updates
+
+**Problem.** `loadOrders` uses a cache-then-network approach: it emits the cached data first and then the server response. Each emission triggered `clear()` + `addAll()` on the purchase and sales lists. `loadMyReviews` did the same with reviews. Even when the server returned unchanged data, each list was cleared and repopulated, causing two state changes. As a result, the entire Seller Hub was redrawn every time the screen was opened or pull-to-refresh was triggered, and the list briefly appeared empty.
+
+**What we changed.** Added `replaceIfChanged`, which compares the new list with the currently displayed list and does nothing if they are identical. When changes are detected, the list is replaced in a single snapshot using `Snapshot.withMutableSnapshot`, ensuring that the UI never sees an empty list.
+
+**How we measured it.** Samsung SM-S931B, System Trace. Layout Inspector could not load the component tree on this device (a compose.ui 1.7.0 warning was displayed), so a trace marker named `SellerHub.replaceLists` was used around the replacement operation. The before measurement was taken with the marker around the old `clear()`/`addAll()` operations, and the after measurement with the marker inside `replaceIfChanged`, so it only appears when a replacement actually occurs. The test scenario consisted of opening Seller Hub and performing pull-to-refresh 5 times.
+
+
 
 ## Flutter App
 
@@ -129,6 +157,7 @@ A unit test checks the rhythm: 4 requests in 30 s online, 1 request in 5 minutes
 |---|---|---|---|
 | Forgot password | Asks for the institutional email, emails a 6-digit code, then takes the code and a new password and signs the user in | views/screens/auth/ForgotPasswordScreen, views/screens/auth/EmailCodeFields, viewmodel/AuthViewModel, model/auth/AuthRepository, model/remote/AuthApi | Daniel Diab |
 | Verify email | After registering, the user types the code sent to their email, and can ask for a new one | views/screens/auth/VerifyEmailScreen, views/screens/auth/EmailCodeFields, viewmodel/AuthViewModel | Daniel Diab |
+|Seller profile|Opened by tapping the seller's name or avatar on a listing's detail screen. Displays another student's public profile, including average rating, number of reviews, items sold and currently listed, the 3 most frequent tags ("Buyers say"), 5-to-1-star rating bars, currently available listings (which open their detail screens), and all reviews with star ratings, text, tags, buyer information, and dates. Works offline using the locally stored copy|views/screens/seller/SellerProfileScreen, viewmodel/SellerProfileViewModel, model/sellers/SellerProfile, model/sellers/SellerProfileRepository, model/local/SellerProfileStore, views/screens/product/ProductDetailScreen (entry point), views/navigation/CampusSwapApp, views/navigation/Destinations|Santiago Bernal|
 
 
 ## Flutter App
