@@ -242,6 +242,14 @@ Sprint 2 and Sprint 3 features are still in the app. Full tables: [Sprint 2](./S
 
 **Rationale:** It tells the team where to debug first and which devices to prioritize in testing. The team decided that crashes are answered in Firebase Crashlytics, not in our backend. Until this sprint the Android app had no Firebase: its crashes stayed in a local file and BQ1 could not be answered for Android. Crashlytics already groups each crash by OS version and device model. The app adds what Crashlytics can't know by itself. Every time the user changes screen, the app tells Crashlytics which screen it is (for example "chat") and which feature it belongs to (sign-in, browsing, publishing a listing, checkout, chat, meeting point, exchange and rating, smart matching, or Seller Hub). It also records an anonymous user id (never the email) and the last steps the user took, so each crash report shows what happened right before it. In the Crashlytics console, crashes can be filtered and counted by screen, by feature, by OS version and by device model. Firebase is only switched on when the project has its Firebase configuration file, so teammates without it can still build and run the app.
 
+### BQ 17. Do listings from sellers with better ratings and more reviews get more buyers interested and sell faster than those from new or low-rated sellers?
+
+**Author:** Santiago Bernal
+
+**Type:** 3, feature improvement (reviews and the Seller profile).
+
+**Rationale:** If listings from well-rated sellers get more buyers in the chat and sell faster, reviews build trust, so it is worth showing them (Seller profile) and asking for them after every exchange. If new sellers without reviews barely sell, they need a push, such as a "new verified seller" badge. If reputation changes nothing, the review system or the way it is shown must be redesigned. Each listing is grouped by its seller's current average stars (no reviews, below 3, 3–4, 4–4.5, 4.5 and up) and, separately, by how many reviews the seller has (0, 1–2, 3–5, 6+). For each group: share of listings with at least one buyer in the chat, distinct buyers per listing, share sold and median days to sell. It complements BQ14: BQ14 measures what reviews say, BQ17 whether they change how buyers behave. Answered in the analytics back end at `GET /analytics/seller-reputation/` and the dashboard page `/dash-board/bq17/`. Limitation: it uses the seller's reputation today, not the one they had when the listing was published.
+
 
 ## Flutter App
 
@@ -266,6 +274,7 @@ The Sprint 3 strategies (EC1–EC17) still apply; see [Sprint 3](./Sprint-3). Ad
 | Upload that can be safely repeated | Analytics events | A batch sent again after a lost response or a crash is stored only once by the server, so a bad connection never duplicates BQ data | 4 | Daniel Diab |
 | Crash reports stored and sent later | Crashlytics (BQ1) | A crash on campus without signal is saved on the phone and uploaded the next time the app opens with a connection | 4 | Daniel Diab |
 | Reload by hand | Pull to refresh on Home, Messages, Notifications and the Seller Hub | When the signal comes back the user can reload right away instead of waiting for the next automatic update. Offline the reload ends quickly and the saved copy and its offline banner stay | 4 | Daniel Diab |
+| Cache then network, falling back to the saved copy | Seller profile | The saved profile appears at once and the server answer replaces it. Offline it shows the saved profile with an amber "saved X ago" banner; a seller never opened before shows "No connection" with a button to go back. It reloads by itself when the connection returns, and with pull to refresh | 4 | Santiago Bernal |
 
 
 ## Flutter App
@@ -288,6 +297,7 @@ The Sprint 3 storage (Room, DataStore, files, cache) is unchanged; see [Sprint 3
 | Local > Private > Files | Crash reports waiting to be uploaded | Firebase Crashlytics | BQ1 | 4 | Daniel Diab |
 | Local > Private > Files (change) | The pending analytics events file is read only once to know its size, and only in part when uploading | App-specific files | MO3 | 4 | Daniel Diab |
 | Local > Private > Preferences (change) | Saved carts are restored with one unit per listing | Jetpack DataStore | FIX2 | 4 | Daniel Diab |
+| Local > Private > Database | Table `seller_profiles`: for each seller, the last server answer for their reviews and listings (JSON) and when it was saved. Keeps the 30 most recent sellers; older rows are deleted in the same transaction. Database v6 → v7 with a migration, no existing data is lost | Room | Seller profile | 4 | Santiago Bernal |
 
 
 ## Flutter App
@@ -313,6 +323,9 @@ The Sprint 3 strategies (dispatchers, single shared downloads, mutual exclusion,
 | Parallel reloads | Pull to refresh on Home (listings and notifications) and the Seller Hub (orders and reviews, then messages) | The reloads run at the same time, and the spinner waits until all of them finish | 4 | Daniel Diab |
 | Session changes handled off the main thread | Crash reporting setup | Keeps the crash reports linked to the signed-in user without slowing the screen | 4 | Daniel Diab |
 | Thread-safe counter | Analytics queue size (MO3) | The crash handler and the analytics uploader can both add events at the same time; the counter is changed under the same lock as the file, so it never gets out of sync | 4 | Daniel Diab |
+| Parallel requests with structured concurrency | Seller profile (`GET /ratings?userId=` and `GET /materials?sellerId=`) | Both requests run at the same time with `async`/`await` inside `coroutineScope`, so the wait is the slowest one, not the sum. If one fails, the other is cancelled and the saved copy is used | 4 | Santiago Bernal |
+| CPU work off the main thread | Seller profile | Grouping stars and tags, mapping the listings and reading/writing the saved JSON run on `Dispatchers.Default`, so the screen doesn't stall for sellers with many reviews | 4 | Santiago Bernal |
+| Latest-only background calculation | Alert matches (Home, Notifications, Wishlist, Alerts) — MO8 | Matches are calculated on `Dispatchers.Default` only when their data changes; if a new change arrives during a calculation, the old one is cancelled (`collectLatest`) and only the latest result is published | 4 | Santiago Bernal |
 
 ## Flutter App 
 
@@ -334,6 +347,7 @@ The Sprint 3 caches (Room listings, two-level photo cache, saved server response
 | Home's new listings, recommendations, featured sellers and banner counts; Search results; related items | Keep the last result and recalculate it only when its data changes | Jetpack Compose derived state | Redraws for unrelated reasons reuse the last result instead of recalculating it | 4 | Daniel Diab |
 | Analytics queue size | Keep the count in memory and update it when events are added or sent | In-memory counter | Avoids reading the whole file every time an event is recorded | 4 | Daniel Diab |
 | Text-cleaning rules for input fields and icons | Prepare once, reuse | Kept in memory for the whole app | Avoids building the same rules again on every key | 4 | Daniel Diab |
+| Seller profile | Keep the last 20 profiles in memory; one opened less than 2 minutes ago is shown without network or disk. Pull to refresh skips the cache | `android.util.LruCache` | Going back and forth between a listing and its seller's profile is instant and doesn't repeat requests | 4 | Santiago Bernal |
 
 ## Flutter App 
 
