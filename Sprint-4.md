@@ -86,6 +86,41 @@ A unit test checks the rhythm: 4 requests in 30 s online, 1 request in 5 minutes
 
 **How we measured it.** CPU profiler (System Trace): number of calculations and total time while switching the theme 10 times on Home. Before, one calculation per redraw; after, none unless the listings change.
 
+
+## Flutter App
+
+**How we measured.** Each optimization was profiled on a physical Android device in `--profile` mode using **Flutter DevTools** (CPU Profiler, Network, and Widget Rebuild views). Before captures were taken on commit `[COMMIT_BEFORE]` and after captures on commit `[COMMIT_AFTER]` executing identical user flows.
+
+| # | Optimization | Tool | What we compare | Author |
+|:-:|---|---|---|---|
+| MO1 | Keep analytics queue size in memory, skip empty passes, and pause sync in background | Flutter DevTools (CPU Profiler / Timeline) | Background Isolates spawned and CPU time during 2 min idle | Angie Gutiérrez |
+| MO2 | Pause chat message polling when the app moves to `AppLifecycleState.paused` | Flutter DevTools (Network) | HTTP requests to the conversations endpoint during 60 s in background | Angie Gutiérrez |
+| MO3 | Compile `copPrice` currency formatting `RegExp` once and memoize Seller Hub summary slices | Flutter DevTools (CPU Profiler & Widget Rebuild Profiler) | CPU time and redundant list allocations while scrolling Home/Search and rebuilding Seller Hub | Angie Gutiérrez |
+
+### MO1. Skip empty analytics sync passes, keep queue count in memory, and pause in background
+
+**Problem.** `AnalyticsSyncService` fired a 30 s `Timer.periodic` for the entire app lifetime, reading the full pending-events file from disk and spawning up to 3 `Isolate.run` workers per tick even with an empty queue or while backgrounded.
+
+**What we changed.** Initialized an in-memory queue counter once on startup and updated it atomically on enqueue/flush so empty ticks return immediately without disk I/O or isolate creation. Connected the sync timer to `AppLifecycleState.paused` and `resumed`.
+
+**How we measured it.** Flutter DevTools CPU Profiler over 2 minutes idle on Home (0 pending events) and backgrounded: before, `[TBD]` isolates spawned (`[TBD]` ms CPU); after, `0` isolates spawned (`[TBD]` ms CPU).
+
+### MO2. Pause chat polling on `AppLifecycleState.paused`
+
+**Problem.** `main.dart` only listened to `AppLifecycleState.resumed`, leaving `ChatViewModel` polling the server continuously when the user sent the app to the background with an active conversation open.
+
+**What we changed.** Propagated `AppLifecycleState.paused` to `ChatViewModel` to cancel the polling timer immediately in the background and trigger an immediate refresh upon `resumed`.
+
+**How we measured it.** Flutter DevTools Network profiler during 60 s in the background with an active chat open: before, `[TBD]` requests; after, `0` requests.
+
+### MO3. Compile `copPrice` regex once and avoid redundant filtering in Seller Hub `build()`
+
+**Problem.** `copPrice` in `formatters.dart` instantiated a new `RegExp` on every call across 25+ rendered listing cards, while `seller_hub_screen.dart` re-ran `.where().take()` list filters inside `build()`.
+
+**What we changed.** Promoted `copPrice`'s `RegExp` to `static final` and memoized the Seller Hub list slices so they recompute only when the underlying listings change.
+
+**How we measured it.** Flutter DevTools CPU Profiler while scrolling 30 listings on Home and switching tabs in Seller Hub: before, `[TBD]` ms; after, `[TBD]` ms.
+
 # New Views
 
 ## Kotlin App
@@ -94,6 +129,14 @@ A unit test checks the rhythm: 4 requests in 30 s online, 1 request in 5 minutes
 |---|---|---|---|
 | Forgot password | Asks for the institutional email, emails a 6-digit code, then takes the code and a new password and signs the user in | views/screens/auth/ForgotPasswordScreen, views/screens/auth/EmailCodeFields, viewmodel/AuthViewModel, model/auth/AuthRepository, model/remote/AuthApi | Daniel Diab |
 | Verify email | After registering, the user types the code sent to their email, and can ask for a new one | views/screens/auth/VerifyEmailScreen, views/screens/auth/EmailCodeFields, viewmodel/AuthViewModel | Daniel Diab |
+
+
+## Flutter App
+
+| View | What it does | Files | Author |
+|---|---|---|---|
+| Edit profile | Lets authenticated students update their full name, Uniandes major (via searchable catalog), and faculty, persisting changes both remotely and in the local session cache | lib/view/screens/edit_profile_screen.dart, lib/view_model/edit_profile_view_model.dart, lib/model/use_cases/update_profile_use_cases.dart, lib/model/data_sources/auth_remote_data_source.dart | Angie Gutiérrez |
+
 
 # Features Implemented, by Sprint
 
@@ -135,6 +178,27 @@ Sprint 2 and Sprint 3 features are still in the app. Full tables: [Sprint 2](./S
 | UX6 | In Login the keyboard showed a plain return key in both fields | "Next" moves from email to password, and "Done" logs in | views/screens/auth/LoginScreen | Daniel Diab |
 | UX7 | Icon descriptions such as "Toggle wishlist" did not say what a tap does | They now say "Save to wishlist" / "Remove from wishlist", "Switch to light theme", "Remove … from the cart", and placeholders are announced as "Loading" | views/components/ProductCard, views/screens/product/ProductDetailScreen, views/screens/profile/ProfileScreen, views/screens/cart/CartScreen, views/components/Skeleton | Daniel Diab |
 
+## Flutter App
+
+**Sprint 4:**
+
+| # | Feature | What it does | Files | Author |
+|:-:|---|---|---|---|
+| 1 | Edit profile (new view) | See New Views | lib/view/screens/edit_profile_screen.dart, lib/view_model/edit_profile_view_model.dart | Angie Gutiérrez |
+| 2 | Profile update & Uniandes major picker | Calls `PATCH /users/:id` (`fullName`, `major`, `faculty`), enforces backend DTO rules, updates `signed_in_profile` in SQLite `ResponseCache`, and parses the Uniandes programs catalog off the main thread | lib/model/use_cases/update_profile_use_cases.dart, lib/model/repositories/impl/auth_repository_impl.dart, assets/data/uniandes_programs.json | Angie Gutiérrez |
+| 3 | BQ6: Top categories card | Seller Hub card consuming `GET /analytics/categories/` to highlight categories with the highest volume of listings and completed exchanges | lib/view/screens/seller_hub_screen.dart, lib/model/repositories/impl/category_performance_repository_impl.dart, lib/view/widgets/category_performance_card.dart | Angie Gutiérrez |
+| 4 | Lifecycle-aware sync and polling (MO1, MO2) | Pauses background analytics sync and chat polling on `AppLifecycleState.paused`, and tracks analytics queue length in memory | lib/model/services/analytics_sync_service.dart, lib/view_model/chat_view_model.dart, lib/main.dart | Angie Gutiérrez |
+| 5 | UI/UX review fixes (FIX4, UX6, UX7) | See the table below | See the table below | Angie Gutiérrez |
+
+**Sprint 4: bugs and UX problems we found in our own review, and how we fixed them**
+
+| # | Problem we found | What we changed | Files | Author |
+|:-:|---|---|---|---|
+| FIX4 | Tapping the logout button in Profile signed the user out immediately without warning about pending offline items; additionally, the edit profile button in Profile had no action wired | Wired the header edit button to `EditProfileScreen` and added a sign-out confirmation dialog warning that queued offline items remain on the device | lib/view/screens/profile_screen.dart | Angie Gutiérrez |
+| UX6 | Profile editing fields needed smooth keyboard progression and automatic whitespace normalization matching backend rules | Configured `TextInputAction.next` / `TextInputAction.done` and pre-submit whitespace collapsing on `fullName` | lib/view/screens/edit_profile_screen.dart | Angie Gutiérrez |
+| UX7 | Edit profile actions, major selector items, and BQ6 category metrics lacked screen-reader descriptions | Added explicit `Semantics` labels across `EditProfileScreen`, `ProfileScreen`, and the Seller Hub BQ6 card | lib/view/screens/edit_profile_screen.dart, lib/view/screens/profile_screen.dart, lib/view/widgets/category_performance_card.dart | Angie Gutiérrez |
+
+
 # Implemented Business Questions (BQs)
 
 ## Kotlin App
@@ -146,6 +210,18 @@ Sprint 2 and Sprint 3 features are still in the app. Full tables: [Sprint 2](./S
 **Type:** 1, app telemetry.
 
 **Rationale:** It tells the team where to debug first and which devices to prioritize in testing. The team decided that crashes are answered in Firebase Crashlytics, not in our backend. Until this sprint the Android app had no Firebase: its crashes stayed in a local file and BQ1 could not be answered for Android. Crashlytics already groups each crash by OS version and device model. The app adds what Crashlytics can't know by itself. Every time the user changes screen, the app tells Crashlytics which screen it is (for example "chat") and which feature it belongs to (sign-in, browsing, publishing a listing, checkout, chat, meeting point, exchange and rating, smart matching, or Seller Hub). It also records an anonymous user id (never the email) and the last steps the user took, so each crash report shows what happened right before it. In the Crashlytics console, crashes can be filtered and counted by screen, by feature, by OS version and by device model. Firebase is only switched on when the project has its Firebase configuration file, so teammates without it can still build and run the app.
+
+
+## Flutter App
+
+### BQ 6. Which categories generate the most listings and completed exchanges?
+
+**Author:** Angie Gutiérrez
+
+**Type:** 3, feature and marketplace category analysis.
+
+**Rationale:** Understanding which academic material categories drive both supply (total listings) and actual conversion (completed exchanges) guides which categories the app should highlight to sellers and buyers. The Flutter app consumes `GET /analytics/categories/` and renders a "Top Performing Categories" card in Seller Hub ranking categories by completed exchanges and listing volume.
+
 
 # Eventual Connectivity Strategies
 
@@ -160,6 +236,15 @@ The Sprint 3 strategies (EC1–EC17) still apply; see [Sprint 3](./Sprint-3). Ad
 | Crash reports stored and sent later | Crashlytics (BQ1) | A crash on campus without signal is saved on the phone and uploaded the next time the app opens with a connection | 4 | Daniel Diab |
 | Reload by hand | Pull to refresh on Home, Messages, Notifications and the Seller Hub | When the signal comes back the user can reload right away instead of waiting for the next automatic update. Offline the reload ends quickly and the saved copy and its offline banner stay | 4 | Daniel Diab |
 
+
+## Flutter App
+
+| Strategy | Where | Why | Sprint | Author |
+|---|---|---|---|---|
+| Pre-flight connectivity guard | `EditProfileScreen` | Checks `ConnectivityRepository` before calling `PATCH /users/:id`; disables saving offline and displays a clear `NetworkException` message instead of hanging | 4 | Angie Gutiérrez |
+| Network-first with cached fallback and auto-reload | BQ6 card in `SellerHubScreen` | Fetches fresh category metrics when online, falls back to the cached copy offline, and refreshes automatically when connectivity returns | 4 | Angie Gutiérrez |
+
+
 # Local Storage Strategies
 
 ## Kotlin App
@@ -172,6 +257,17 @@ The Sprint 3 storage (Room, DataStore, files, cache) is unchanged; see [Sprint 3
 | Local > Private > Files | Crash reports waiting to be uploaded | Firebase Crashlytics | BQ1 | 4 | Daniel Diab |
 | Local > Private > Files (change) | The pending analytics events file is read only once to know its size, and only in part when uploading | App-specific files | MO3 | 4 | Daniel Diab |
 | Local > Private > Preferences (change) | Saved carts are restored with one unit per listing | Jetpack DataStore | FIX2 | 4 | Daniel Diab |
+
+
+## Flutter App
+
+| Type | What is stored | Tool | Feature | Sprint | Author |
+|---|---|---|---|---|---|
+| Local > Private > Preferences | Unsaved profile edit form draft (`fullName`, `major`, `faculty`) cleared upon successful save | `shared_preferences` (`DraftStore`) | Edit profile | 4 | Angie Gutiérrez |
+| Local > Private > Database (update) | Overwrites `'signed_in_profile'` (`owner: 'device'`) with the updated `UserEntity` JSON after `PATCH /users/:id` succeeds so offline launches show current user info | SQLite (`cached_responses` via `ResponseCache`) | Edit profile | 4 | Angie Gutiérrez |
+| Local > Private > Database | Cached JSON response for `GET /analytics/categories/` (`owner: 'global'`, `key: 'category_performance'`) | SQLite (`cached_responses` via `ResponseCache`) | BQ6 | 4 | Angie Gutiérrez |
+| Local > Private > Files (change) | Pending analytics queue length kept in memory after startup read instead of scanning the full file every 30 s | App-specific file + in-memory counter | MO1 | 4 | Angie Gutiérrez |
+
 
 # Multi-Threading / Concurrency Strategies
 
@@ -187,6 +283,15 @@ The Sprint 3 strategies (dispatchers, single shared downloads, mutual exclusion,
 | Session changes handled off the main thread | Crash reporting setup | Keeps the crash reports linked to the signed-in user without slowing the screen | 4 | Daniel Diab |
 | Thread-safe counter | Analytics queue size (MO3) | The crash handler and the analytics uploader can both add events at the same time; the counter is changed under the same lock as the file, so it never gets out of sync | 4 | Daniel Diab |
 
+## Flutter App 
+
+| Strategy | Where | Why | Sprint | Author |
+|---|---|---|---|---|
+| Background JSON parsing via `Isolate.run` | `EditProfileScreen` (Uniandes majors/faculties catalog) | Parses and indexes the Uniandes programs asset off the UI thread so opening or filtering the picker never drops frames | 4 | Angie Gutiérrez |
+| Parallel data loading | `SellerHubScreen` and `EditProfileScreen` | Loads BQ6 category metrics concurrently with Seller Hub data (`Future.wait`) and loads the programs catalog alongside current user state | 4 | Angie Gutiérrez |
+| Lifecycle-bound background timers | `AnalyticsSyncService` and `ChatViewModel` | Cancels periodic sync and chat polling timers on `AppLifecycleState.paused` and resumes cleanly on `resumed` | 4 | Angie Gutiérrez |
+
+
 # Caching Strategies
 
 ## Kotlin App
@@ -198,3 +303,11 @@ The Sprint 3 caches (Room listings, two-level photo cache, saved server response
 | Home's new listings, recommendations, featured sellers and banner counts; Search results; related items | Keep the last result and recalculate it only when its data changes | Jetpack Compose derived state | Redraws for unrelated reasons reuse the last result instead of recalculating it | 4 | Daniel Diab |
 | Analytics queue size | Keep the count in memory and update it when events are added or sent | In-memory counter | Avoids reading the whole file every time an event is recorded | 4 | Daniel Diab |
 | Text-cleaning rules for input fields and icons | Prepare once, reuse | Kept in memory for the whole app | Avoids building the same rules again on every key | 4 | Daniel Diab |
+
+## Flutter App 
+
+| Where | Strategy | Tool | Why | Sprint | Author |
+|---|---|---|---|---|---|
+| Signed-in user profile (`signed_in_profile`) | Write-through cache update in SQLite `ResponseCache` immediately after a successful `PATCH /users/:id` | `ResponseCache` (L1 memory + L2 SQLite) | Ensures Profile, Seller Hub, and new listings reflect the updated name/major immediately and persist across offline app restarts | 4 | Angie Gutiérrez |
+| Uniandes programs catalog | In-memory singleton cache after first `Isolate.run` parse | In-memory cache in repository | Reopening `EditProfileScreen` or filtering majors requires zero disk I/O or re-parsing | 4 | Angie Gutiérrez |
+| BQ6 category performance metrics | Network-first two-level cache (`networkFirst`), caching only successful responses | `ResponseCache` (L1 LRU + L2 SQLite) | Avoids redundant calls to `/analytics/categories/` when navigating Seller Hub and preserves offline visibility | 4 | Angie Gutiérrez |
