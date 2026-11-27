@@ -12,7 +12,7 @@ CampusSwap is a peer-to-peer marketplace where university students buy, sell and
 |---|---|---|
 | Find the material you need for a course, quickly | Search with category, condition, price and course filters; "New listings" by category; "Recommended" ranked by the user's alerts, saved courses and categories; wishlist | Sprint 2 features; Sprint 4 UX5; BQ2 dashboard (listings opened before contacting a seller) |
 | Get notified when what you want is published | Server-side Smart Matching: alerts live on the backend, which notifies matching students even if their phone is offline. Home's banner shows how many listings match the user's alerts | Feature 17 (Sprint 3); Sprint 4 UX4; BQ7 dashboard |
-| Exchange safely on campus | Campus map with ranked safe meeting points, "Popular now" from real exchanges, Campus Guardian, GPS check-in, mutual ratings. Checkout now says plainly that the exchange and the payment happen in person at a monitored point | Views 09–12; Sprint 4 FIX1; BQ12 heat map; BQ14 review sentiment |
+| Exchange safely on campus | Campus map with ranked safe meeting points, "Popular now" from real exchanges, Campus Guardian, GPS check-in, mutual ratings. Checkout now says plainly that the exchange and the payment happen in person at a monitored point. My meetups lists every agreed and pending meetup in one place, also offline | Views 09–12; Sprint 4 FIX1 and My meetups view; BQ12 heat map; BQ14 review sentiment; BQ16 dashboard (share of agreed meetups that end in an exchange, per point and hour) |
 | Fair prices | Price variation of the same item across sellers, faculties and condition | BQ9 dashboard (median price and spread per item); feeds the planned AI price estimation |
 | Works on unreliable campus Wi-Fi | 17 eventual-connectivity scenarios, plus pull to refresh when the signal comes back | Sprint 3 wiki (EC1–EC17); Sprint 4 UX3 |
 | A stable app | Crashes reported with screen and feature (BQ1); micro-optimizations that cut background network use and repeated work | Micro-optimizations and BQ1 in this page |
@@ -54,6 +54,7 @@ CampusSwap is a peer-to-peer marketplace where university students buy, sell and
 | MO7 | Listing photos are decoded directly to their final size, releasing each bitmap afterward | Memory profiler (live native memory) + CPU profiler (System Trace) | Native memory increase when adding 5 gallery photos; execution time of `ListingPhotoStore.shrink` | Santiago Bernal |
 | MO8 | Alert matches are calculated once per change and executed on a background thread | CPU profiler (System Trace) | Total execution time and thread used by the `Alerts.match` section with a fixed scenario | Santiago Bernal |
 | MO9 | Seller Hub does not clear and repopulate its lists when the server returns unchanged data | CPU profiler (System Trace) | `SellerHub.replaceLists` section and `Compose:recompose` execution time across 5 pull-to-refresh operations | Santiago Bernal |
+| MO10 | The campus map is built once and only the selected point is redrawn | CPU profiler (System Trace) | Time of the `CampusMap.draw` section when opening the meeting point screen and when picking another point | Carla González Mina |
 
 ### MO1. Poll chats and the inbox only while they are on screen and online
 
@@ -128,6 +129,19 @@ A unit test checks the rhythm: 4 requests in 30 s online, 1 request in 5 minutes
 **What we changed.** Added `replaceIfChanged`, which compares the new list with the currently displayed list and does nothing if they are identical. When changes are detected, the list is replaced in a single snapshot using `Snapshot.withMutableSnapshot`, ensuring that the UI never sees an empty list.
 
 **How we measured it.** Samsung SM-S931B, System Trace. Layout Inspector could not load the component tree on this device (a compose.ui 1.7.0 warning was displayed), so a trace marker named `SellerHub.replaceLists` was used around the replacement operation. The before measurement was taken with the marker around the old `clear()`/`addAll()` operations, and the after measurement with the marker inside `replaceIfChanged`, so it only appears when a replacement actually occurs. The test scenario consisted of opening Seller Hub and performing pull-to-refresh 5 times.
+
+### MO10. Build the campus map once and redraw only the selected point
+
+**Problem.** The meeting point screen draws the real campus: green areas, water, every street segment and every building, read from `campus_buildings.json`. `CampusMap` rebuilt all of it on every redraw, creating a new `Path` for each green area, water body and building and calling `drawLine` once per street segment. The map redraws every time the ranking, the "Popular now" badges or the selected point change, so picking another point repainted the whole campus only to move a dashed line and a circle.
+
+**What we changed.** The campus is drawn in its own layer (`graphicsLayer`) with `drawWithCache`, so its paths are built once per map size and reused while the size does not change. The modifier is kept with `remember`, so the cache survives recompositions. Streets are now one path per street type instead of one line per segment, and the strokes are created once. The selection (dashed line and circle) is drawn on top of that layer, so picking another point only redraws the selection.
+
+**How we measured it.** System Trace with `androidx.tracing` sections. The first commit of the branch (338bc7c) only adds the `CampusMap.draw` section around the old drawing; the before captures were taken there. The after captures were taken on 9b6a3e8, which keeps `CampusMap.draw` and adds `CampusMap.buildPaths` and `CampusMap.drawSelection`. Same steps in both: open the meeting point screen 3 times, and pick another point 30 times in 3 runs.
+
+| Scenario | Before (338bc7c) | After (9b6a3e8) |
+|---|---|---|
+| Pick another point, 30 times, 3 runs | Campus redrawn 30 times per run, 7.8 / 5.5 / 4.3 ms on average each time | Campus not redrawn, only the selection: 0.05 / 0.05 / 0.03 ms on average |
+| Open the screen, 3 times | Campus drawn 3 times, 58.6 / 82.5 / 56.4 ms in total | Paths built once and drawn once, 5.6 / 7.6 / 9.7 ms in total |
 
 
 
@@ -210,6 +224,7 @@ A unit test checks the rhythm: 4 requests in 30 s online, 1 request in 5 minutes
 | Forgot password | Asks for the institutional email, emails a 6-digit code, then takes the code and a new password and signs the user in | views/screens/auth/ForgotPasswordScreen, views/screens/auth/EmailCodeFields, viewmodel/AuthViewModel, model/auth/AuthRepository, model/remote/AuthApi | Daniel Diab |
 | Verify email | After registering, the user types the code sent to their email, and can ask for a new one | views/screens/auth/VerifyEmailScreen, views/screens/auth/EmailCodeFields, viewmodel/AuthViewModel | Daniel Diab |
 |Seller profile|Opened by tapping the seller's name or avatar on a listing's detail screen. Displays another student's public profile, including average rating, number of reviews, items sold and currently listed, the 3 most frequent tags ("Buyers say"), 5-to-1-star rating bars, currently available listings (which open their detail screens), and all reviews with star ratings, text, tags, buyer information, and dates. Works offline using the locally stored copy|views/screens/seller/SellerProfileScreen, viewmodel/SellerProfileViewModel, model/sellers/SellerProfile, model/sellers/SellerProfileRepository, model/local/SellerProfileStore, views/screens/product/ProductDetailScreen (entry point), views/navigation/CampusSwapApp, views/navigation/Destinations|Santiago Bernal|
+| My meetups | Opened from the calendar button in Messages. Lists the upcoming meetups of every conversation in one place, soonest first: meeting point, day and time, how long until it starts ("In 2 h"), the other student, the listing and its state (Confirmed, Waiting for the other student, or Your answer). Tapping a meetup opens its chat. Meetups that are already over are hidden. Works offline with the agenda saved on the phone | views/screens/meeting/MeetupsScreen, viewmodel/MeetupsViewModel, model/MeetupsRepository, model/local/CampusSwapDatabase (MeetupEntity, MeetupDao), views/screens/chat/MessagesScreen (entry point), views/navigation/CampusSwapApp, views/navigation/Destinations | Carla González Mina |
 
 
 ## Flutter App
@@ -243,6 +258,9 @@ Sprint 2 and Sprint 3 features are still in the app. Full tables: [Sprint 2](./S
 | 8 | Major picker in registration | Choose the major from the list of Uniandes programs | model/domain/UniandesMajors, views/screens/auth/RegisterScreen | Santiago Bernal |
 | 9 | Seller profile (new view) | "See New Views" + the 4 strategies: parallel requests, in memory LRU cache, seller_profiles Room table, and offline support | New Views files + AppContainer, model/local/CampusSwapDatabase | Santiago Bernal |
 | 10 | Lighter photos, alert matching off the main thread, and Seller hub reloads without unnecessary redraws (MO7, MO8, MO9) | "See Micro-Optimizations"|model/local/ListingPhotoStore, model/domain/AlertMatching, viewmodel/AppViewModel, views/screens/home/AlertsScreen| Santiago Bernal |
+| 11 | My meetups (new view) | See New Views + the 4 strategies: chat rooms loaded in parallel (at most 4 at a time), `meetups` Room table, saved agenda first and then the network, and offline support | New Views files + AppContainer | Carla González Mina |
+| 12 | Campus map drawn once (MO10) | See Micro-Optimizations | views/screens/meeting/MeetingPointScreen | Carla González Mina |
+| 13 | BQ16: outcome of agreed meetups (endpoint and dashboard page) | See Business Questions | analytics-back-end: analytics/views.py, analytics/models.py, analytics/urls.py, analytics/templates/analytics/dashboard/bq16.html, analytics/test_meetup_outcomes.py | Carla González Mina |
 
 **Sprint 4: bugs and UX problems we found in our own review, and how we fixed them**
 
@@ -260,6 +278,8 @@ Sprint 2 and Sprint 3 features are still in the app. Full tables: [Sprint 2](./S
 | UX5 | "Recommended" was listings 2–4 of the feed, the same for everyone, and "Current Offers" were really the newest listings | Recommended is ranked by the user's active alerts, saved courses and saved categories (covered by unit tests); "Current Offers" is renamed "New listings" | model/domain/Recommendations, views/screens/home/HomeScreen | Daniel Diab |
 | UX6 | In Login the keyboard showed a plain return key in both fields | "Next" moves from email to password, and "Done" logs in | views/screens/auth/LoginScreen | Daniel Diab |
 | UX7 | Icon descriptions such as "Toggle wishlist" did not say what a tap does | They now say "Save to wishlist" / "Remove from wishlist", "Switch to light theme", "Remove … from the cart", and placeholders are announced as "Loading" | views/components/ProductCard, views/screens/product/ProductDetailScreen, views/screens/profile/ProfileScreen, views/screens/cart/CartScreen, views/components/Skeleton | Daniel Diab |
+| FIX6 | The BQ13 dashboard answered 500 when a chat had messages but no exchange: the dates come from the database without a time zone, and subtracting them from the current time failed | The time of the last message is read as UTC before comparing it. A test with a date without a time zone failed before the fix | analytics-back-end: analytics/views.py, analytics/tests | Carla González Mina |
+| FIX7 | The BQ2 dashboard answered 500 when a buyer had a pending or cancelled exchange, because those have no completion date | BQ2 reads only completed exchanges and skips any exchange without a completion date. A test with pending exchanges failed before the fix | analytics-back-end: analytics/views.py, analytics/tests | Carla González Mina |
 
 ## Flutter App
 
@@ -312,6 +332,14 @@ Sprint 2 and Sprint 3 features are still in the app. Full tables: [Sprint 2](./S
 
 **Rationale:** If listings from well-rated sellers get more buyers in the chat and sell faster, reviews build trust, so it is worth showing them (Seller profile) and asking for them after every exchange. If new sellers without reviews barely sell, they need a push, such as a "new verified seller" badge. If reputation changes nothing, the review system or the way it is shown must be redesigned. Each listing is grouped by its seller's current average stars (no reviews, below 3, 3–4, 4–4.5, 4.5 and up) and, separately, by how many reviews the seller has (0, 1–2, 3–5, 6+). For each group: share of listings with at least one buyer in the chat, distinct buyers per listing, share sold and median days to sell. It complements BQ14: BQ14 measures what reviews say, BQ17 whether they change how buyers behave. Answered in the analytics back end at `GET /analytics/seller-reputation/` and the dashboard page `/dash-board/bq17/`. Limitation: it uses the seller's reputation today, not the one they had when the listing was published.
 
+### BQ 16. What share of the meetups agreed in the chat end in a completed exchange, and how many are changed or dropped before the meeting time, by meeting point and hour of the day?
+
+**Author:** Carla González Mina
+
+**Type:** 3, feature improvement (Campus Guardian and the meeting point flow).
+
+**Rationale:** It is not one of the 14 questions of the Sprint 1 list; it comes from PAS 10 of the same deliverable (unreliable buyers reschedule pickups at the last minute), whose Meeting coordination data already feeds BQ4, BQ12 and BQ13. BQ12 tells us where exchanges happen, but not whether a meetup agreed at a point and hour actually ends in an exchange. If some points or hours have a low completion rate, the Campus Guardian can stop recommending them or the app can ask both students to confirm before the meetup; if many meetups need several proposals before both agree, the suggested times are not working. A meetup is an accepted meeting proposal. Once its time has passed it ends as completed (the buyer of that chat completed the exchange), cancelled, or not closed; upcoming meetups are counted apart. The answer comes overall, per meeting point and per campus hour (America/Bogota), with the completion rate, the share of meetups agreed at the first proposal and the average number of proposals declined or withdrawn before agreeing. Answered in the analytics back end at `GET /analytics/meetup-outcomes/` and the dashboard page `/dash-board/bq16/`. Limitation: a meetup where the students met but never confirmed the exchange in the app counts as not closed, so the completion rate is a lower bound.
+
 
 ## Flutter App
 
@@ -340,6 +368,7 @@ The Sprint 3 strategies (EC1–EC17) still apply; see [Sprint 3](./Sprint-3). Ad
 | Crash reports stored and sent later | Crashlytics (BQ1) | A crash on campus without signal is saved on the phone and uploaded the next time the app opens with a connection | 4 | Daniel Diab |
 | Reload by hand | Pull to refresh on Home, Messages, Notifications and the Seller Hub | When the signal comes back the user can reload right away instead of waiting for the next automatic update. Offline the reload ends quickly and the saved copy and its offline banner stay | 4 | Daniel Diab |
 | Cache then network, falling back to the saved copy | Seller profile | The saved profile appears at once and the server answer replaces it. Offline it shows the saved profile with an amber "saved X ago" banner; a seller never opened before shows "No connection" with a button to go back. It reloads by itself when the connection returns, and with pull to refresh | 4 | Santiago Bernal |
+| Cache then network, falling back to the saved agenda | My meetups | The saved agenda appears at once and the server answer replaces it. Offline it shows the saved agenda with a "Showing your meetups as they were X ago" banner and hides the meetups that are already over; with nothing saved it shows "No connection" with a button to go back. While the view is open it reloads by itself when the connection returns | 4 | Carla González Mina |
 
 
 ## Flutter App
@@ -364,6 +393,7 @@ The Sprint 3 storage (Room, DataStore, files, cache) is unchanged; see [Sprint 3
 | Local > Private > Files (change) | The pending analytics events file is read only once to know its size, and only in part when uploading | App-specific files | MO3 | 4 | Daniel Diab |
 | Local > Private > Preferences (change) | Saved carts are restored with one unit per listing | Jetpack DataStore | FIX2 | 4 | Daniel Diab |
 | Local > Private > Database | Table `seller_profiles`: for each seller, the last server answer for their reviews and listings (JSON) and when it was saved. Keeps the 30 most recent sellers; older rows are deleted in the same transaction. Database v6 → v7 with a migration, no existing data is lost | Room | Seller profile | 4 | Santiago Bernal |
+| Local > Private > Database | Table `meetups`: the upcoming meetups of the signed-in user (proposal, chat room, listing, other student, meeting point, start and end, state and when it was saved). The key is (user, proposal), so another account on the same phone never sees them; each refresh replaces the user's rows in one transaction. Database v5 → v6 with a migration, no existing data is lost | Room | My meetups | 4 | Carla González Mina |
 
 
 ## Flutter App
@@ -393,6 +423,7 @@ The Sprint 3 strategies (dispatchers, single shared downloads, mutual exclusion,
 | Parallel requests with structured concurrency | Seller profile (`GET /ratings?userId=` and `GET /materials?sellerId=`) | Both requests run at the same time with `async`/`await` inside `coroutineScope`, so the wait is the slowest one, not the sum. If one fails, the other is cancelled and the saved copy is used | 4 | Santiago Bernal |
 | CPU work off the main thread | Seller profile | Grouping stars and tags, mapping the listings and reading/writing the saved JSON run on `Dispatchers.Default`, so the screen doesn't stall for sellers with many reviews | 4 | Santiago Bernal |
 | Latest-only background calculation | Alert matches (Home, Notifications, Wishlist, Alerts) — MO8 | Matches are calculated on `Dispatchers.Default` only when their data changes; if a new change arrives during a calculation, the old one is cancelled (`collectLatest`) and only the latest result is published | 4 | Santiago Bernal |
+| Parallel requests with a limit | My meetups (`GET /chatrooms`, then `GET /meeting-proposals` for each room) | The server lists proposals one chat room at a time. The rooms are requested at the same time with `async`/`awaitAll` inside `coroutineScope`, and a `Semaphore(4)` lets at most 4 requests run at once, so a user with many chats waits much less than one room after another without flooding the server or the radio. A unit test with virtual time checks that no more than 4 run together | 4 | Carla González Mina |
 
 ## Flutter App 
 
@@ -417,6 +448,8 @@ The Sprint 3 caches (Room listings, two-level photo cache, saved server response
 | Analytics queue size | Keep the count in memory and update it when events are added or sent | In-memory counter | Avoids reading the whole file every time an event is recorded | 4 | Daniel Diab |
 | Text-cleaning rules for input fields and icons | Prepare once, reuse | Kept in memory for the whole app | Avoids building the same rules again on every key | 4 | Daniel Diab |
 | Seller profile | Keep the last 20 profiles in memory; one opened less than 2 minutes ago is shown without network or disk. Pull to refresh skips the cache | `android.util.LruCache` | Going back and forth between a listing and its seller's profile is instant and doesn't repeat requests | 4 | Santiago Bernal |
+| My meetups | Show the agenda saved in Room first, then replace it with the server answer (cache then network) | Room (`meetups`) | The view opens at once with the last known agenda instead of a spinner while every chat room is asked | 4 | Carla González Mina |
+| Campus map on the meeting point screen (MO10) | Build the campus paths once per map size and keep them in their own drawing layer; only the selection is redrawn | Compose `drawWithCache` + `graphicsLayer` | The campus never changes while the screen is open, so rebuilding it on every redraw was wasted work | 4 | Carla González Mina |
 
 ## Flutter App 
 
