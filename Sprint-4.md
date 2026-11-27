@@ -21,6 +21,22 @@ CampusSwap is a peer-to-peer marketplace where university students buy, sell and
 
 **Promised vs delivered.** The core of the promise is delivered: students find course materials from other students on their campus, get notified when something they want is published, agree on a safe campus meeting point, confirm the exchange with GPS and rate each other, and the app keeps working on unreliable Wi-Fi. Three things changed along the way. Smart Matching moved from the phone to the server, so a match is never lost when the interested student's phone is off or offline. Payment happens in person at the meetup instead of inside the app, which is what students already do and keeps the exchange simple. And the recommendations on Home now use what each student told the app they want (alerts, saved courses and categories). The AI price estimation is not shown in the app yet; BQ9 already collects and answers the price data it needs.
 
+
+
+### Flutter App
+
+| Promise | How the app delivers it | Evidence |
+|---|---|---|
+| Find the material you need for a course, quickly | Search with category, condition, max price and sort strategies; "Current Offers" & "Recommended" feeds on Home; recent searches persisted offline in Hive; wishlist with O(1) lookup | Sprint 2 features; Sprint 3 offline Home/Search; Sprint 4 MO4 |
+| Know whether a seller is trustworthy before meeting | Public Seller Profile screen (average rating, review count, active/sold counts, top 3 "Buyers say" tags, 5-to-1 star breakdown, all buyer reviews, and live BQ 17 campus reputation benchmark) | Sprint 4 New View (`SellerProfileScreen`); BQ 17 (`/analytics/seller-reputation/`) |
+| Exchange safely on campus | Safe campus meeting-point planner with GPS ranking, class-schedule free-slot suggestions, meeting proposal cards inside chat, two-sided exchange completion, and mutual ratings | Sprint 2–3 meetup & exchange flows; BQ 4 & BQ 12 |
+| Fair prices & faster sales | Smart Listing AI photo classification, fair-price estimation from completed sales, Listing Health Advisor (BQ 10), average ticket (BQ 15), category demand (BQ 6), and time-to-sell insight (BQ 11) | Sprint 2–3 Smart Listing & Seller Hub; Sprint 4 BQ 6 & BQ 17 |
+| Works on unreliable campus Wi-Fi | SQLite `cached_responses` + `seller_profiles` (30-seller cap) + outbox queues (`pending_messages`, `pending_listings`, `pending_actions`), automatic sync on reconnect, pull-to-refresh, and clear offline banners | Sprint 3 EC1–EC14; Sprint 4 `SellerProfileScreen` offline fallback & auto-reload |
+| A fast, lightweight app | Background isolates (`Isolate.run` / `compute`), lifecycle-aware sync & chat polling, memoized list & search projections, bounded thumbnail memory/disk caches, and in-memory LRU caching | Micro-optimizations MO1–MO6 in this page |
+
+**Promised vs delivered.** The Flutter app delivers the core peer-to-peer CampusSwap loop promised in Sprint 1: students sign in with their `@uniandes.edu.co` account (with optional biometric Quick Unlock), browse and filter course materials, check seller reputation and reviews before messaging, negotiate and confirm a safe campus meeting point using their class schedule, complete the exchange in person (cash, Nequi, or Daviplata), and rate each other. Two scope adjustments happened along the way: in-app payment processing was replaced by in-person payment at monitored campus meeting points to match real student behavior, and analytics dashboards live in the shared Django analytics service (`analytics-back-end`) while key actionable insights (BQ 4, BQ 6, BQ 10, BQ 11, BQ 12, BQ 15, BQ 17) are surfaced directly inside the Flutter screens where buyers and sellers make decisions.
+
+
 # Micro-Optimizations
 
 ## Kotlin App
@@ -124,6 +140,10 @@ A unit test checks the rhythm: 4 requests in 30 s online, 1 request in 5 minutes
 | MO1 | Keep analytics queue size in memory, skip empty passes, and pause sync in background | Flutter DevTools (CPU Profiler / Timeline) | Background Isolates spawned and CPU time during 2 min idle | Angie Gutiérrez |
 | MO2 | Pause chat message polling when the app moves to `AppLifecycleState.paused` | Flutter DevTools (Network) | HTTP requests to the conversations endpoint during 60 s in background | Angie Gutiérrez |
 | MO3 | Compile `copPrice` currency formatting `RegExp` once and memoize Seller Hub summary slices | Flutter DevTools (CPU Profiler & Widget Rebuild Profiler) | CPU time and redundant list allocations while scrolling Home/Search and rebuilding Seller Hub | Angie Gutiérrez |
+| MO4 | O(1) `Set<String>` wishlist lookup and memoized `filteredSearchResults` in `MarketplaceViewModel` | Flutter DevTools (CPU Profiler / Timeline) + benchmark (`Marketplace.filterSearch`) | Filter/sort execution count & latency across 50 rebuilds (500 listings) and 10,000 `isFavorite()` checks (150 wishlist items) | Sabrina Noguera |
+| MO5 | Bounded thumbnail memory (`360 px`) and disk (`720 px`) cache limits across Home, Favorites, Seller Hub, and Seller Profile feeds | Flutter DevTools (Memory view) + `CachedPhoto.resolveDecodeBounds` | Decoded RGBA bitmap RAM per thumbnail and disk cache width bound for 4000×3000 camera uploads | Sabrina Noguera |
+| MO6 | Single-pass `O(R + L)` Seller Profile aggregation offloaded to `Isolate.run` | Flutter DevTools (CPU Profiler / Timeline: `SellerProfile.aggregate`) + benchmark | Total aggregation time (500 reviews + 200 listings) and UI-isolate blocking time | Sabrina Noguera |
+
 
 ### MO1. Skip empty analytics sync passes, keep queue count in memory, and pause in background
 
@@ -149,6 +169,38 @@ A unit test checks the rhythm: 4 requests in 30 s online, 1 request in 5 minutes
 
 **How we measured it.** Flutter DevTools CPU Profiler while scrolling 30 listings on Home and switching tabs in Seller Hub: before, `[TBD]` ms; after, `[TBD]` ms.
 
+
+
+#### MO4. O(1) `Set<String>` wishlist lookup and memoized `filteredSearchResults` in `MarketplaceViewModel`
+
+**Problem.** `MarketplaceViewModel.isFavorite(materialId)` scanned `_wishlist.any((w) => w.materialId == materialId)` linearly (`O(W)`) for every rendered product card across Home, Favorites, and Material Detail. Simultaneously, `filteredSearchResults` re-ran `.where(...).toList()` and `_searchSort.sort(list)` from scratch on every getter read—even when neither `_materials` nor any filter or sort parameter had changed.
+
+**What we changed.** Added a lazily materialized `Set<String>? _wishlistIdsCache` inside `MarketplaceViewModel` (invalidated automatically via `_setWishlist()` whenever `_wishlist` changes), turning `isFavorite()` into an `O(1)` hash lookup. Memoized `filteredSearchResults` keyed by `(identical(_materials), _searchQuery, _searchCategory, _searchCondition, _maxSearchPrice, _searchSort.id)` with a single loop, `Timeline.startSync('Marketplace.filterSearch')`, and an unmodifiable cached result list.
+
+**How we measured it.** `test/sprint4_sabrina_micro_optimizations_test.dart` (verified with `flutter test`) and DevTools Timeline marker `Marketplace.filterSearch`:
+- **Search filtering & sorting (50 consecutive reads over 500 listings):** before, **67.54 ms** (**50** filter+sort computations); after, **20.12 ms** (**1** computation — **70.2% faster**, **98% fewer computations**).
+- **`isFavorite()` membership checks (10,000 lookups across 500 cards × 20 rebuilds with 150 wishlist items):** before, **65.37 ms** (`O(W)` linear scan); after, **7.11 ms** (`O(1)` `Set<String>` — **9.2× faster**, **89.1% reduction**).
+
+#### MO5. Bounded thumbnail memory (`360 px`) and disk (`720 px`) cache limits across feed screens
+
+**Problem.** Only `SearchScreen` passed `memCacheWidth` and `maxWidthDiskCache` to `CachedPhoto`. All other thumbnail feeds (`HomeScreen` Current Offers & Recommended rows, `FavoritesScreen`, `SellerHubScreen`, and the new `SellerProfileScreen`) left `maxWidthDiskCache` unbounded (`null`), causing full-resolution camera photos (e.g., 4000×3000 px, ~45.8 MB decoded RGBA) to be stored unresized on disk and decoded larger than necessary for 58–110 px thumbnails.
+
+**What we changed.** Defined shared feed thumbnail constants `CachedPhoto.thumbnailMemCacheWidth = 360` and `CachedPhoto.thumbnailDiskCacheWidth = 720` in `lib/view/widgets/cached_photo.dart`, added `Timeline.startSync('CachedPhoto.resolveDecodeBounds')`, and applied those bounds to every thumbnail feed (`home_screen.dart`, `favorites_screen.dart`, `seller_hub_screen.dart`, and `seller_profile_screen.dart`) while leaving full-screen photos on `MaterialDetailScreen` crisp.
+
+**How we measured it.** Widget verification in `test/sprint4_sabrina_micro_optimizations_test.dart` and `test/cached_photo_test.dart` (preserving full backward compatibility) plus RGBA bitmap footprint calculation:
+- **4000×3000 px phone photo decoded as RGBA thumbnail:** before, **45.78 MB** uncompressed bitmap + unbounded disk file; after, **379.7 KB** (`360×270 px`, **99.19% RAM reduction**) and disk file capped at **720 px** width.
+
+#### MO6. Single-pass `O(R + L)` Seller Profile aggregation offloaded to `Isolate.run`
+
+**Problem.** Building the Seller Profile summary requires computing the average rating, 5-to-1 star distribution histogram, top 3 "Buyers say" tags, newest-first review order, and active vs. sold listing counts. Running repeated `.where()` / `.expand()` passes on the UI isolate creates intermediate collections on every frame and can cause jank for active sellers with hundreds of reviews.
+
+**What we changed.** Implemented `aggregateSellerProfileSync` / `aggregateSellerProfileInIsolate` in `lib/core/isolates/seller_profile_aggregator.dart`, performing a single `O(R + L)` pass over reviews and listings (using a fixed 5-slot `List<int>.filled(5, 0)` histogram and a single tag frequency map), wrapped in `Timeline.startSync('SellerProfile.aggregate')` and executed off the main thread via `Isolate.run`.
+
+**How we measured it.** `test/sprint4_sabrina_micro_optimizations_test.dart` across 500 reviews and 200 listings (25 iterations) + DevTools Timeline marker `SellerProfile.aggregate`:
+- **Algorithmic speedup (25 iterations):** naive multi-pass **74.06 ms** → single-pass **43.38 ms** (**41.4% faster**, **1.71× speedup**).
+- **UI-isolate blocking time:** **~2.96 ms/call on UI thread** → **0 µs on UI thread** via `Isolate.run`.
+
+
 # New Views
 
 ## Kotlin App
@@ -165,7 +217,7 @@ A unit test checks the rhythm: 4 requests in 30 s online, 1 request in 5 minutes
 | View | What it does | Files | Author |
 |---|---|---|---|
 | Edit profile | Lets authenticated students update their full name, Uniandes major (via searchable catalog), and faculty, persisting changes both remotely and in the local session cache | lib/view/screens/edit_profile_screen.dart, lib/view_model/edit_profile_view_model.dart, lib/model/use_cases/update_profile_use_cases.dart, lib/model/data_sources/auth_remote_data_source.dart | Angie Gutiérrez |
-
+| Seller profile | Opened by tapping a seller's name/avatar on `MaterialDetailScreen` or any Featured Seller card on `HomeScreen`. Shows the seller's public profile: avatar, name, major/faculty, average rating, review count, available/sold/listed counts, top 3 "Buyers say" tags, 5-to-1 star distribution bars, live BQ 17 campus reputation benchmark card, currently available listings (tappable to `MaterialDetailScreen`), and all reviews with stars, tags, text, buyer name, and dates. Supports pull-to-refresh, offline saved-copy banner, auto-reload on reconnect, and clean offline empty state for unvisited sellers. | `lib/view/screens/seller_profile_screen.dart`, `lib/view_model/seller_profile_view_model.dart`, `lib/model/entities/seller_profile_entity.dart`, `lib/model/repositories/impl/seller_profile_repository_impl.dart`, `lib/model/data_sources/local/seller_profile_store.dart`, `lib/core/cache/lru_cache.dart`, `lib/core/isolates/seller_profile_aggregator.dart`, `lib/view/screens/material_detail_screen.dart`, `lib/view/screens/home_screen.dart`, `lib/view_model/app_view_model.dart`, `lib/main.dart` | Sabrina Noguera |
 
 # Features Implemented, by Sprint
 
@@ -220,14 +272,24 @@ Sprint 2 and Sprint 3 features are still in the app. Full tables: [Sprint 2](./S
 | 3 | BQ6: Top categories card | Seller Hub card consuming `GET /analytics/categories/` to highlight categories with the highest volume of listings and completed exchanges | lib/view/screens/seller_hub_screen.dart, lib/model/repositories/impl/category_performance_repository_impl.dart, lib/view/widgets/category_performance_card.dart | Angie Gutiérrez |
 | 4 | Lifecycle-aware sync and polling (MO1, MO2) | Pauses background analytics sync and chat polling on `AppLifecycleState.paused`, and tracks analytics queue length in memory | lib/model/services/analytics_sync_service.dart, lib/view_model/chat_view_model.dart, lib/main.dart | Angie Gutiérrez |
 | 5 | UI/UX review fixes (FIX4, UX6, UX7) | See the table below | See the table below | Angie Gutiérrez |
+| 6 | Seller profile (new view) | See New Views + all 4 Sprint 4 strategies: parallel `Future.wait` + `Isolate.run` aggregation, in-memory `LruCache` (20 entries, 2-min TTL), SQLite `seller_profiles` table (DB v3 → v4 migration, 30-seller cap), and offline fallback with auto-reload | New Views files + `lib/app/app_dependencies.dart`, `lib/model/data_sources/local/app_database.dart` | Sabrina Noguera |
+| 7 | BQ 17: Campus Seller Reputation Benchmark | Consumes `GET /analytics/seller-reputation/` and renders a tier comparison card inside `SellerProfileScreen` showing contact rate, sale rate, and median days to sell for the seller's star tier vs. new sellers without reviews | `lib/model/entities/seller_reputation.dart`, `lib/model/dto/seller_reputation_model.dart`, `lib/model/data_sources/analytics_remote_data_source.dart`, `lib/model/repositories/impl/seller_reputation_repository_impl.dart`, `lib/view/screens/seller_profile_screen.dart` | Sabrina Noguera |
+| 8 | Search/wishlist memoization, bounded feed thumbnails, and isolate aggregation (MO4, MO5, MO6) | See Micro-Optimizations | `lib/view_model/marketplace_view_model.dart`, `lib/view/widgets/cached_photo.dart`, `lib/core/isolates/seller_profile_aggregator.dart`, `lib/view/screens/home_screen.dart`, `lib/view/screens/favorites_screen.dart`, `lib/view/screens/seller_hub_screen.dart`, `lib/view/screens/seller_profile_screen.dart` | Sabrina Noguera |
+| 9 | Accessibility & entry-point polish (UX7) | Added explicit `Semantics` descriptions on the tappable seller row in `MaterialDetailScreen`, Featured Seller cards on `HomeScreen`, and back/refresh/listing buttons in `SellerProfileScreen` | `lib/view/screens/material_detail_screen.dart`, `lib/view/screens/home_screen.dart`, `lib/view/screens/seller_profile_screen.dart` | Sabrina Noguera |
+
 
 **Sprint 4: bugs and UX problems we found in our own review, and how we fixed them**
 
 | # | Problem we found | What we changed | Files | Author |
 |:-:|---|---|---|---|
 | FIX4 | Tapping the logout button in Profile signed the user out immediately without warning about pending offline items; additionally, the edit profile button in Profile had no action wired | Wired the header edit button to `EditProfileScreen` and added a sign-out confirmation dialog warning that queued offline items remain on the device | lib/view/screens/profile_screen.dart | Angie Gutiérrez |
+| FIX6 | On Android, `ACCESS_NETWORK_STATE` was missing and `connectivity_plus` treated Bluetooth as online in Airplane Mode; `ApiClient` also failed to catch low-level socket/IO errors or update offline state | Added `ACCESS_NETWORK_STATE`, restricted online checks to real IP transports (`wifi`, `mobile`, `ethernet`, `vpn`), mapped `SocketException`/`HandshakeException`/`HttpException`/`IOException` to `NetworkException`, and wired `onNetworkError`/`onNetworkSuccess` callbacks to `ConnectivityViewModel` | android/app/src/main/AndroidManifest.xml, lib/model/data_sources/connectivity_data_source.dart, lib/app/network/api_client.dart, lib/view_model/connectivity_view_model.dart, lib/main.dart | Sabrina Noguera |
+| FIX7 | Offline chat messages failed to resend automatically when Wi-Fi returned because backoff was not reset and mid-flush reconnects were lost; `MessagesScreen.build()` also mutated offline state during rendering | Reset `_failedFlushes = 0` on reconnect with a 2 s `reconnectRetryDelay` and `_reconnectedDuringFlush` guard in `OutboxSyncService`, subscribed `ChatViewModel` to `watchPendingCount` to auto-refresh chats on delivery (showing SQLite pending messages even without a cached thread), and removed `chats.setOffline()` from `MessagesScreen.build()` | lib/model/services/outbox_sync_service.dart, lib/view_model/chat_view_model.dart, lib/view_model/app_view_model.dart, lib/view/screens/messages_screen.dart | Sabrina Noguera |
+| FIX8 | Completing an exchange failed with HTTP 400 on `POST /ratings` when one party confirmed first, and live sales/meetups did not update BQ 4, BQ 10, and BQ 11 metrics accurately | Added `buyerConfirmedAt`/`sellerConfirmedAt` two-sided confirmation support in `CompleteExchangeViewModel`/`Screen`, triggered immediate BQ 11 refresh on sale completion, recorded `MEETING_CONFIRMED` on proposal accept in NestJS, added idempotent message `id` + clamped `clientCreatedAt`, and updated Django BQ 4 views to prefer `client_created_at` and filter completed exchanges | lib/model/entities/exchange_entity.dart, lib/model/dto/marketplace_models.dart, lib/view_model/complete_exchange_view_model.dart, lib/view/screens/complete_exchange_screen.dart, lib/view_model/app_view_model.dart, back-end/src/meeting-proposals/meeting-proposals.service.ts, back-end/src/messages/messages.service.ts, analytics-back-end/analytics/views.py | Sabrina Noguera |
 | UX6 | Profile editing fields needed smooth keyboard progression and automatic whitespace normalization matching backend rules | Configured `TextInputAction.next` / `TextInputAction.done` and pre-submit whitespace collapsing on `fullName` | lib/view/screens/edit_profile_screen.dart | Angie Gutiérrez |
 | UX7 | Edit profile actions, major selector items, and BQ6 category metrics lacked screen-reader descriptions | Added explicit `Semantics` labels across `EditProfileScreen`, `ProfileScreen`, and the Seller Hub BQ6 card | lib/view/screens/edit_profile_screen.dart, lib/view/screens/profile_screen.dart, lib/view/widgets/category_performance_card.dart | Angie Gutiérrez |
+| UX8 | Registering or logging in without Wi-Fi showed a raw technical "no backend" error instead of a clear connectivity message, and `SavedCopyBanner` did not appear consistently when viewing cached data | Replaced raw network auth/data errors with *"No internet connection. Please check your Wi-Fi or mobile data and try again."* in Login/Register, and updated `HomeScreen` and `MessagesScreen` to display `SavedCopyBanner` whenever offline or showing a saved copy | lib/model/exceptions/auth_exceptions.dart, lib/model/exceptions/data_exceptions.dart, lib/view/screens/register_screen.dart, lib/view/screens/login_screen.dart, lib/view/screens/home_screen.dart, lib/view/screens/messages_screen.dart | Sabrina Noguera |
+| UX9 | Seller rows on listing detail and Featured Seller cards on Home were not tappable to inspect seller reputation, chat gave no live feedback while queued messages synced, and new seller actions needed accessibility labels | Wired the seller row in `MaterialDetailScreen` (with chevron cue) and Featured Seller cards in `HomeScreen` to `SellerProfileScreen`, added a live `"Syncing…"` pill in `ChatView` via `Stream<OutboxSyncStatus>`, and added explicit `Semantics` labels across seller entry points and `SellerProfileScreen` | lib/view/screens/material_detail_screen.dart, lib/view/screens/home_screen.dart, lib/view/screens/seller_profile_screen.dart, lib/view/screens/chat_view.dart | Sabrina Noguera |
 
 
 # Implemented Business Questions (BQs)
@@ -261,6 +323,13 @@ Sprint 2 and Sprint 3 features are still in the app. Full tables: [Sprint 2](./S
 
 **Rationale:** Understanding which academic material categories drive both supply (total listings) and actual conversion (completed exchanges) guides which categories the app should highlight to sellers and buyers. The Flutter app consumes `GET /analytics/categories/` and renders a "Top Performing Categories" card in Seller Hub ranking categories by completed exchanges and listing volume.
 
+#### BQ 17. Do listings from sellers with better ratings and more reviews get more buyers interested and sell faster than those from new or low-rated sellers?
+
+**Author:** Sabrina Noguera  
+**Type:** 3, feature improvement (reviews and the Seller Profile).
+
+**Rationale:** If listings from higher-rated sellers receive more buyer chats and sell faster, surfacing a seller's rating breakdown and review tags directly on `SellerProfileScreen` builds buyer trust and motivates sellers to maintain strong ratings. Conversely, showing how new sellers without reviews perform highlights whether newcomers need extra visibility. The Flutter app consumes `GET /analytics/seller-reputation/` from `analytics-back-end` (matching `/dash-board/bq17/`), caches the global benchmark in SQLite (`ResponseCache`, key `seller_reputation_bq17`), and matches each visited seller's average star tier (`no_reviews`, `below_3`, `3_to_4`, `4_to_4_5`, `4_5_and_up`) to display campus-wide contact rate, sale rate, and median days to sell alongside the baseline for new sellers without reviews.
+
 
 # Eventual Connectivity Strategies
 
@@ -283,7 +352,8 @@ The Sprint 3 strategies (EC1–EC17) still apply; see [Sprint 3](./Sprint-3). Ad
 |---|---|---|---|---|
 | Pre-flight connectivity guard | `EditProfileScreen` | Checks `ConnectivityRepository` before calling `PATCH /users/:id`; disables saving offline and displays a clear `NetworkException` message instead of hanging | 4 | Angie Gutiérrez |
 | Network-first with cached fallback and auto-reload | BQ6 card in `SellerHubScreen` | Fetches fresh category metrics when online, falls back to the cached copy offline, and refreshes automatically when connectivity returns | 4 | Angie Gutiérrez |
-
+| Network-first with SQLite fallback, `SavedCopyBanner`, pull-to-refresh & auto-reload on reconnect | `SellerProfileScreen` & `SellerProfileViewModel` | Online loads ratings, listings, and BQ 17 fresh and saves the snapshot locally. Offline shows the last saved seller profile with `SavedCopyBanner` (`"You're offline. Showing the copy saved X ago."`) or a clean `"No internet connection"` screen with Retry & Go back if the seller was never visited before. When connectivity returns (`ConnectivityRepository.watch()`), the screen automatically reloads fresh data; users can also pull to refresh manually. | 4 | Sabrina Noguera |
+| Non-fatal cached analytics fallback (`networkFirst`) | BQ 17 card in `SellerProfileScreen` (`SellerReputationRepositoryImpl`) | Fetches `GET /analytics/seller-reputation/` when online and falls back to `ResponseCache` (`seller_reputation_bq17`) offline. If the analytics service is unreachable, `SellerProfileScreen` still renders the seller's listings and reviews without failing. | 4 | Sabrina Noguera |
 
 # Local Storage Strategies
 
@@ -308,7 +378,8 @@ The Sprint 3 storage (Room, DataStore, files, cache) is unchanged; see [Sprint 3
 | Local > Private > Database (update) | Overwrites `'signed_in_profile'` (`owner: 'device'`) with the updated `UserEntity` JSON after `PATCH /users/:id` succeeds so offline launches show current user info | SQLite (`cached_responses` via `ResponseCache`) | Edit profile | 4 | Angie Gutiérrez |
 | Local > Private > Database | Cached JSON response for `GET /analytics/categories/` (`owner: 'global'`, `key: 'category_performance'`) | SQLite (`cached_responses` via `ResponseCache`) | BQ6 | 4 | Angie Gutiérrez |
 | Local > Private > Files (change) | Pending analytics queue length kept in memory after startup read instead of scanning the full file every 30 s | App-specific file + in-memory counter | MO1 | 4 | Angie Gutiérrez |
-
+| Local > Private > Database | Table `seller_profiles (seller_id PRIMARY KEY, body, saved_at)` storing the last server snapshot (seller summary, ratings, and listings JSON) and save timestamp. Atomic SQLite transaction upserts the seller and prunes rows beyond the **30 most recently visited sellers**. Schema migrated non-destructively from `AppDatabase` **v3 → v4** (`onUpgrade`), preserving all existing outbox and cached rows. | SQLite (`sqflite` via `AppDatabase` & `SellerProfileStore`) | Seller profile | 4 | Sabrina Noguera |
+| Local > Private > Database | Cached JSON response for `GET /analytics/seller-reputation/` (`owner: 'global'`, `key: 'seller_reputation_bq17'`) | SQLite (`cached_responses` via `ResponseCache`) | BQ 17 | 4 | Sabrina Noguera |
 
 # Multi-Threading / Concurrency Strategies
 
@@ -334,6 +405,8 @@ The Sprint 3 strategies (dispatchers, single shared downloads, mutual exclusion,
 | Background JSON parsing via `Isolate.run` | `EditProfileScreen` (Uniandes majors/faculties catalog) | Parses and indexes the Uniandes programs asset off the UI thread so opening or filtering the picker never drops frames | 4 | Angie Gutiérrez |
 | Parallel data loading | `SellerHubScreen` and `EditProfileScreen` | Loads BQ6 category metrics concurrently with Seller Hub data (`Future.wait`) and loads the programs catalog alongside current user state | 4 | Angie Gutiérrez |
 | Lifecycle-bound background timers | `AnalyticsSyncService` and `ChatViewModel` | Cancels periodic sync and chat polling timers on `AppLifecycleState.paused` and resumes cleanly on `resumed` | 4 | Angie Gutiérrez |
+| Parallel network requests (`Future.wait`) | `SellerProfileRepositoryImpl.getSellerProfile` (`GET /ratings/user/:id`, `GET /materials`, `GET /analytics/seller-reputation/`) | Launches seller ratings, listings, and BQ 17 reputation fetches concurrently so total latency equals the slowest request instead of the sum of all three. | 4 | Sabrina Noguera |
+| Background isolate aggregation (`Isolate.run`) | `aggregateSellerProfileInIsolate` (`lib/core/isolates/seller_profile_aggregator.dart`) | Computes average rating, 5-to-1 star distribution, top 3 "Buyers say" tags, active/sold counts, and newest-first review sorting in a single pass off the UI isolate so transitions and scrolling stay jank-free. | 4 | Sabrina Noguera |
 
 
 # Caching Strategies
