@@ -54,7 +54,9 @@ CampusSwap is a peer-to-peer marketplace where university students buy, sell and
 | MO7 | Listing photos are decoded directly to their final size, releasing each bitmap afterward | Memory profiler (live native memory) + CPU profiler (System Trace) | Native memory increase when adding 5 gallery photos; execution time of `ListingPhotoStore.shrink` | Santiago Bernal |
 | MO8 | Alert matches are calculated once per change and executed on a background thread | CPU profiler (System Trace) | Total execution time and thread used by the `Alerts.match` section with a fixed scenario | Santiago Bernal |
 | MO9 | Seller Hub does not clear and repopulate its lists when the server returns unchanged data | CPU profiler (System Trace) | `SellerHub.replaceLists` section and `Compose:recompose` execution time across 5 pull-to-refresh operations | Santiago Bernal |
-| MO10 | The campus map is built once and only the selected point is redrawn | CPU profiler (System Trace) | Time of the `CampusMap.draw` section when opening the meeting point screen and when picking another point | Carla González Mina |
+| MO10 | The campus map is built once and only the selected point is redrawn | System Trace (`atrace`) | Time of the `CampusMap.draw` section when opening the meeting point screen and when picking another point | Carla González Mina |
+| MO11 | The chat thread is saved and marked as read only when something changed | System Trace (`atrace`) | Disk writes and read requests in 60 s with a chat open and nothing new | Carla González Mina |
+| MO12 | The campus map is loaded off the main thread, before the screen opens | System Trace (`atrace`) | Thread and main-thread time of `CampusGeometry.read` the first time the map opens | Carla González Mina |
 
 ### MO1. Poll chats and the inbox only while they are on screen and online
 
@@ -136,12 +138,90 @@ A unit test checks the rhythm: 4 requests in 30 s online, 1 request in 5 minutes
 
 **What we changed.** The campus is drawn in its own layer (`graphicsLayer`) with `drawWithCache`, so its paths are built once per map size and reused while the size does not change. The modifier is kept with `remember`, so the cache survives recompositions. Streets are now one path per street type instead of one line per segment, and the strokes are created once. The selection (dashed line and circle) is drawn on top of that layer, so picking another point only redraws the selection.
 
-**How we measured it.** System Trace with `androidx.tracing` sections. The first commit of the branch (338bc7c) only adds the `CampusMap.draw` section around the old drawing; the before captures were taken there. The after captures were taken on 9b6a3e8, which keeps `CampusMap.draw` and adds `CampusMap.buildPaths` and `CampusMap.drawSelection`. Same steps in both: open the meeting point screen 3 times, and pick another point 30 times in 3 runs.
+**How we measured it.** System Trace recorded with `atrace` (app sections enabled for `com.campusswap.app`) on an Android 34 emulator (Pixel 6 profile), with the same signed-in account and the same chat in both builds. The first commit of the branch (338bc7c) only adds the `CampusMap.draw` section around the old drawing, and the before build is that commit. The after build is 9b6a3e8, which keeps `CampusMap.draw` and adds `CampusMap.buildPaths` and `CampusMap.drawSelection`. Each run starts the app from scratch, opens the chat and then the meeting point screen, and then picks another point 30 times (Mario Laserna lobby, Plazoleta Lleras and Santo Domingo lobby, 10 rounds). Three runs per build.
 
 | Scenario | Before (338bc7c) | After (9b6a3e8) |
 |---|---|---|
-| Pick another point, 30 times, 3 runs | Campus redrawn 30 times per run, 7.8 / 5.5 / 4.3 ms on average each time | Campus not redrawn, only the selection: 0.05 / 0.05 / 0.03 ms on average |
-| Open the screen, 3 times | Campus drawn 3 times, 58.6 / 82.5 / 56.4 ms in total | Paths built once and drawn once, 5.6 / 7.6 / 9.7 ms in total |
+| Open the meeting point screen | Campus drawn 2 times: 30.4 / 29.8 / 29.2 ms in total | Paths built once (2.9 / 3.1 / 3.1 ms) and drawn once (1.7 / 1.8 / 1.7 ms) |
+| Pick another point, 30 times | Campus redrawn 30 times: 205.0 / 205.5 / 203.7 ms in total (6.8 ms each on average) | Campus not redrawn; only the selection, 30 times: 1.7 / 1.3 / 1.3 ms in total (0.04–0.06 ms each) |
+
+Picking another point went from about 205 ms of drawing to about 1.5 ms (99% less), and opening the screen from about 30 ms to about 4.8 ms.
+
+Profiling log, picking another point (run 1). Before, every tap draws the whole campus:
+
+```
+.campusswap.app-5357 (5357) [001] 978.258085: tracing_mark_write: B|5357|CampusMap.draw
+.campusswap.app-5357 (5357) [002] 978.711683: tracing_mark_write: B|5357|CampusMap.draw
+.campusswap.app-5357 (5357) [000] 979.162935: tracing_mark_write: B|5357|CampusMap.draw
+CampusMap.draw: count=30 total_ms=204.96 avg_ms=6.83 max_ms=10.97
+```
+
+After, every tap only draws the selection:
+
+```
+<...>-6877 (6877) [001] 1158.661702: tracing_mark_write: B|6877|CampusMap.drawSelection
+<...>-6877 (6877) [001] 1159.092478: tracing_mark_write: B|6877|CampusMap.drawSelection
+<...>-6877 (6877) [001] 1159.549800: tracing_mark_write: B|6877|CampusMap.drawSelection
+CampusMap.draw: count=0
+CampusMap.drawSelection: count=30 total_ms=1.72 avg_ms=0.06 max_ms=0.43
+```
+
+<img src="images/sprint4-carla/mo10-after.png" width="260" alt="Meeting point screen with the campus map after MO10">
+
+### MO11. Save the chat thread and mark it as read only when something changed
+
+**Problem.** While a chat is open, the app asks the server for the thread every 5 seconds. On every answer it serialized the whole thread and wrote it again in Room (`cached_responses`), and it sent `PATCH /chatrooms/:id/read`, even when nothing had changed and there was nothing unread. A chat left open for a minute meant 12 disk writes and 12 extra requests that each wake up the radio.
+
+**What we changed.** `ChatRepository` keeps in memory the last thread it saved for each user and conversation, and writes to Room only when the new answer is different. It also remembers whether the other student left unread messages in the last answer, and `markRead` only calls the server when there are some. Unit tests check both rules (`ChatRepositoryTest`).
+
+**How we measured it.** System Trace with `atrace` on the Android 34 emulator, with the sections `Chat.saveThread` and `Chat.markRead` (`traceAsync`) in both builds. The before build is `main` with only those two sections added; the after build is the branch. The buyer's account opens the conversation from Messages and leaves it open for 60 seconds without new messages.
+
+| In 60 s with the chat open and nothing new | Before | After |
+|---|---|---|
+| Thread written to Room (`Chat.saveThread`) | 11 times, 22.1 ms | 0 |
+| `PATCH /chatrooms/:id/read` (`Chat.markRead`) | 11 requests, 524 ms each on average | 0 |
+
+When the seller answers while the chat is open (after build, 30 s), the thread is saved only when it really changes (new message and read marks, 3 times) and the room is marked as read once.
+
+```
+before
+.campusswap.app-5390 (5390) [003] 328.233624: tracing_mark_write: S|5390|Chat.saveThread|0
+.campusswap.app-5390 (5390) [003] 328.235779: tracing_mark_write: F|5390|Chat.saveThread|0
+.campusswap.app-5390 (5390) [003] 328.236912: tracing_mark_write: S|5390|Chat.markRead|0
+.campusswap.app-5390 (5390) [003] 328.562314: tracing_mark_write: F|5390|Chat.markRead|0
+Chat.saveThread: count=11 total_ms=22.12 avg_ms=2.01
+Chat.markRead: count=11 total_ms=5768.41 avg_ms=524.40
+
+after
+Chat.saveThread: count=0
+Chat.markRead: count=0
+```
+
+### MO12. Load the campus map off the main thread, before the screen opens
+
+**Problem.** The first time the meeting point screen opened, `CampusMap` read and parsed `campus_buildings.json` (81 KB) and projected every point of the campus inside `remember`, on the main thread, while the screen was drawing its first frame.
+
+**What we changed.** `CampusGeometry.shapes` reads, parses and projects the campus on `Dispatchers.Default` and keeps the result in memory. The map uses `produceState`, so it draws the campus as soon as it is ready and the rest of the screen never waits for it. The chat starts that loading as soon as it opens, because the meeting point screen is opened from the chat, so the campus is usually ready before the student taps "Propose Meeting Point".
+
+**How we measured it.** System Trace with `atrace` on the Android 34 emulator, section `CampusGeometry.read` in both builds and `CampusGeometry.project` in the after build. Each run starts the app from scratch, opens the conversation from Messages and then the meeting point screen. Three runs per build.
+
+| First time the map is opened | Before | After |
+|---|---|---|
+| Thread that reads the campus | Main thread (`.campusswap.app`) | Background thread (`DefaultDispatcher`) |
+| Main thread time reading the campus | 67.0 / 63.7 / 65.7 ms | 0 ms |
+| When it is read | When the map is drawn (+21.1 s, same moment as the first draw) | While the chat is open (+14.5 s), 6.6 s before the map is drawn |
+
+```
+before
+.campusswap.app-6109 (6109) [001] 593.865530: tracing_mark_write: B|6109|CampusGeometry.read
+CampusGeometry.read: count=1 total_ms=63.65 threads=['.campusswap.app']
+
+after
+DefaultDispatch-6789 (6764) [001] 671.019470: tracing_mark_write: B|6764|CampusGeometry.read
+DefaultDispatch-6789 (6764) [001] 671.106411: tracing_mark_write: B|6764|CampusGeometry.project
+CampusGeometry.read: count=1 total_ms=86.86 threads=['DefaultDispatch']
+CampusGeometry.project: count=1 total_ms=2.60 threads=['DefaultDispatch']
+```
 
 
 
@@ -261,6 +341,18 @@ Sprint 2 and Sprint 3 features are still in the app. Full tables: [Sprint 2](./S
 | 11 | My meetups (new view) | See New Views + the 4 strategies: chat rooms loaded in parallel (at most 4 at a time), `meetups` Room table, saved agenda first and then the network, and offline support | New Views files + AppContainer | Carla González Mina |
 | 12 | Campus map drawn once (MO10) | See Micro-Optimizations | views/screens/meeting/MeetingPointScreen | Carla González Mina |
 | 13 | BQ16: outcome of agreed meetups (endpoint and dashboard page) | See Business Questions | analytics-back-end: analytics/views.py, analytics/models.py, analytics/urls.py, analytics/templates/analytics/dashboard/bq16.html, analytics/test_meetup_outcomes.py | Carla González Mina |
+| 14 | Chat drafts | What a student types in a conversation is kept as a draft for that user and conversation, and comes back when the chat opens again, after leaving it, closing the app or having no signal. It is deleted when the message is sent | model/local/ChatDraftStore, viewmodel/ChatViewModel, views/screens/chat/ChatScreen, AppContainer | Carla González Mina |
+| 15 | Chat opens with the saved thread | The conversation shows the copy saved on the phone at once and the server answer replaces it, instead of an empty chat while the network answers | model/ChatRepository, viewmodel/ChatViewModel | Carla González Mina |
+| 16 | Fewer chat writes and read requests (MO11) | See Micro-Optimizations | model/ChatRepository | Carla González Mina |
+| 17 | Campus map loaded in the background (MO12) | See Micro-Optimizations | views/screens/meeting/CampusGeometry, views/screens/meeting/MeetingPointScreen, views/screens/chat/ChatScreen | Carla González Mina |
+
+Chat drafts (14): the text typed in a chat, and the same chat opened again from Messages after closing the app.
+
+<img src="images/sprint4-carla/draft-1-typed.png" width="220" alt="Draft typed in the chat"> <img src="images/sprint4-carla/draft-2-restored.png" width="220" alt="Draft restored after closing the app">
+
+Chat with the saved thread (15), 0.8 s after opening the conversation with 3 s of network latency: before (`main`) and after.
+
+<img src="images/sprint4-carla/thread-cache-before.png" width="220" alt="Before: the chat looks empty while the network answers"> <img src="images/sprint4-carla/thread-cache-after.png" width="220" alt="After: the saved messages are shown at once">
 
 **Sprint 4: bugs and UX problems we found in our own review, and how we fixed them**
 
@@ -375,6 +467,8 @@ The Sprint 3 strategies (EC1–EC17) still apply; see [Sprint 3](./Sprint-3). Ad
 | Reload by hand | Pull to refresh on Home, Messages, Notifications and the Seller Hub | When the signal comes back the user can reload right away instead of waiting for the next automatic update. Offline the reload ends quickly and the saved copy and its offline banner stay | 4 | Daniel Diab |
 | Cache then network, falling back to the saved copy | Seller profile | The saved profile appears at once and the server answer replaces it. Offline it shows the saved profile with an amber "saved X ago" banner; a seller never opened before shows "No connection" with a button to go back. It reloads by itself when the connection returns, and with pull to refresh | 4 | Santiago Bernal |
 | Cache then network, falling back to the saved agenda | My meetups | The saved agenda appears at once and the server answer replaces it. Offline it shows the saved agenda with a "Showing your meetups as they were X ago" banner and hides the meetups that are already over; with nothing saved it shows "No connection" with a button to go back. While the view is open it reloads by itself when the connection returns | 4 | Carla González Mina |
+| Drafts kept on the phone | Chat | A student who types an answer with no signal, or whose chat could not load, does not lose it: the draft is saved per user and conversation and comes back when the chat opens again, also after the app is closed. The buyer's draft follows the listing and the seller's draft follows each buyer's conversation, so it is found whether the chat is opened from the listing or from Messages | 4 | Carla González Mina |
+| Saved thread first on a slow network | Chat | On a slow connection the chat used to look empty, as if there were no messages, until the server answered. Now the thread saved on the phone is shown at once and the server answer replaces it; a saved copy never replaces an answer that already arrived | 4 | Carla González Mina |
 
 
 ## Flutter App
@@ -402,6 +496,7 @@ The Sprint 3 storage (Room, DataStore, files, cache) is unchanged; see [Sprint 3
 | Local > Private > Preferences (change) | Saved carts are restored with one unit per listing | Jetpack DataStore | FIX2 | 4 | Daniel Diab |
 | Local > Private > Database | Table `seller_profiles`: for each seller, the last server answer for their reviews and listings (JSON) and when it was saved. Keeps the 30 most recent sellers; older rows are deleted in the same transaction. Database v6 → v7 with a migration, no existing data is lost | Room | Seller profile | 4 | Santiago Bernal |
 | Local > Private > Database | Table `meetups`: the upcoming meetups of the signed-in user (proposal, chat room, listing, other student, meeting point, start and end, state and when it was saved). The key is (user, proposal), so another account on the same phone never sees them; each refresh replaces the user's rows in one transaction. Database v5 → v6 with a migration, no existing data is lost | Room | My meetups | 4 | Carla González Mina |
+| Local > Private > Preferences | Chat drafts (`chat_drafts`): one entry per user and conversation with the text not sent yet. It is written 400 ms after the last change, not on every key, and removed when the message is sent or the text is erased | Jetpack DataStore | Chat drafts | 4 | Carla González Mina |
 
 
 ## Flutter App
@@ -434,6 +529,8 @@ The Sprint 3 strategies (dispatchers, single shared downloads, mutual exclusion,
 | CPU work off the main thread | Seller profile | Grouping stars and tags, mapping the listings and reading/writing the saved JSON run on `Dispatchers.Default`, so the screen doesn't stall for sellers with many reviews | 4 | Santiago Bernal |
 | Latest-only background calculation | Alert matches (Home, Notifications, Wishlist, Alerts) — MO8 | Matches are calculated on `Dispatchers.Default` only when their data changes; if a new change arrives during a calculation, the old one is cancelled (`collectLatest`), and only the latest result is published | 4 | Santiago Bernal |
 | Parallel requests with a limit | My meetups (`GET /chatrooms`, then `GET /meeting-proposals` for each room) | The server lists proposals one chat room at a time. The rooms are requested at the same time with `async`/`awaitAll` inside `coroutineScope`, and a `Semaphore(4)` lets at most 4 requests run at once, so a user with many chats waits much less than one room after another without flooding the server or the radio. A unit test with virtual time checks that no more than 4 run together | 4 | Carla González Mina |
+| CPU work off the main thread, started ahead of time | Campus map (MO12) | Reading, parsing and projecting the campus runs on `Dispatchers.Default`; the chat starts it as soon as it opens, so the map is usually ready before the meeting point screen is opened, and the screen never waits on the main thread | 4 | Carla González Mina |
+| Delayed writes in an app-wide scope | Chat drafts | Each change cancels the pending write of that conversation and schedules a new one 400 ms later in a `CoroutineScope(SupervisorJob() + Dispatchers.IO)` that lives as long as the app, so the last text is saved even after the chat screen is closed, and typing does not write to disk on every key | 4 | Carla González Mina |
 
 ## Flutter App 
 
@@ -460,6 +557,9 @@ The Sprint 3 caches (Room listings, two-level photo cache, saved server response
 | Seller profile | Keep the last 20 profiles in memory; one opened less than 2 minutes ago is shown without network or disk. Pull to refresh skips the cache | `android.util.LruCache` | Going back and forth between a listing and its seller's profile is instant and doesn't repeat requests | 4 | Santiago Bernal |
 | My meetups | Show the agenda saved in Room first, then replace it with the server answer (cache then network) | Room (`meetups`) | The view opens at once with the last known agenda instead of a spinner while every chat room is asked | 4 | Carla González Mina |
 | Campus map on the meeting point screen (MO10) | Build the campus paths once per map size and keep them in their own drawing layer; only the selection is redrawn | Compose `drawWithCache` + `graphicsLayer` | The campus never changes while the screen is open, so rebuilding it on every redraw was wasted work | 4 | Carla González Mina |
+| Chat thread | Show the thread saved in Room first, then replace it with the server answer (cache then network) | Room (`cached_responses`) | The conversation never looks empty while the network answers | 4 | Carla González Mina |
+| Last thread saved (MO11) | Keep in memory the last thread written for each user and conversation, and write again only when the server answer is different | In-memory `ConcurrentHashMap` | A chat left open no longer rewrites the same thread every 5 seconds | 4 | Carla González Mina |
+| Campus geometry (MO12) | Parsed and projected once per app run and kept in memory | In-memory object (`CampusGeometry`) | Opening the meeting point screen again reuses the campus without reading or parsing the file | 4 | Carla González Mina |
 
 ## Flutter App 
 
