@@ -323,12 +323,8 @@ Sprint 2 and Sprint 3 features are still in the app. Full tables: [Sprint 2](./S
 
 **Rationale:** Understanding which academic material categories drive both supply (total listings) and actual conversion (completed exchanges) guides which categories the app should highlight to sellers and buyers. The Flutter app consumes `GET /analytics/categories/` and renders a "Top Performing Categories" card in Seller Hub ranking categories by completed exchanges and listing volume.
 
-#### BQ 17. Do listings from sellers with better ratings and more reviews get more buyers interested and sell faster than those from new or low-rated sellers?
 
-**Author:** Sabrina Noguera  
-**Type:** 3, feature improvement (reviews and the Seller Profile).
-
-**Rationale:** If listings from higher-rated sellers receive more buyer chats and sell faster, surfacing a seller's rating breakdown and review tags directly on `SellerProfileScreen` builds buyer trust and motivates sellers to maintain strong ratings. Conversely, showing how new sellers without reviews perform highlights whether newcomers need extra visibility. The Flutter app consumes `GET /analytics/seller-reputation/` from `analytics-back-end` (matching `/dash-board/bq17/`), caches the global benchmark in SQLite (`ResponseCache`, key `seller_reputation_bq17`), and matches each visited seller's average star tier (`no_reviews`, `below_3`, `3_to_4`, `4_to_4_5`, `4_5_and_up`) to display campus-wide contact rate, sale rate, and median days to sell alongside the baseline for new sellers without reviews.
+BQ SABRINA
 
 
 # Eventual Connectivity Strategies
