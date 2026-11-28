@@ -237,6 +237,9 @@ CampusGeometry.project: count=1 total_ms=2.60 threads=['DefaultDispatch']
 | MO4 | O(1) `Set<String>` wishlist lookup and memoized `filteredSearchResults` in `MarketplaceViewModel` | Flutter DevTools (CPU Profiler / Timeline) + benchmark (`Marketplace.filterSearch`) | Filter/sort execution count & latency across 50 rebuilds (500 listings) and 10,000 `isFavorite()` checks (150 wishlist items) | Sabrina Noguera |
 | MO5 | Bounded thumbnail memory (`360 px`) and disk (`720 px`) cache limits across Home, Favorites, Seller Hub, and Seller Profile feeds | Flutter DevTools (Memory view) + `CachedPhoto.resolveDecodeBounds` | Decoded RGBA bitmap RAM per thumbnail and disk cache width bound for 4000×3000 camera uploads | Sabrina Noguera |
 | MO6 | Single-pass `O(R + L)` Seller Profile aggregation offloaded to `Isolate.run` | Flutter DevTools (CPU Profiler / Timeline: `SellerProfile.aggregate`) + benchmark | Total aggregation time (500 reviews + 200 listings) and UI-isolate blocking time | Sabrina Noguera |
+| MO7 | Saved chat and inbox answers are not rewritten to SQLite when nothing changed | Benchmark (`test/sprint4_andres_benchmark_test.dart`, SQLite `total_changes()`) + DevTools Timeline (`ResponseCache.write`) | SQLite rows written while a chat stays open 60 s (15 polls, no new message) | Andrés Botero |
+| MO8 | The meeting planner skips the background ranking when nothing that affects it changed | Benchmark (isolates started, counted) | Background rankings started: opening the planner + 10 taps on hours | Andrés Botero |
+| MO9 | Purchases, sales and the chat header's order are filtered and sorted once per orders update | Benchmark (`Stopwatch`, median of 3 runs) | Time of 1000 rebuilds of Profile, chat header and Seller Hub over 600 orders | Andrés Botero |
 
 
 ### MO1. Skip empty analytics sync passes, keep queue count in memory, and pause in background
@@ -295,6 +298,42 @@ CampusGeometry.project: count=1 total_ms=2.60 threads=['DefaultDispatch']
 - **UI-isolate blocking time:** **~2.96 ms/call on UI thread** → **0 µs on UI thread** via `Isolate.run`.
 
 
+### MO7. Do not rewrite the saved chat when nothing changed
+
+**Author:** Andrés Botero
+
+**Problem.** The open chat refreshes every 4 s and the inbox every 12 s. Every refresh went through `ResponseCache.networkFirst`, which encoded the whole answer to JSON and rewrote its row in the `cached_responses` SQLite table, even when no new message had arrived: 15 disk writes per minute with a chat open, for the same data.
+
+**What we changed.** `ResponseCache.save` keeps, per user and key, a fingerprint (length and hash) of the JSON last written and when. An identical answer is not written again; only the memory copy (the LRU in front of SQLite) is refreshed. The row is still rewritten when the answer changes, or when the stored one is older than 5 minutes, so the "copy saved 2h ago" age shown offline stays correct. Counters `diskWrites` / `skippedWrites` and the DevTools Timeline task `ResponseCache.write` make it visible.
+
+**How we measured it.** `test/sprint4_andres_benchmark_test.dart` saves the same 80-message thread 15 times (one minute of polling) on a real SQLite database (`sqflite_common_ffi`) and reads `SELECT total_changes()`. The same test ran on the commit before (`e668ac5`) and after (`e8aa445`), 3 times each:
+- **SQLite rows written per minute with a chat open:** **15** → **1** (93% fewer disk writes).
+- **Time spent in `save()`:** median **24 ms** → **17 ms**.
+
+### MO8. Re-rank meeting points only when the result can change
+
+**Author:** Andrés Botero
+
+**Problem.** The meeting planner ranks the safe zones in a background isolate (`Isolate.run`) after loading, after the GPS fix, after the density answer and after every hour the student taps. Tapping the same hour again, another slot within the same hour, or a GPS fix at the same spot started a new isolate whose result was identical, because the ranking only depends on the zones, the location, the density table and the **hour** of the meeting.
+
+**What we changed.** `MeetingPlannerViewModel` remembers the inputs of the last ranking (same zones list, same location, same density table, same hour) and skips the isolate when they match. Counters `rankingsStarted` / `rankingsSkipped`.
+
+**How we measured it.** The benchmark opens the planner (8 zones, GPS available) and taps hours 10 times: 6 times the same slot, 3 times another slot of the same hour, once the afternoon. Before (`e668ac5`) and after (`e8aa445`):
+- **Background rankings (isolates) started:** **13** → **3** (77% fewer). The 3 left are the real changes: opening, the GPS fix, and the afternoon.
+
+### MO9. Sort the order lists once per update
+
+**Author:** Andrés Botero
+
+**Problem.** `AccountViewModel.purchasesOf`, `salesOf`, `earnedThisMonth` and `latestOrderFor` filtered and sorted every order of the student on every call. They are called while building Profile, the Seller Hub and the chat header, and the chat rebuilds on every 4 s poll, so the same lists were sorted again and again without any order changing.
+
+**What we changed.** Each list is computed once per version of the orders list (the list is replaced, never changed in place, on every load, refresh or update) and kept in a memo keyed by the kind of list and the user; it is cleared when a new orders list arrives. The returned lists are unmodifiable, so no screen can change the shared copy. Counter `sortComputations`.
+
+**How we measured it.** The benchmark loads 600 orders and simulates 1000 rebuilds (Profile purchases, chat header order, Seller Hub sales and monthly earnings), timed with `Stopwatch`, 3 runs each on `e668ac5` and `e8aa445`:
+- **Time for 1000 rebuilds:** median **133 ms** → **24 ms** (82% faster, **5.5×**).
+- **Sorts per orders update:** one per screen rebuild → **one per list**.
+
+
 # New Views
 
 ## Kotlin App
@@ -313,6 +352,7 @@ CampusGeometry.project: count=1 total_ms=2.60 threads=['DefaultDispatch']
 |---|---|---|---|
 | Edit profile | Lets authenticated students update their full name, Uniandes major (via searchable catalog), and faculty, persisting changes both remotely and in the local session cache | lib/view/screens/edit_profile_screen.dart, lib/view_model/edit_profile_view_model.dart, lib/model/use_cases/update_profile_use_cases.dart, lib/model/data_sources/auth_remote_data_source.dart | Angie Gutiérrez |
 | Seller profile | Opened by tapping a seller's name/avatar on `MaterialDetailScreen` or any Featured Seller card on `HomeScreen`. Shows the seller's public profile: avatar, name, major/faculty, average rating, review count, available/sold/listed counts, top 3 "Buyers say" tags, 5-to-1 star distribution bars, live BQ 17 campus reputation benchmark card, currently available listings (tappable to `MaterialDetailScreen`), and all reviews with stars, tags, text, buyer name, and dates. Supports pull-to-refresh, offline saved-copy banner, auto-reload on reconnect, and clean offline empty state for unvisited sellers. | `lib/view/screens/seller_profile_screen.dart`, `lib/view_model/seller_profile_view_model.dart`, `lib/model/entities/seller_profile_entity.dart`, `lib/model/repositories/impl/seller_profile_repository_impl.dart`, `lib/model/data_sources/local/seller_profile_store.dart`, `lib/core/cache/lru_cache.dart`, `lib/core/isolates/seller_profile_aggregator.dart`, `lib/view/screens/material_detail_screen.dart`, `lib/view/screens/home_screen.dart`, `lib/view_model/app_view_model.dart`, `lib/main.dart` | Sabrina Noguera |
+| My meetups | Opened from **Profile → My meetups**. The student's open exchanges as an agenda, in three groups: **Upcoming** (soonest first, with Today / Tomorrow / "In 40 min" badges), **Time passed · confirm the exchange** and **No place and time yet**. Each card shows the item, the other student (seller when buying, buyer when selling), the meeting point, day and time, price and order code, with buttons to open the chat (for sellers, their chat with that buyer) or complete the exchange. It needs no request of its own: it groups the orders the app already holds, once per orders update, and pull to refresh reloads them. | lib/view/screens/my_meetups_screen.dart, lib/view_model/my_meetups_view_model.dart, lib/model/rules/my_meetups.dart | Andrés Botero |
 
 # Features Implemented, by Sprint
 
@@ -403,6 +443,9 @@ Chat with the saved thread (15), 0.8 s after opening the conversation with 3 s o
 | 8 | Search/wishlist memoization, bounded feed thumbnails, and isolate aggregation (MO4, MO5, MO6) | See Micro-Optimizations | `lib/view_model/marketplace_view_model.dart`, `lib/view/widgets/cached_photo.dart`, `lib/core/isolates/seller_profile_aggregator.dart`, `lib/view/screens/home_screen.dart`, `lib/view/screens/favorites_screen.dart`, `lib/view/screens/seller_hub_screen.dart`, `lib/view/screens/seller_profile_screen.dart` | Sabrina Noguera |
 | 9 | Accessibility & entry-point polish (UX7) | Added explicit `Semantics` descriptions on the tappable seller row in `MaterialDetailScreen`, Featured Seller cards on `HomeScreen`, and back/refresh/listing buttons in `SellerProfileScreen` | `lib/view/screens/material_detail_screen.dart`, `lib/view/screens/home_screen.dart`, `lib/view/screens/seller_profile_screen.dart` | Sabrina Noguera |
 | 10 | BQ 18: Campus Activity by Major & Faculty | Consumes `GET /analytics/major-activity/` (backed by live `/dash-board/bq18/`) and renders a "Campus Activity by Major" card on `SellerProfileScreen` showing the seller's major rank, listings, buyer inquiries, completed exchanges, conversion rate, and faculty totals | lib/model/entities/major_activity.dart, lib/model/dto/major_activity_model.dart, lib/model/repositories/impl/major_activity_repository_impl.dart, lib/model/use_cases/major_activity_use_case.dart, lib/model/data_sources/analytics_remote_data_source.dart, lib/view/screens/seller_profile_screen.dart, analytics-back-end/analytics/major_activity.py, analytics-back-end/analytics/templates/analytics/dashboard/bq18.html | Sabrina Noguera |
+| 11 | My meetups (new view) | See New Views | lib/view/screens/my_meetups_screen.dart, lib/view_model/my_meetups_view_model.dart, lib/model/rules/my_meetups.dart | Andrés Botero |
+| 12 | BQ 19: Most wanted courses (endpoint, dashboard page and Seller Hub card) | See Business Questions | analytics-back-end: analytics/views.py, analytics/templates/analytics/dashboard/bq19.html; app: lib/view/widgets/course_demand_card.dart, lib/view_model/course_demand_view_model.dart, lib/model/repositories/impl/course_demand_repository_impl.dart | Andrés Botero |
+| 13 | Fewer disk writes, rankings and sorts (MO7, MO8, MO9) | See Micro-Optimizations | lib/model/data_sources/local/response_cache.dart, lib/view_model/meeting_planner_view_model.dart, lib/view_model/account_view_model.dart, test/sprint4_andres_benchmark_test.dart | Andrés Botero |
 
 
 **Sprint 4: bugs and UX problems we found in our own review, and how we fixed them**
@@ -469,6 +512,14 @@ Checked end to end against the deployed services with two test accounts on two e
 **Rationale:** Understanding which academic programs and faculties drive both supply (published listings), buyer demand (chat inquiries opened), and actual conversion (completed exchanges) shows where CampusSwap already has strong product–market fit and which faculties need targeted campus outreach or onboarding campaigns. It also gives buyers and sellers live context when browsing a peer's profile. The analytics backend reads real `User`, `Material`, `ChatRoom`, and `Exchange` tables at `GET /analytics/major-activity/` (and renders charts, tables, and live 30 s auto-refreshing insights at `/dash-board/bq18/`). The Flutter app fetches this endpoint in parallel when opening `SellerProfileScreen`, caches the response globally in SQLite (`ResponseCache`, key `major_activity_bq18`), and displays a **"Campus Activity by Major"** card with the seller's major rank, total listings, buyer inquiries, completed sales, conversion rate, and faculty summary.
 
 
+### BQ 19. Which courses have the most students interested in their materials compared with how many listings are on sale?
+
+**Author:** Andrés Botero
+**Type:** 3, marketplace supply and demand per course.
+
+**Rationale:** Students look for materials by course, and the categories (BQ6) are too broad to say *what* is missing. For each course code the endpoint `GET /analytics/course-demand/` compares **supply**, the course's listings still on sale, with **demand**, the distinct students who opened a chat about one of its listings or saved one to the wishlist (a student counts once per course). Course codes are compared without spaces, dashes or case ("mate 1203" = "MATE1203"); listings without a course are counted apart. A course is **short of listings** when it has interested students and nothing on sale, or at least 2 interested students per listing on sale; courses are ranked by demand minus supply. The answer tells the team which courses to ask sellers to publish for (and sellers what sells fastest). The dashboard page is `/dash-board/bq19/`, and the app shows the top 5 short courses as a "Most wanted courses" card in the Seller Hub (network first, with the saved copy offline). With the data on 27 Nov 2026: 15 courses, 8 short of listings; e.g. MATE1203 had 3 interested students and nothing on sale.
+
+
 # Eventual Connectivity Strategies
 
 ## Kotlin App
@@ -496,6 +547,7 @@ The Sprint 3 strategies (EC1–EC17) still apply; see [Sprint 3](./Sprint-3). Ad
 | Network-first with SQLite fallback, `SavedCopyBanner`, pull-to-refresh & auto-reload on reconnect | `SellerProfileScreen` & `SellerProfileViewModel` | Online loads ratings, listings, and BQ 17 fresh and saves the snapshot locally. Offline shows the last saved seller profile with `SavedCopyBanner` (`"You're offline. Showing the copy saved X ago."`) or a clean `"No internet connection"` screen with Retry & Go back if the seller was never visited before. When connectivity returns (`ConnectivityRepository.watch()`), the screen automatically reloads fresh data; users can also pull to refresh manually. | 4 | Sabrina Noguera |
 | Non-fatal cached analytics fallback (`networkFirst`) | BQ 17 card in `SellerProfileScreen` (`SellerReputationRepositoryImpl`) | Fetches `GET /analytics/seller-reputation/` when online and falls back to `ResponseCache` (`seller_reputation_bq17`) offline. If the analytics service is unreachable, `SellerProfileScreen` still renders the seller's listings and reviews without failing. | 4 | Sabrina Noguera |
 | Non-fatal cached analytics fallback (`networkFirst`) | BQ 18 card in `SellerProfileScreen` (`MajorActivityRepositoryImpl`) | Fetches live major/faculty metrics from `GET /analytics/major-activity/` when online and falls back to `ResponseCache` (`major_activity_bq18`) offline with a saved-age label; if the analytics service is unreachable, `SellerProfileScreen` still loads listings and reviews without failing | 4 | Sabrina Noguera |
+| Network-first with cached fallback and auto-reload on reconnect | BQ 19 card in `SellerHubScreen` (`CourseDemandRepositoryImpl`) | Fetches `GET /analytics/course-demand/` online, shows the saved copy with its age offline, and reloads by itself when the connection returns | 4 | Andrés Botero |
 
 
 # Local Storage Strategies
@@ -526,6 +578,8 @@ The Sprint 3 storage (Room, DataStore, files, cache) is unchanged; see [Sprint 3
 | Local > Private > Database | Table `seller_profiles (seller_id PRIMARY KEY, body, saved_at)` storing the last server snapshot (seller summary, ratings, and listings JSON) and save timestamp. Atomic SQLite transaction upserts the seller and prunes rows beyond the **30 most recently visited sellers**. Schema migrated non-destructively from `AppDatabase` **v3 → v4** (`onUpgrade`), preserving all existing outbox and cached rows. | SQLite (`sqflite` via `AppDatabase` & `SellerProfileStore`) | Seller profile | 4 | Sabrina Noguera |
 | Local > Private > Database | Cached JSON response for `GET /analytics/seller-reputation/` (`owner: 'global'`, `key: 'seller_reputation_bq17'`) | SQLite (`cached_responses` via `ResponseCache`) | BQ 17 | 4 | Sabrina Noguera |
 | Local > Private > Database | Cached JSON response for `GET /analytics/major-activity/` (`owner: 'global'`, `key: 'major_activity_bq18'`) | SQLite (`cached_responses` via `ResponseCache`) | BQ 18 | 4 | Sabrina Noguera |
+| Local > Private > Database | Cached JSON response for `GET /analytics/course-demand/` (`owner: 'global'`, `key: 'course_demand_bq19'`) | SQLite (`cached_responses` via `ResponseCache`) | BQ 19 | 4 | Andrés Botero |
+| Local > Private > Database (change) | Saved answers in `cached_responses` are rewritten only when they changed (or every 5 min), not on every poll | SQLite + in-memory fingerprint per key | MO7 | 4 | Andrés Botero |
 
 
 # Multi-Threading / Concurrency Strategies
@@ -557,6 +611,7 @@ The Sprint 3 strategies (dispatchers, single shared downloads, mutual exclusion,
 | Lifecycle-bound background timers | `AnalyticsSyncService` and `ChatViewModel` | Cancels periodic sync and chat polling timers on `AppLifecycleState.paused` and resumes cleanly on `resumed` | 4 | Angie Gutiérrez |
 | Parallel network requests (`Future.wait`) | `SellerProfileRepositoryImpl.getSellerProfile` (`GET /ratings/user/:id`, `GET /materials`, `GET /analytics/seller-reputation/`) | Launches seller ratings, listings, and BQ 17 reputation fetches concurrently so total latency equals the slowest request instead of the sum of all three. | 4 | Sabrina Noguera |
 | Background isolate aggregation (`Isolate.run`) | `aggregateSellerProfileInIsolate` (`lib/core/isolates/seller_profile_aggregator.dart`) | Computes average rating, 5-to-1 star distribution, top 3 "Buyers say" tags, active/sold counts, and newest-first review sorting in a single pass off the UI isolate so transitions and scrolling stay jank-free. | 4 | Sabrina Noguera |
+| Background isolate only when the result can change (`Isolate.run`) | `MeetingPlannerViewModel` → `RecommendMeetingPointUseCase.executeInBackground` | The safe-zone ranking runs off the UI thread, and is skipped when zones, location, density and meeting hour are the same as last time (MO8: 13 → 3 isolates) | 4 | Andrés Botero |
 
 
 # Caching Strategies
@@ -589,3 +644,5 @@ The Sprint 3 caches (Room listings, two-level photo cache, saved server response
 | Feed listing thumbnails (Home, Favorites, Seller Hub, Seller Profile) | Explicit `memCacheWidth: 360` and `maxWidthDiskCache: 720` limits on top of `ListingImageCacheManager` (150 files, 14 days) (MO5) | `CachedPhoto` + `cached_network_image` | Reduces decoded thumbnail RAM by 99.19% on 12 MP uploads and caps disk cache files to thumbnail resolution. | 4 | Sabrina Noguera |
 | BQ 17 seller reputation benchmark | Network-first two-level cache (`networkFirst`) storing only successful `/analytics/seller-reputation/` answers | `ResponseCache` (L1 LRU + L2 SQLite) | Serves campus-wide reputation benchmarks offline and avoids repeated analytics failures degrading Seller Profile. | 4 | Sabrina Noguera |
 | BQ 18 major & faculty activity metrics | Network-first two-level cache (`networkFirst`), storing only successful `/analytics/major-activity/` responses | `ResponseCache` (L1 LRU + L2 SQLite) | Serves campus major activity benchmarks offline and prevents redundant analytics requests while browsing profiles | 4 | Sabrina Noguera |
+| BQ 19 most wanted courses | Network-first two-level cache (`networkFirst`) storing only successful `/analytics/course-demand/` answers | `ResponseCache` (L1 LRU + L2 SQLite) | The Seller Hub card shows at once when reopened and keeps working offline | 4 | Andrés Botero |
+| Order lists (`AccountViewModel`) | Memo per orders version: purchases, sales and the chat header's order are filtered and sorted once, cleared when new orders arrive (MO9) | In-memory map keyed by list kind and user | 1000 rebuilds: 133 ms → 24 ms | 4 | Andrés Botero |
