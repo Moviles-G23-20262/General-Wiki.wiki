@@ -1,3 +1,6 @@
+# Ethics video
+[dame click uwu](https://uniandes-my.sharepoint.com/:v:/g/personal/a_boteror_uniandes_edu_co/IQAqbVyVR1xmRJG1lYdeRyW1AfwYZWmPyOJS1HQ8KBQcF34?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=G3xOms)
+
 # Introduction
 
 In this sprint we focused on making CampusSwap faster, lighter and more polished, and on closing the business questions that were still open. Each app applied micro-optimizations and measured their impact before and after with a profiling tool, so every change is backed by evidence and not only by intuition. Every teammate built a new view, we implemented new business questions from the Sprint 1 list, and we reviewed the apps' UI and UX to fix the bugs and rough edges we found. All the features from Sprints 2 and 3 are still in place, and the connectivity, storage, multi-threading and caching strategies added in this sprint are listed apart from the ones of earlier sprints.
