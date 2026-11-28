@@ -227,99 +227,288 @@ CampusGeometry.project: count=1 total_ms=2.60 threads=['DefaultDispatch']
 
 ## Flutter App
 
-**How we measured.** Each optimization was profiled on a physical Android device in `--profile` mode using **Flutter DevTools** (CPU Profiler, Network, and Widget Rebuild views). Before captures were taken on commit `[COMMIT_BEFORE]` and after captures on commit `[COMMIT_AFTER]` executing identical user flows.
+**How we measured.** Every optimization was profiled with **Flutter DevTools** on an Android emulator (API 37, x86_64), with the app built in `--profile` mode and signed in with the same test account in both runs. To compare the same code with and without each optimization, we added a profiling switch: the "before" build is run with `--dart-define=MO_BEFORE=true`, which puts each optimization back to the behaviour it had before, and the "after" build is the code of `main`. Both builds have the same DevTools Timeline markers (`AnalyticsSync.pass`, `copPrice.compileRegExp`, `ResponseCache.write`, `MeetingPlanner.rank`, `Account.sortOrders`, …), so the screenshots show the number of times each piece of work ran in the same user flow. The emulator makes times less reliable than on a phone, so we compare **counts** (passes, isolates, requests, writes) and give times only as a reference.
 
 | # | Optimization | Tool | What we compare | Author |
 |:-:|---|---|---|---|
-| MO1 | Keep analytics queue size in memory, skip empty passes, and pause sync in background | Flutter DevTools (CPU Profiler / Timeline) | Background Isolates spawned and CPU time during 2 min idle | Angie Gutiérrez |
-| MO2 | Pause chat message polling when the app moves to `AppLifecycleState.paused` | Flutter DevTools (Network) | HTTP requests to the conversations endpoint during 60 s in background | Angie Gutiérrez |
-| MO3 | Compile `copPrice` currency formatting `RegExp` once and memoize Seller Hub summary slices | Flutter DevTools (CPU Profiler & Widget Rebuild Profiler) | CPU time and redundant list allocations while scrolling Home/Search and rebuilding Seller Hub | Angie Gutiérrez |
-| MO4 | O(1) `Set<String>` wishlist lookup and memoized `filteredSearchResults` in `MarketplaceViewModel` | Flutter DevTools (CPU Profiler / Timeline) + benchmark (`Marketplace.filterSearch`) | Filter/sort execution count & latency across 50 rebuilds (500 listings) and 10,000 `isFavorite()` checks (150 wishlist items) | Sabrina Noguera |
-| MO5 | Bounded thumbnail memory (`360 px`) and disk (`720 px`) cache limits across Home, Favorites, Seller Hub, and Seller Profile feeds | Flutter DevTools (Memory view) + `CachedPhoto.resolveDecodeBounds` | Decoded RGBA bitmap RAM per thumbnail and disk cache width bound for 4000×3000 camera uploads | Sabrina Noguera |
-| MO6 | Single-pass `O(R + L)` Seller Profile aggregation offloaded to `Isolate.run` | Flutter DevTools (CPU Profiler / Timeline: `SellerProfile.aggregate`) + benchmark | Total aggregation time (500 reviews + 200 listings) and UI-isolate blocking time | Sabrina Noguera |
-| MO7 | Saved chat and inbox answers are not rewritten to SQLite when nothing changed | Benchmark (`test/sprint4_andres_benchmark_test.dart`, SQLite `total_changes()`) + DevTools Timeline (`ResponseCache.write`) | SQLite rows written while a chat stays open 60 s (15 polls, no new message) | Andrés Botero |
-| MO8 | The meeting planner skips the background ranking when nothing that affects it changed | Benchmark (isolates started, counted) | Background rankings started: opening the planner + 10 taps on hours | Andrés Botero |
-| MO9 | Purchases, sales and the chat header's order are filtered and sorted once per orders update | Benchmark (`Stopwatch`, median of 3 runs) | Time of 1000 rebuilds of Profile, chat header and Seller Hub over 600 orders | Andrés Botero |
+| MO1 | Keep the analytics queue size in memory, skip empty passes, and pause sync in background | Flutter DevTools (Performance → Timeline Events) | Sync passes and isolates started during 2 min idle on Home | Angie Gutiérrez |
+| MO2 | Pause chat polling when the app moves to `AppLifecycleState.paused` | Flutter DevTools (Network) | HTTP requests during 70 s in background with a chat open | Angie Gutiérrez |
+| MO3 | Compile the `copPrice` `RegExp` once and memoize the Seller Hub lists | Flutter DevTools (Performance → Timeline Events) | `RegExp` compilations with a chat open 60 s and when opening the Seller Hub | Angie Gutiérrez |
+| MO4 | O(1) `Set<String>` wishlist lookup and memoized `filteredSearchResults` in `MarketplaceViewModel` | Benchmark (`test/sprint4_sabrina_micro_optimizations_test.dart`) | Filter/sort runs and time across 50 rebuilds (500 listings); 10,000 `isFavorite()` checks | Sabrina Noguera |
+| MO5 | Fixed thumbnail decode (`360 px`) and disk (`720 px`) limits across the feeds | Flutter DevTools (Logging: image cache size) | Decoded photo memory on Home | Sabrina Noguera |
+| MO6 | Single-pass `O(R + L)` Seller Profile aggregation offloaded to `Isolate.run` | Benchmark (`test/sprint4_sabrina_micro_optimizations_test.dart`) | Aggregation time (500 reviews + 200 listings) and UI-isolate time | Sabrina Noguera |
+| MO7 | Saved chat and inbox answers are not rewritten to SQLite when nothing changed | Flutter DevTools (Timeline: `ResponseCache.write`) + benchmark | SQLite writes with a chat open 60 s | Andrés Botero |
+| MO8 | The meeting planner skips the background ranking when nothing that affects it changed | Flutter DevTools (Timeline: `MeetingPlanner.rank`) + benchmark | Ranking isolates started for 10 taps on hours | Andrés Botero |
+| MO9 | Purchases, sales and the chat header's order are filtered and sorted once per orders update | Flutter DevTools (Timeline: `Account.sortOrders`) + benchmark | Sorts with a chat open 60 s; time of 1000 rebuilds | Andrés Botero |
 
+The screenshots are the DevTools Timeline Events view with the marker typed in its search box: the counter on the right of the box (`0 / 16`) is the number of times the marker appears in the recording, and each yellow mark on the time axis is one of them.
 
-### MO1. Skip empty analytics sync passes, keep queue count in memory, and pause in background
+### MO1. Skip empty analytics sync passes, keep the queue count in memory, and pause in background
 
-**Problem.** `AnalyticsSyncService` fired a 30 s `Timer.periodic` for the entire app lifetime, reading the full pending-events file from disk and spawning up to 3 `Isolate.run` workers per tick even with an empty queue or while backgrounded.
+**Author:** Angie Gutiérrez
 
-**What we changed.** Initialized an in-memory queue counter once on startup and updated it atomically on enqueue/flush so empty ticks return immediately without disk I/O or isolate creation. Connected the sync timer to `AppLifecycleState.paused` and `resumed`.
+**Problem.** `AnalyticsSyncService` fired a 30 s `Timer.periodic` for the whole life of the app. Every tick read the pending-events file from disk and started worker isolates (`Isolate.run`), even with an empty queue or with the app in the background.
 
-**How we measured it.** Flutter DevTools CPU Profiler over 2 minutes idle on Home (0 pending events) and backgrounded: before, `[TBD]` isolates spawned (`[TBD]` ms CPU); after, `0` isolates spawned (`[TBD]` ms CPU).
+**What we changed.** The number of queued events is counted once at startup and then kept in memory: every append adds one, every accepted batch subtracts its size. A tick with nothing queued returns at once, without touching the disk or starting an isolate. The timer stops on `AppLifecycleState.paused` and starts again on `resumed`.
+
+```dart
+// lib/model/services/analytics_sync_service.dart
+/// What the periodic timer runs: nothing at all while the queue is empty.
+Future<void> onTick() => _flushIfQueued();
+
+Future<void> _flushIfQueued() async {
+  if (_pendingCount == 0) return;
+  ...
+}
+
+/// The app went to the background: no timer wakes the CPU. The queue and its count stay.
+void pause() => _cancelTimer();
+```
+
+**How we measured it.** DevTools Timeline, 2 minutes idle on Home with no pending events. Markers: `AnalyticsSync.pass` (one sync pass) and `AnalyticsSync.spawnIsolate` (one worker isolate).
+
+| 2 min idle on Home, empty queue | Before | After |
+|---|---|---|
+| Sync passes (`AnalyticsSync.pass`) | 4 (one every 30 s, 44 ms each on average) | 0 |
+| Worker isolates started | 8 | 0 |
+
+Before: 12 matches (4 passes + 8 isolates), one group every 30 s.
+
+<img src="images/sprint4-flutter/mo1-before.png" width="700" alt="DevTools timeline before MO1: 12 AnalyticsSync events in 2 minutes">
+
+After: no match in the same 2 minutes.
+
+<img src="images/sprint4-flutter/mo1-after.png" width="700" alt="DevTools timeline after MO1: 0 AnalyticsSync events in 2 minutes">
 
 ### MO2. Pause chat polling on `AppLifecycleState.paused`
 
-**Problem.** `main.dart` only listened to `AppLifecycleState.resumed`, leaving `ChatViewModel` polling the server continuously when the user sent the app to the background with an active conversation open.
+**Author:** Angie Gutiérrez
 
-**What we changed.** Propagated `AppLifecycleState.paused` to `ChatViewModel` to cancel the polling timer immediately in the background and trigger an immediate refresh upon `resumed`.
+**Problem.** `main.dart` only listened to `AppLifecycleState.resumed`, so `ChatViewModel` kept polling the server every 4 s when the student sent the app to the background with a conversation open.
 
-**How we measured it.** Flutter DevTools Network profiler during 60 s in the background with an active chat open: before, `[TBD]` requests; after, `0` requests.
+**What we changed.** `paused` is now passed to `ChatViewModel`, which cancels the polling timer at once, and `resumed` restarts it and refreshes the conversation right away.
 
-### MO3. Compile `copPrice` regex once and avoid redundant filtering in Seller Hub `build()`
+```dart
+// lib/main.dart
+case AppLifecycleState.paused:
+  // Background: no analytics timer and no chat polling wake the phone up.
+  _deps.analyticsSync.pause();
+  _appState.appPaused();          // -> chats.pauseForBackground()
+case AppLifecycleState.resumed:
+  _deps.analyticsSync.resume();
+  _appState.appResumed();         // -> chats.resumeFromBackground(), refreshes now
+```
 
-**Problem.** `copPrice` in `formatters.dart` instantiated a new `RegExp` on every call across 25+ rendered listing cards, while `seller_hub_screen.dart` re-ran `.where().take()` list filters inside `build()`.
+**How we measured it.** DevTools Network view, with a chat open, then the app sent to the background (Home button) for 70 s.
 
-**What we changed.** Promoted `copPrice`'s `RegExp` to `static final` and memoized the Seller Hub list slices so they recompute only when the underlying listings change.
+| 70 s in background with a chat open | Before | After |
+|---|---|---|
+| HTTP requests to the back-end | 18 (one every 4 s) | 0 |
 
-**How we measured it.** Flutter DevTools CPU Profiler while scrolling 30 listings on Home and switching tabs in Seller Hub: before, `[TBD]` ms; after, `[TBD]` ms.
+Before, the app kept polling every 4 s in the background. Android cut its network access after a few seconds, so most of those requests ended in `Error`, but each one still woke the app and tried to use the radio.
 
+<img src="images/sprint4-flutter/mo2-before.png" width="460" alt="DevTools Network before MO2: requests every 4 s in background">
 
+After, no request during the 70 s:
 
-#### MO4. O(1) `Set<String>` wishlist lookup and memoized `filteredSearchResults` in `MarketplaceViewModel`
+<img src="images/sprint4-flutter/mo2-after.png" width="460" alt="DevTools Network after MO2: no requests in background">
 
-**Problem.** `MarketplaceViewModel.isFavorite(materialId)` scanned `_wishlist.any((w) => w.materialId == materialId)` linearly (`O(W)`) for every rendered product card across Home, Favorites, and Material Detail. Simultaneously, `filteredSearchResults` re-ran `.where(...).toList()` and `_searchSort.sort(list)` from scratch on every getter read—even when neither `_materials` nor any filter or sort parameter had changed.
+As soon as the app came back to the foreground, the conversation was refreshed right away:
 
-**What we changed.** Added a lazily materialized `Set<String>? _wishlistIdsCache` inside `MarketplaceViewModel` (invalidated automatically via `_setWishlist()` whenever `_wishlist` changes), turning `isFavorite()` into an `O(1)` hash lookup. Memoized `filteredSearchResults` keyed by `(identical(_materials), _searchQuery, _searchCategory, _searchCondition, _maxSearchPrice, _searchSort.id)` with a single loop, `Timeline.startSync('Marketplace.filterSearch')`, and an unmodifiable cached result list.
+<img src="images/sprint4-flutter/mo2-after-resume.png" width="460" alt="DevTools Network after MO2: requests start again on resume">
 
-**How we measured it.** `test/sprint4_sabrina_micro_optimizations_test.dart` (verified with `flutter test`) and DevTools Timeline marker `Marketplace.filterSearch`:
-- **Search filtering & sorting (50 consecutive reads over 500 listings):** before, **67.54 ms** (**50** filter+sort computations); after, **20.12 ms** (**1** computation — **70.2% faster**, **98% fewer computations**).
-- **`isFavorite()` membership checks (10,000 lookups across 500 cards × 20 rebuilds with 150 wishlist items):** before, **65.37 ms** (`O(W)` linear scan); after, **7.11 ms** (`O(1)` `Set<String>` — **9.2× faster**, **89.1% reduction**).
+### MO3. Compile the `copPrice` regex once and avoid redundant filtering in the Seller Hub `build()`
 
-#### MO5. Bounded thumbnail memory (`360 px`) and disk (`720 px`) cache limits across feed screens
+**Author:** Angie Gutiérrez
 
-**Problem.** Only `SearchScreen` passed `memCacheWidth` and `maxWidthDiskCache` to `CachedPhoto`. All other thumbnail feeds (`HomeScreen` Current Offers & Recommended rows, `FavoritesScreen`, `SellerHubScreen`, and the new `SellerProfileScreen`) left `maxWidthDiskCache` unbounded (`null`), causing full-resolution camera photos (e.g., 4000×3000 px, ~45.8 MB decoded RGBA) to be stored unresized on disk and decoded larger than necessary for 58–110 px thumbnails.
+**Problem.** `copPrice` in `formatters.dart` created a new `RegExp` on every call, and it is called for every price on screen, on every rebuild. `seller_hub_screen.dart` ran `.where().take()` filters inside `build()`.
 
-**What we changed.** Defined shared feed thumbnail constants `CachedPhoto.thumbnailMemCacheWidth = 360` and `CachedPhoto.thumbnailDiskCacheWidth = 720` in `lib/view/widgets/cached_photo.dart`, added `Timeline.startSync('CachedPhoto.resolveDecodeBounds')`, and applied those bounds to every thumbnail feed (`home_screen.dart`, `favorites_screen.dart`, `seller_hub_screen.dart`, and `seller_profile_screen.dart`) while leaving full-screen photos on `MaterialDetailScreen` crisp.
+**What we changed.** The `RegExp` is a `static final`, compiled once for the whole app, and the Seller Hub lists (`SellerHubLists`) are recomputed only when the user or one of the source lists changes.
 
-**How we measured it.** Widget verification in `test/sprint4_sabrina_micro_optimizations_test.dart` and `test/cached_photo_test.dart` (preserving full backward compatibility) plus RGBA bitmap footprint calculation:
-- **4000×3000 px phone photo decoded as RGBA thumbnail:** before, **45.78 MB** uncompressed bitmap + unbounded disk file; after, **379.7 KB** (`360×270 px`, **99.19% RAM reduction**) and disk file capped at **720 px** width.
+```dart
+// lib/view/widgets/formatters.dart
+abstract final class _Patterns {
+  /// Each position followed by a whole number of digit triples: where a thousands dot goes.
+  static final RegExp thousands = RegExp(r'\B(?=(\d{3})+(?!\d))');
+}
 
-#### MO6. Single-pass `O(R + L)` Seller Profile aggregation offloaded to `Isolate.run`
+String copPrice(double amount) {
+  final digits = amount.round().toString();
+  final grouped = digits.replaceAllMapped(_Patterns.thousands, (_) => '.');
+  return '\$$grouped COP';
+}
+```
 
-**Problem.** Building the Seller Profile summary requires computing the average rating, 5-to-1 star distribution histogram, top 3 "Buyers say" tags, newest-first review order, and active vs. sold listing counts. Running repeated `.where()` / `.expand()` passes on the UI isolate creates intermediate collections on every frame and can cause jank for active sellers with hundreds of reviews.
+**How we measured it.** DevTools Timeline with the marker `copPrice.compileRegExp` (one per `RegExp` compiled). The chat header shows the listing's price and rebuilds on every poll.
 
-**What we changed.** Implemented `aggregateSellerProfileSync` / `aggregateSellerProfileInIsolate` in `lib/core/isolates/seller_profile_aggregator.dart`, performing a single `O(R + L)` pass over reviews and listings (using a fixed 5-slot `List<int>.filled(5, 0)` histogram and a single tag frequency map), wrapped in `Timeline.startSync('SellerProfile.aggregate')` and executed off the main thread via `Isolate.run`.
+| Flow | Before | After |
+|---|---|---|
+| Chat open 60 s (16 polls) | 16 `RegExp` compiled | 0 |
+| Open the Seller Hub and scroll it for 30 s | 8 `RegExp` compiled | 0 |
+| Seller Hub list filters (`SellerHub.updateLists`) | 1 pass when the screen opens | 1 pass when the screen opens |
 
-**How we measured it.** `test/sprint4_sabrina_micro_optimizations_test.dart` across 500 reviews and 200 listings (25 iterations) + DevTools Timeline marker `SellerProfile.aggregate`:
-- **Algorithmic speedup (25 iterations):** naive multi-pass **74.06 ms** → single-pass **43.38 ms** (**41.4% faster**, **1.71× speedup**).
-- **UI-isolate blocking time:** **~2.96 ms/call on UI thread** → **0 µs on UI thread** via `Isolate.run`.
+The Seller Hub lists were filtered once in both builds: in this flow nothing made the Seller Hub rebuild after it opened (scrolling does not rebuild it), so the memo had nothing to save. It only avoids work when the Seller Hub rebuilds for another reason while its lists stay the same.
 
+Before, with the chat open 60 s:
+
+<img src="images/sprint4-flutter/mo3-chat-before.png" width="700" alt="DevTools timeline before MO3: 16 copPrice RegExp compilations in 60 s">
+
+After, same flow:
+
+<img src="images/sprint4-flutter/mo3-chat-after.png" width="700" alt="DevTools timeline after MO3: 0 copPrice RegExp compilations in 60 s">
+
+### MO4. O(1) `Set<String>` wishlist lookup and memoized `filteredSearchResults` in `MarketplaceViewModel`
+
+**Author:** Sabrina Noguera
+
+**Problem.** `MarketplaceViewModel.isFavorite(materialId)` scanned `_wishlist.any((w) => w.materialId == materialId)` linearly (`O(W)`) for every product card rendered on Home, Favorites and Material Detail. At the same time, `filteredSearchResults` re-ran `.where(...).toList()` and `_searchSort.sort(list)` from scratch on every getter read, even when neither `_materials` nor any filter or sort parameter had changed.
+
+**What we changed.** A lazily built `Set<String>? _wishlistIdsCache` in `MarketplaceViewModel` (cleared by `_setWishlist()` whenever `_wishlist` changes) turns `isFavorite()` into an `O(1)` hash lookup. `filteredSearchResults` is memoized by `(identical(_materials), _searchQuery, _searchCategory, _searchCondition, _maxSearchPrice, _searchSort.id)`, uses a single loop and returns an unmodifiable cached list.
+
+```dart
+// lib/view_model/marketplace_view_model.dart
+bool isFavorite(String materialId) =>
+    (_wishlistIdsCache ??= {for (final w in _wishlist) w.materialId}).contains(materialId);
+```
+
+**How we measured it.** `test/sprint4_sabrina_micro_optimizations_test.dart` (run with `flutter test`):
+- **Search filtering and sorting (50 consecutive reads over 500 listings):** before **67.54 ms** (50 filter+sort runs); after **20.12 ms** (1 run), 70.2% faster.
+- **`isFavorite()` (10,000 lookups: 500 cards × 20 rebuilds, 150 wishlist items):** before **65.37 ms** (linear scan); after **7.11 ms** (`Set` lookup), 9.2× faster.
+
+In DevTools we could not show this one on a real flow: the Search screen filters on the server, so no screen reads `filteredSearchResults`, and the test account's wishlist had only a few items, so the `isFavorite()` lookups took a few microseconds in both builds.
+
+### MO5. Fixed thumbnail memory (`360 px`) and disk (`720 px`) limits across the feed screens
+
+**Author:** Sabrina Noguera
+
+**Problem.** Only `SearchScreen` passed `memCacheWidth` and `maxWidthDiskCache` to `CachedPhoto`. The other thumbnail feeds (Home's Current Offers and Recommended rows, Favorites, Seller Hub and Seller Profile) left `maxWidthDiskCache` unset, so a full-resolution camera photo was saved to disk at full size, for 58–110 px thumbnails.
+
+**What we changed.** Shared constants `CachedPhoto.thumbnailMemCacheWidth = 360` and `CachedPhoto.thumbnailDiskCacheWidth = 720` in `lib/view/widgets/cached_photo.dart`, applied to every thumbnail feed (`home_screen.dart`, `favorites_screen.dart`, `seller_hub_screen.dart`, `seller_profile_screen.dart`), while the full-screen photos on Material Detail stay sharp.
+
+```dart
+// lib/view/screens/home_screen.dart
+CachedPhoto(
+  imageUrl: material.primaryImageUrl,
+  ...
+  memCacheWidth: CachedPhoto.thumbnailMemCacheWidth,      // 360 px
+  maxWidthDiskCache: CachedPhoto.thumbnailDiskCacheWidth,  // 720 px
+)
+```
+
+**How we measured it.** The app writes the size of Flutter's decoded image cache (`PaintingBinding.instance.imageCache`) to the DevTools Logging view whenever it changes. Same flow in both builds: launch, Home loads its photos, scroll Home.
+
+| Home, same photos | Before | After |
+|---|---|---|
+| 7 thumbnails decoded | 3.78 MB | 4.60 MB |
+| 8 thumbnails decoded | 3.83 MB | 4.65 MB |
+
+Before MO5, `CachedPhoto` already decoded each thumbnail at its size on screen times the screen density (about 160 px wide for a 60 px card on this emulator), so a 360 px decode width uses about 22% **more** decoded memory on Home, not less. What MO5 does bound is the disk copy, now at most 720 px wide; DevTools does not show the disk cache, so that part is not measured here.
+
+Before:
+
+<img src="images/sprint4-flutter/mo5-before.png" width="536" alt="DevTools Logging before MO5: 7 images 3.78 MB, 8 images 3.83 MB">
+
+After:
+
+<img src="images/sprint4-flutter/mo5-after.png" width="536" alt="DevTools Logging after MO5: 7 images 4.60 MB, 8 images 4.65 MB">
+
+### MO6. Single-pass `O(R + L)` Seller Profile aggregation offloaded to `Isolate.run`
+
+**Author:** Sabrina Noguera
+
+**Problem.** Building the Seller Profile summary computes the average rating, the 5-to-1 star histogram, the top 3 "Buyers say" tags, the newest-first reviews, and the active and sold listing counts. Doing it with repeated `.where()` / `.expand()` passes on the UI isolate creates intermediate lists and can cause jank for sellers with hundreds of reviews.
+
+**What we changed.** `aggregateSellerProfileSync` / `aggregateSellerProfileInIsolate` in `lib/core/isolates/seller_profile_aggregator.dart` make a single `O(R + L)` pass over reviews and listings (a fixed 5-slot histogram and one tag frequency map), wrapped in `Timeline.startSync('SellerProfile.aggregate')`, and run off the main thread with `Isolate.run`.
+
+```dart
+// lib/core/isolates/seller_profile_aggregator.dart
+Future<SellerProfileSummary> aggregateSellerProfileInIsolate(SellerProfileAggregationInput input) =>
+    Isolate.run(() => aggregateSellerProfileSync(input));
+```
+
+**How we measured it.** `test/sprint4_sabrina_micro_optimizations_test.dart` with 500 reviews and 200 listings (25 iterations):
+- **Aggregation time:** multi-pass **74.06 ms** → single pass **43.38 ms** (41.4% faster).
+- **Time on the UI isolate:** about **2.96 ms per call** → **0**, since the work runs in `Isolate.run`.
+
+We could not profile it in DevTools on the emulator: the Seller Profile screen could not load the seller's reviews, because `GET /ratings/user/:id` answered 404.
 
 ### MO7. Do not rewrite the saved chat when nothing changed
 
 **Author:** Andrés Botero
 
-**Problem.** The open chat refreshes every 4 s and the inbox every 12 s. Every refresh went through `ResponseCache.networkFirst`, which encoded the whole answer to JSON and rewrote its row in the `cached_responses` SQLite table, even when no new message had arrived: 15 disk writes per minute with a chat open, for the same data.
+**Problem.** The open chat refreshes every 4 s and the inbox every 12 s. Every refresh went through `ResponseCache.networkFirst`, which encoded the whole answer to JSON and rewrote its row in the `cached_responses` SQLite table, even when no new message had arrived: one disk write per poll with a chat open, for the same data.
 
-**What we changed.** `ResponseCache.save` keeps, per user and key, a fingerprint (length and hash) of the JSON last written and when. An identical answer is not written again; only the memory copy (the LRU in front of SQLite) is refreshed. The row is still rewritten when the answer changes, or when the stored one is older than 5 minutes, so the "copy saved 2h ago" age shown offline stays correct. Counters `diskWrites` / `skippedWrites` and the DevTools Timeline task `ResponseCache.write` make it visible.
+**What we changed.** `ResponseCache.save` keeps, per user and key, a fingerprint (length and hash) of the JSON last written and when. An identical answer is not written again; only the memory copy (the LRU in front of SQLite) is refreshed. The row is still rewritten when the answer changes, or when the stored one is older than 5 minutes, so the "copy saved 2h ago" age shown offline stays correct.
 
-**How we measured it.** `test/sprint4_andres_benchmark_test.dart` saves the same 80-message thread 15 times (one minute of polling) on a real SQLite database (`sqflite_common_ffi`) and reads `SELECT total_changes()`. The same test ran on the commit before (`e668ac5`) and after (`e8aa445`), 3 times each:
-- **SQLite rows written per minute with a chat open:** **15** → **1** (93% fewer disk writes).
-- **Time spent in `save()`:** median **24 ms** → **17 ms**.
+```dart
+// lib/model/data_sources/local/response_cache.dart
+final last = _lastWritten[memoryKey];
+final fingerprint = (length: body.length, hash: body.hashCode);
+if (last != null &&
+    last.length == fingerprint.length &&
+    last.hash == fingerprint.hash &&
+    entry.savedAt.difference(last.writtenAt) < refreshSavedAtEvery) {
+  _skippedWrites++;
+  return; // same answer, written less than 5 min ago: no SQLite write
+}
+final task = developer.TimelineTask()..start('ResponseCache.write');
+```
+
+**How we measured it.** DevTools Timeline, marker `ResponseCache.write` (one SQLite write), with the chat open 60 s and no new message. The same window was used for MO3 and MO9.
+
+| Chat open 60 s, nothing new | Before | After |
+|---|---|---|
+| Polls (`Chat.poll`) | 16 | 18 |
+| SQLite writes (`ResponseCache.write`) | 16 (6.5 ms each on average) | 0 |
+
+Before:
+
+<img src="images/sprint4-flutter/mo7-before.png" width="700" alt="DevTools timeline before MO7: 16 ResponseCache.write in 60 s">
+
+After (and the 18 polls of the same minute, to show the chat was refreshing the same way):
+
+<img src="images/sprint4-flutter/mo7-after.png" width="700" alt="DevTools timeline after MO7: 0 ResponseCache.write in 60 s">
+
+<img src="images/sprint4-flutter/chat-polls-after.png" width="700" alt="DevTools timeline after: 18 Chat.poll in the same 60 s">
+
+The benchmark `test/sprint4_andres_benchmark_test.dart` gives the same result on a real SQLite database (15 saves of the same 80-message thread, `SELECT total_changes()`, 3 runs on `e668ac5` and `e8aa445`): **15 → 1** rows written per minute.
 
 ### MO8. Re-rank meeting points only when the result can change
 
 **Author:** Andrés Botero
 
-**Problem.** The meeting planner ranks the safe zones in a background isolate (`Isolate.run`) after loading, after the GPS fix, after the density answer and after every hour the student taps. Tapping the same hour again, another slot within the same hour, or a GPS fix at the same spot started a new isolate whose result was identical, because the ranking only depends on the zones, the location, the density table and the **hour** of the meeting.
+**Problem.** The meeting planner ranks the safe zones in a background isolate (`Isolate.run`) after loading, after the GPS fix, after the density answer and after every hour the student taps. Tapping another slot in the same hour, or a GPS fix at the same spot, started a new isolate whose result was identical, because the ranking only depends on the zones, the location, the density table and the **hour** of the meeting.
 
-**What we changed.** `MeetingPlannerViewModel` remembers the inputs of the last ranking (same zones list, same location, same density table, same hour) and skips the isolate when they match. Counters `rankingsStarted` / `rankingsSkipped`.
+**What we changed.** `MeetingPlannerViewModel` remembers the inputs of the last ranking and skips the isolate when they match.
 
-**How we measured it.** The benchmark opens the planner (8 zones, GPS available) and taps hours 10 times: 6 times the same slot, 3 times another slot of the same hour, once the afternoon. Before (`e668ac5`) and after (`e8aa445`):
-- **Background rankings (isolates) started:** **13** → **3** (77% fewer). The 3 left are the real changes: opening, the GPS fix, and the afternoon.
+```dart
+// lib/view_model/meeting_planner_view_model.dart
+final last = _rankedFrom;
+if (last != null &&
+    identical(last.zones, inputs.zones) &&
+    last.location == inputs.location &&
+    identical(last.density, inputs.density) &&
+    last.hour == inputs.hour) {
+  _rankingsSkipped++;
+  return _ranking; // same inputs: same ranking, no new isolate
+}
+```
+
+**How we measured it.** DevTools Timeline, marker `MeetingPlanner.rank` (one ranking isolate started). The planner opened from the chat, then 10 taps on the free hours in a fixed order, 3 s apart: 12:00, 12:00, 12:00, 10:00, 13:00, 12:00, 12:00, 10:00, 13:00, 12:00 (on different days).
+
+| 10 taps on free hours | Before | After |
+|---|---|---|
+| Ranking isolates started | 10 (one per tap) | 7 (one per change of hour) |
+
+Before:
+
+<img src="images/sprint4-flutter/mo8-before.png" width="700" alt="DevTools timeline before MO8: 10 MeetingPlanner.rank">
+
+After:
+
+<img src="images/sprint4-flutter/mo8-after.png" width="700" alt="DevTools timeline after MO8: 7 MeetingPlanner.rank">
+
+The benchmark (opening the planner plus 10 taps, 6 of them on the same slot) goes from **13 → 3** isolates.
 
 ### MO9. Sort the order lists once per update
 
@@ -327,12 +516,38 @@ CampusGeometry.project: count=1 total_ms=2.60 threads=['DefaultDispatch']
 
 **Problem.** `AccountViewModel.purchasesOf`, `salesOf`, `earnedThisMonth` and `latestOrderFor` filtered and sorted every order of the student on every call. They are called while building Profile, the Seller Hub and the chat header, and the chat rebuilds on every 4 s poll, so the same lists were sorted again and again without any order changing.
 
-**What we changed.** Each list is computed once per version of the orders list (the list is replaced, never changed in place, on every load, refresh or update) and kept in a memo keyed by the kind of list and the user; it is cleared when a new orders list arrives. The returned lists are unmodifiable, so no screen can change the shared copy. Counter `sortComputations`.
+**What we changed.** Each list is computed once per version of the orders list (the list is replaced, never changed in place, on every load, refresh or update) and kept in a memo keyed by the kind of list and the user; it is cleared when a new orders list arrives. The returned lists are unmodifiable, so no screen can change the shared copy.
 
-**How we measured it.** The benchmark loads 600 orders and simulates 1000 rebuilds (Profile purchases, chat header order, Seller Hub sales and monthly earnings), timed with `Stopwatch`, 3 runs each on `e668ac5` and `e8aa445`:
-- **Time for 1000 rebuilds:** median **133 ms** → **24 ms** (82% faster, **5.5×**).
-- **Sorts per orders update:** one per screen rebuild → **one per list**.
+```dart
+// lib/view_model/account_view_model.dart
+List<ExchangeEntity> _sortedBy(String memoKey, bool Function(ExchangeEntity) test) {
+  if (!identical(_sortedMemoSource, _exchanges)) {
+    _sortedMemo.clear();
+    _sortedMemoSource = _exchanges;
+  }
+  return _sortedMemo.putIfAbsent(memoKey, () {
+    final list = _exchanges.where((e) => e.status != ExchangeStatusEnum.CANCELLED && test(e)).toList();
+    list.sort((a, b) => when(b).compareTo(when(a)));
+    return List.unmodifiable(list);
+  });
+}
+```
 
+**How we measured it.** DevTools Timeline, marker `Account.sortOrders` (one filter and sort), with the chat open 60 s (the chat header looks up the latest order on every rebuild).
+
+| Chat open 60 s | Before | After |
+|---|---|---|
+| Order sorts (`Account.sortOrders`) | 16 (one per poll) | 0 (already sorted before the minute started) |
+
+Before:
+
+<img src="images/sprint4-flutter/mo9-chat-before.png" width="700" alt="DevTools timeline before MO9: 16 Account.sortOrders in 60 s">
+
+After:
+
+<img src="images/sprint4-flutter/mo9-chat-after.png" width="700" alt="DevTools timeline after MO9: 0 Account.sortOrders in 60 s">
+
+Each sort of the test account's few orders takes microseconds, so the time saved shows better in the benchmark, which loads 600 orders and simulates 1000 rebuilds (Profile purchases, chat header order, Seller Hub sales and monthly earnings), 3 runs each on `e668ac5` and `e8aa445`: median **133 ms → 24 ms** (5.5× faster).
 
 # New Views
 
